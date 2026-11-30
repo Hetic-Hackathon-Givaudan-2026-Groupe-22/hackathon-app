@@ -1,0 +1,868 @@
+{
+  "genere_le": "2026-10",
+  "non_precalculees": {
+    "fleur-oranger": "aucune série Google Trends collectée ni prédiction M2 : réponse réelle dans une version future"
+  },
+  "analyses": {
+    "pistache": {
+      "mode": "reel",
+      "marche": "FR, US, JP, KR, AE",
+      "periode": "2019-01 → 2026-10",
+      "messages": [
+        {
+          "tour": 1,
+          "agent": "Veilleur",
+          "repondA": null,
+          "relation": null,
+          "contenu": "Le sujet reste recherché dans 5 pays sur 5 (les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis) et l'intérêt mondial est encore à 59 % de son pic de mars 2025.",
+          "statut": "etabli",
+          "position": 95,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?q=pistachio",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "agent": "Sceptique",
+          "repondA": 1,
+          "relation": "objecte",
+          "contenu": "L'intérêt mondial ne progresse plus (-1 % sur 12 mois) et n'est plus qu'à 59 % de son pic de mars 2025 : la phase de croissance est terminée.",
+          "statut": "conteste",
+          "position": 45,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?q=pistachio",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 3,
+          "agent": "Historien",
+          "repondA": 2,
+          "relation": "nuance",
+          "contenu": "La diffusion a été progressive : les Émirats arabes unis dès septembre 2019, puis le Japon (novembre 2020), la Corée du Sud (juin 2024) et la France (mars 2025), soit 66 mois d'étalement. C'est le profil des tendances qui s'installent pays après pays.",
+          "statut": "etabli",
+          "position": 75,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?q=pistachio",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 4,
+          "agent": "Acheteur",
+          "repondA": 3,
+          "relation": "repond",
+          "contenu": "Côté matière, l'indice des prix à la production de la pistache (BLS, États-Unis) a évolué de +12,1 % en un an (214,3 en septembre 2025, 240,4 en septembre 2026). L'enjeu d'approvisionnement est réel, mais la série est peu réactive.",
+          "statut": "ouvert",
+          "position": 85,
+          "sources": [
+            {
+              "titre": "indice des prix à la production de la pistache (BLS, États-Unis), 2025-09 → 2026-09",
+              "editeur": "FRED (Federal Reserve Bank of St. Louis)",
+              "date": "12/11/2026",
+              "url": "https://fred.stlouisfed.org/series/WPU01190106",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 5,
+          "agent": "Sceptique",
+          "repondA": 4,
+          "relation": "objecte",
+          "contenu": "Même si la tendance dure, elle n'est plus en croissance : 59 % du pic aujourd'hui. Pour un lancement, le meilleur moment est peut-être passé.",
+          "statut": "conteste",
+          "position": 65,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?q=pistachio",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 6,
+          "agent": "Veilleur",
+          "repondA": 5,
+          "relation": "repond",
+          "contenu": "L'essentiel est que l'intérêt reste installé dans 5 pays sur 5 : c'est la durée qui distingue une tendance d'un buzz.",
+          "statut": "etabli",
+          "position": 88,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?q=pistachio",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 7,
+          "agent": "Stratège",
+          "repondA": 6,
+          "relation": "repond",
+          "contenu": "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 80 %. Limite : il a été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic.",
+          "statut": "etabli",
+          "position": 80,
+          "sources": [
+            {
+              "titre": "Prédictions hors échantillon du modèle M2 (validation 30 cas)",
+              "editeur": "Équipe G22 — sillage-ml",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/blob/develop/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+              "verifiee": true
+            },
+            {
+              "titre": "Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?q=pistachio",
+              "verifiee": true
+            }
+          ]
+        }
+      ],
+      "chaine": {
+        "notes": [],
+        "matieres": [],
+        "prix": [
+          {
+            "nom": "Pistache",
+            "detail": "214,3 → 240,4 (+12,1 % sur 12 mois, indice BLS)",
+            "source": "FRED WPU01190106"
+          }
+        ]
+      },
+      "verdict": {
+        "propose": "durable",
+        "score": 80,
+        "fiabilite": "moyenne",
+        "explicationFiabilite": "Probabilité du modèle à 80 %, à 30 points seulement du seuil de 50 %.",
+        "raisons": [
+          {
+            "texte": "Modèle M2 : probabilité « durable » de 80 % (validation hors échantillon sur 30 cas).",
+            "messageTour": 7
+          },
+          {
+            "texte": "Intérêt mondial : pic en mars 2025, aujourd'hui à 59 % du pic.",
+            "messageTour": 3
+          },
+          {
+            "texte": "Prix : +12,1 % sur 12 mois (indice des prix à la production de la pistache (BLS, États-Unis)).",
+            "messageTour": 4
+          }
+        ],
+        "reserve": "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Prix : série peu réactive : la valeur reste parfois identique plusieurs mois."
+      }
+    },
+    "matcha": {
+      "mode": "reel",
+      "marche": "FR, US, JP, KR, AE",
+      "periode": "2019-01 → 2026-10",
+      "messages": [
+        {
+          "tour": 1,
+          "agent": "Veilleur",
+          "repondA": null,
+          "relation": null,
+          "contenu": "Le sujet est en forte hausse en ce moment en Corée du Sud, et l'intérêt mondial a évolué de +22 % sur les 12 derniers mois.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=matcha",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "agent": "Sceptique",
+          "repondA": 1,
+          "relation": "objecte",
+          "contenu": "Je ne trouve pas de signe clair de buzz : l'intérêt tient à 71 % du pic, avec +22 % sur 12 mois. Seule réserve, le pic d'août 2026 est récent : on manque de recul.",
+          "statut": "conteste",
+          "position": 65,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=matcha",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 3,
+          "agent": "Historien",
+          "repondA": 2,
+          "relation": "nuance",
+          "contenu": "La diffusion a été progressive : les Émirats arabes unis dès juillet 2019, puis la Corée du Sud (mars 2025) et les États-Unis (avril 2025), soit 69 mois d'étalement. C'est le profil des tendances qui s'installent pays après pays.",
+          "statut": "etabli",
+          "position": 95,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=matcha",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 4,
+          "agent": "Acheteur",
+          "repondA": 3,
+          "relation": "repond",
+          "contenu": "Aucune série de prix publique n'existe pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+          "statut": "ouvert",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Inventaire des séries de prix publiques (spike #14)",
+              "editeur": "Équipe G22",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/issues/14",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 5,
+          "agent": "Sceptique",
+          "repondA": 4,
+          "relation": "objecte",
+          "contenu": "Rappel de méthode : les indices Google Trends sont relatifs à chaque pays (0 à 100). On compare des formes de courbes, pas des volumes.",
+          "statut": "conteste",
+          "position": 85,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=matcha",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 6,
+          "agent": "Veilleur",
+          "repondA": 5,
+          "relation": "repond",
+          "contenu": "L'essentiel est que l'intérêt reste installé dans 5 pays sur 5 : c'est la durée qui distingue une tendance d'un buzz.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=matcha",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 7,
+          "agent": "Stratège",
+          "repondA": 6,
+          "relation": "repond",
+          "contenu": "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 100 %. Limite : il a été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Prédictions hors échantillon du modèle M2 (validation 30 cas)",
+              "editeur": "Équipe G22 — sillage-ml",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/blob/develop/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+              "verifiee": true
+            },
+            {
+              "titre": "Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=matcha",
+              "verifiee": true
+            }
+          ]
+        }
+      ],
+      "chaine": {
+        "notes": [],
+        "matieres": [],
+        "prix": [
+          {
+            "nom": "Matcha",
+            "detail": "Pas de série de prix publique identifiée",
+            "source": "Spike #14"
+          }
+        ]
+      },
+      "verdict": {
+        "propose": "durable",
+        "score": 100,
+        "fiabilite": "elevee",
+        "explicationFiabilite": "Probabilité du modèle à 100 %, loin du seuil de 50 %, et signal présent dans 5 pays sur 5.",
+        "raisons": [
+          {
+            "texte": "Modèle M2 : probabilité « durable » de 100 % (validation hors échantillon sur 30 cas).",
+            "messageTour": 7
+          },
+          {
+            "texte": "Intérêt mondial : pic en août 2026, aujourd'hui à 71 % du pic.",
+            "messageTour": 3
+          },
+          {
+            "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+            "messageTour": 4
+          }
+        ],
+        "reserve": "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+      }
+    },
+    "dalgona": {
+      "mode": "reel",
+      "marche": "FR, US, JP, KR, AE",
+      "periode": "2019-01 → 2026-10",
+      "messages": [
+        {
+          "tour": 1,
+          "agent": "Veilleur",
+          "repondA": null,
+          "relation": null,
+          "contenu": "Je cherche un signal de hausse, mais il n'y en a pas : seule la France montre encore un intérêt mesurable.",
+          "statut": "etabli",
+          "position": 15,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "agent": "Sceptique",
+          "repondA": 1,
+          "relation": "objecte",
+          "contenu": "L'intérêt mondial s'est effondré : indice 0,5 en octobre 2026 contre 55 au pic d'avril 2020, soit 1 % du pic. C'est le profil d'un buzz.",
+          "statut": "conteste",
+          "position": 0,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 3,
+          "agent": "Historien",
+          "repondA": 2,
+          "relation": "nuance",
+          "contenu": "Tous les pays ont décollé presque en même temps (mars 2020, 1 mois d'écart au plus) : une diffusion simultanée, typique d'un phénomène viral.",
+          "statut": "etabli",
+          "position": 0,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 4,
+          "agent": "Acheteur",
+          "repondA": 3,
+          "relation": "repond",
+          "contenu": "Aucune série de prix publique n'existe pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+          "statut": "ouvert",
+          "position": 5,
+          "sources": [
+            {
+              "titre": "Inventaire des séries de prix publiques (spike #14)",
+              "editeur": "Équipe G22",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/issues/14",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 5,
+          "agent": "Sceptique",
+          "repondA": 4,
+          "relation": "objecte",
+          "contenu": "Rappel de méthode : les indices Google Trends sont relatifs à chaque pays (0 à 100). On compare des formes de courbes, pas des volumes.",
+          "statut": "conteste",
+          "position": 0,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 6,
+          "agent": "Veilleur",
+          "repondA": 5,
+          "relation": "repond",
+          "contenu": "Je me range à l'avis du Sceptique : aucun pays ne montre de reprise.",
+          "statut": "etabli",
+          "position": 8,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 7,
+          "agent": "Stratège",
+          "repondA": 6,
+          "relation": "repond",
+          "contenu": "Verdict : buzz. Le modèle M2 donne une probabilité « durable » de 0 %. Limite : il a été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic.",
+          "statut": "etabli",
+          "position": 0,
+          "sources": [
+            {
+              "titre": "Prédictions hors échantillon du modèle M2 (validation 30 cas)",
+              "editeur": "Équipe G22 — sillage-ml",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/blob/develop/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+              "verifiee": true
+            },
+            {
+              "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+              "verifiee": true
+            }
+          ]
+        }
+      ],
+      "chaine": {
+        "notes": [],
+        "matieres": [],
+        "prix": [
+          {
+            "nom": "Dalgona",
+            "detail": "Pas de série de prix publique identifiée",
+            "source": "Spike #14"
+          }
+        ]
+      },
+      "verdict": {
+        "propose": "buzz",
+        "score": 0,
+        "fiabilite": "moyenne",
+        "explicationFiabilite": "Probabilité du modèle très nette (0 %), mais le sujet n'est plus recherché que dans 1 pays sur 5.",
+        "raisons": [
+          {
+            "texte": "Modèle M2 : probabilité « durable » de 0 % (validation hors échantillon sur 30 cas).",
+            "messageTour": 7
+          },
+          {
+            "texte": "Intérêt mondial : pic en avril 2020, aujourd'hui à 1 % du pic.",
+            "messageTour": 3
+          },
+          {
+            "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+            "messageTour": 4
+          }
+        ],
+        "reserve": "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+      }
+    },
+    "yuzu": {
+      "mode": "reel",
+      "marche": "FR, US, JP, KR, AE",
+      "periode": "2019-01 → 2026-10",
+      "messages": [
+        {
+          "tour": 1,
+          "agent": "Veilleur",
+          "repondA": null,
+          "relation": null,
+          "contenu": "Le sujet reste recherché dans 5 pays sur 5 (les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis) et l'intérêt mondial est encore à 40 % de son pic de mai 2023.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=yuzu",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "agent": "Sceptique",
+          "repondA": 1,
+          "relation": "objecte",
+          "contenu": "L'intérêt mondial ne progresse plus (-11 % sur 12 mois) et n'est plus qu'à 40 % de son pic de mai 2023 : la phase de croissance est terminée.",
+          "statut": "conteste",
+          "position": 61,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=yuzu",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 3,
+          "agent": "Historien",
+          "repondA": 2,
+          "relation": "nuance",
+          "contenu": "La diffusion a été progressive : les Émirats arabes unis dès septembre 2014, puis la France (novembre 2014), la Corée du Sud (novembre 2019) et les États-Unis (mai 2023), soit 104 mois d'étalement. C'est le profil des tendances qui s'installent pays après pays.",
+          "statut": "etabli",
+          "position": 91,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=yuzu",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 4,
+          "agent": "Acheteur",
+          "repondA": 3,
+          "relation": "repond",
+          "contenu": "Aucune série de prix publique n'existe pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+          "statut": "ouvert",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Inventaire des séries de prix publiques (spike #14)",
+              "editeur": "Équipe G22",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/issues/14",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 5,
+          "agent": "Sceptique",
+          "repondA": 4,
+          "relation": "objecte",
+          "contenu": "Même si la tendance dure, elle n'est plus en croissance : 40 % du pic aujourd'hui. Pour un lancement, le meilleur moment est peut-être passé.",
+          "statut": "conteste",
+          "position": 81,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=yuzu",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 6,
+          "agent": "Veilleur",
+          "repondA": 5,
+          "relation": "repond",
+          "contenu": "L'essentiel est que l'intérêt reste installé dans 5 pays sur 5 : c'est la durée qui distingue une tendance d'un buzz.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=yuzu",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 7,
+          "agent": "Stratège",
+          "repondA": 6,
+          "relation": "repond",
+          "contenu": "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 96 %. Limite : il a été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic.",
+          "statut": "etabli",
+          "position": 96,
+          "sources": [
+            {
+              "titre": "Prédictions hors échantillon du modèle M2 (validation 30 cas)",
+              "editeur": "Équipe G22 — sillage-ml",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/blob/develop/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+              "verifiee": true
+            },
+            {
+              "titre": "Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=yuzu",
+              "verifiee": true
+            }
+          ]
+        }
+      ],
+      "chaine": {
+        "notes": [],
+        "matieres": [],
+        "prix": [
+          {
+            "nom": "Yuzu",
+            "detail": "Pas de série de prix publique identifiée",
+            "source": "Spike #14"
+          }
+        ]
+      },
+      "verdict": {
+        "propose": "durable",
+        "score": 96,
+        "fiabilite": "elevee",
+        "explicationFiabilite": "Probabilité du modèle à 96 %, loin du seuil de 50 %, et signal présent dans 5 pays sur 5.",
+        "raisons": [
+          {
+            "texte": "Modèle M2 : probabilité « durable » de 96 % (validation hors échantillon sur 30 cas).",
+            "messageTour": 7
+          },
+          {
+            "texte": "Intérêt mondial : pic en mai 2023, aujourd'hui à 40 % du pic.",
+            "messageTour": 3
+          },
+          {
+            "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+            "messageTour": 4
+          }
+        ],
+        "reserve": "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+      }
+    },
+    "ube": {
+      "mode": "reel",
+      "marche": "FR, US, JP, KR, AE",
+      "periode": "2019-01 → 2026-10",
+      "messages": [
+        {
+          "tour": 1,
+          "agent": "Veilleur",
+          "repondA": null,
+          "relation": null,
+          "contenu": "Le sujet est en forte hausse en ce moment aux Émirats arabes unis, en France et en Corée du Sud, et l'intérêt mondial a évolué de +51 % sur les 12 derniers mois.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=ube",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 2,
+          "agent": "Sceptique",
+          "repondA": 1,
+          "relation": "objecte",
+          "contenu": "Je ne trouve pas de signe clair de buzz : l'intérêt tient à 69 % du pic, avec +51 % sur 12 mois. Seule réserve, le pic de mars 2026 est récent : on manque de recul.",
+          "statut": "conteste",
+          "position": 65,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=ube",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 3,
+          "agent": "Historien",
+          "repondA": 2,
+          "relation": "nuance",
+          "contenu": "La diffusion a été progressive : les Émirats arabes unis dès mai 2020, puis les États-Unis (mai 2020), le Japon (mai 2022), la France (avril 2025) et la Corée du Sud (janvier 2026), soit 68 mois d'étalement. C'est le profil des tendances qui s'installent pays après pays.",
+          "statut": "etabli",
+          "position": 95,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=ube",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 4,
+          "agent": "Acheteur",
+          "repondA": 3,
+          "relation": "repond",
+          "contenu": "Aucune série de prix publique n'existe pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+          "statut": "ouvert",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Inventaire des séries de prix publiques (spike #14)",
+              "editeur": "Équipe G22",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/issues/14",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 5,
+          "agent": "Sceptique",
+          "repondA": 4,
+          "relation": "objecte",
+          "contenu": "Attention au Japon : la requête « ube » désigne aussi la ville d'Ube, donc une partie de l'intérêt japonais n'est pas alimentaire.",
+          "statut": "conteste",
+          "position": 85,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=ube",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 6,
+          "agent": "Veilleur",
+          "repondA": 5,
+          "relation": "repond",
+          "contenu": "L'essentiel est que l'intérêt reste installé dans 5 pays sur 5 : c'est la durée qui distingue une tendance d'un buzz.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=ube",
+              "verifiee": true
+            }
+          ]
+        },
+        {
+          "tour": 7,
+          "agent": "Stratège",
+          "repondA": 6,
+          "relation": "repond",
+          "contenu": "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 100 %. Limite : il a été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic.",
+          "statut": "etabli",
+          "position": 100,
+          "sources": [
+            {
+              "titre": "Prédictions hors échantillon du modèle M2 (validation 30 cas)",
+              "editeur": "Équipe G22 — sillage-ml",
+              "date": "12/11/2026",
+              "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/blob/develop/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+              "verifiee": true
+            },
+            {
+              "titre": "Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10",
+              "editeur": "Google Trends",
+              "date": "12/11/2026",
+              "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=ube",
+              "verifiee": true
+            }
+          ]
+        }
+      ],
+      "chaine": {
+        "notes": [],
+        "matieres": [],
+        "prix": [
+          {
+            "nom": "Ube",
+            "detail": "Pas de série de prix publique identifiée",
+            "source": "Spike #14"
+          }
+        ]
+      },
+      "verdict": {
+        "propose": "durable",
+        "score": 100,
+        "fiabilite": "elevee",
+        "explicationFiabilite": "Probabilité du modèle à 100 %, loin du seuil de 50 %, et signal présent dans 5 pays sur 5.",
+        "raisons": [
+          {
+            "texte": "Modèle M2 : probabilité « durable » de 100 % (validation hors échantillon sur 30 cas).",
+            "messageTour": 7
+          },
+          {
+            "texte": "Intérêt mondial : pic en mars 2026, aujourd'hui à 69 % du pic.",
+            "messageTour": 3
+          },
+          {
+            "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+            "messageTour": 4
+          }
+        ],
+        "reserve": "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Requête « ube » ambiguë au Japon (ville d'Ube)."
+      }
+    }
+  }
+}

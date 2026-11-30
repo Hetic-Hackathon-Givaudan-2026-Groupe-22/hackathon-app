@@ -1,0 +1,247 @@
+[
+ {
+  "slug": "pistache",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "La tendance est soutenue par le modèle M2 qui prédit une durabilité à 80 %, bien que l'intérêt mondial ait baissé de son pic de mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026, tandis que la France reste un marché actif depuis mars 2025.",
+  "secondes": 25.3
+ },
+ {
+  "slug": "pistache",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 80 % alors que l'intérêt mondial est tombé de son pic en mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026 sans que les pays en forte hausse ne soient identifiés.",
+  "secondes": 29.3
+ },
+ {
+  "slug": "pistache",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "Le modèle M2 prédit une durabilité à 80 % alors que l'intérêt mondial est tombé de son pic en mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026 sans que les pays en forte hausse soient identifiés.",
+  "secondes": 30.1
+ },
+ {
+  "slug": "pistache",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "Le modèle M2 prédit une durabilité à 80 % alors que l'intérêt mondial est tombé de son pic en mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026 sans que les pays en forte hausse soient identifiés.",
+  "secondes": 43.1
+ },
+ {
+  "slug": "pistache",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 80 % alors que l'intérêt mondial est tombé de son pic en mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026 sans que les pays en forte hausse soient identifiés.",
+  "secondes": 42.5
+ },
+ {
+  "slug": "pistache",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "Le modèle M2 confirme une durabilité à 80 % malgré la baisse de l'intérêt mondial du pic de mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026 alors que la France reste active depuis mars 2025.",
+  "secondes": 43.8
+ },
+ {
+  "slug": "pistache",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "Le modèle M2 confirme une durabilité à 80 % malgré la baisse de l'intérêt mondial du pic de mars 2025 (indice 22) à octobre 2026 (indice 13). Les prix aux États-Unis ont augmenté de +12,1 % entre septembre 2025 et septembre 2026 alors que la France reste active depuis mars 2025.",
+  "secondes": 38.6
+ },
+ {
+  "slug": "matcha",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "La tendance matcha est durable car le modèle M2 prédit une probabilité de 100 % et l'indice Google Trends reste à 71 % du pic atteint en août 2026 avec une hausse moyenne de +22 %. La Corée du Sud, où la recherche a commencé en mars 2025, montre une forte activité actuelle aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 25.5
+ },
+ {
+  "slug": "matcha",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 100 % mais l'indice Google Trends est déjà passé de son pic d'août 2026 (100) pour atteindre 71 en octobre 2026. La Corée du Sud, qui a débuté sa hausse en mars 2025, montre une forte activité actuelle aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 29.5
+ },
+ {
+  "slug": "matcha",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "Le modèle M2 prédit une durabilité à 100 % alors que le pic d'août 2026 (indice 100) est déjà dépassé pour atteindre 71 en octobre 2026. La Corée du Sud, dont la hausse a débuté en mars 2025, maintient une activité forte aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 31.9
+ },
+ {
+  "slug": "matcha",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "Le modèle M2 prédit une durabilité à 100 % alors que le pic d'août 2026 (indice 100) est déjà dépassé pour atteindre 71 en octobre 2026. La Corée du Sud, dont la hausse a débuté en mars 2025, maintient une activité forte aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 32.6
+ },
+ {
+  "slug": "matcha",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 100 % alors que le pic d'août 2026 (indice 100) est déjà dépassé pour atteindre 71 en octobre 2026. La Corée du Sud, dont la hausse a débuté en mars 2025, maintient une activité forte aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 36.1
+ },
+ {
+  "slug": "matcha",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "Le modèle M2 prédit une durabilité à 100 % alors que le pic d'août 2026 (indice 100) est déjà dépassé pour atteindre 71 en octobre 2026. La Corée du Sud, dont la hausse a débuté en mars 2025, maintient une activité forte aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 38.7
+ },
+ {
+  "slug": "matcha",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "Le modèle M2 est erron car le pic d'août 2026 (indice 100) est déjà dépassé pour atteindre 71 en octobre 2026, ce qui contredit sa prédiction de durabilité à 100 %. La Corée du Sud, dont la hausse a débuté en mars 2025, montre une activité forte aux côtés des Émirats arabes unis (juillet 2019), des États-Unis (avril 2025) et du Japon.",
+  "secondes": 43.2
+ },
+ {
+  "slug": "dalgona",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "Le modèle M2 prédit une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. La tendance s'estompe car aucun pays n'est en forte hausse aujourd'hui, la France étant seule recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 23.8
+ },
+ {
+  "slug": "dalgona",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 confirme une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. Aucun pays n'est en forte hausse aujourd'hui, la France étant seule recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 27.8
+ },
+ {
+  "slug": "dalgona",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "Le modèle M2 confirme une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. Aucun pays n'est en forte hausse aujourd'hui, la France étant seule recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 30
+ },
+ {
+  "slug": "dalgona",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "Le modèle M2 prédit une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. Aucun pays n'est en forte hausse aujourd'hui, la France étant seule recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 32.1
+ },
+ {
+  "slug": "dalgona",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 confirme une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. Aucun pays n'est en forte hausse aujourd'hui, la France étant seule recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 34.4
+ },
+ {
+  "slug": "dalgona",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "Le modèle M2 confirme une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. Aucun pays n'est en forte hausse aujourd'hui, la France étant seule recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 36.8
+ },
+ {
+  "slug": "dalgona",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "Le verdict du modèle M2 reste une probabilité de durabilité de 0 % car le pic mondial d'avril 2020 (indice 55) est déjà passé et l'indice d'octobre 2026 ne vaut que 0,5. La limite principale est que la France seule est recherchée avec un décalage de +1 mois par rapport au Japon, Corée du Sud ou États-Unis qui ont débuté leur hausse en mars 2020.",
+  "secondes": 40.4
+ },
+ {
+  "slug": "yuzu",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "Le modèle M2 prédit une durabilité à 96 % alors que le pic de recherche mondial s'est déjà produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 20.3
+ },
+ {
+  "slug": "yuzu",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 96 % alors que le pic de recherche mondial s'est déjà produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 24.8
+ },
+ {
+  "slug": "yuzu",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "Le modèle M2 prédit une durabilité à 96 % alors que le pic de recherche mondial s'est déjà produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 25.8
+ },
+ {
+  "slug": "yuzu",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "Le modèle M2 prédit une durabilité à 96 % alors que le pic de recherche mondial s'est déjà produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 29.5
+ },
+ {
+  "slug": "yuzu",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 96 % alors que le pic de recherche mondial s'est déjà produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 30
+ },
+ {
+  "slug": "yuzu",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "Le modèle M2 valide la durabilité à 96 % alors que le pic de recherche mondial s'est produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 32
+ },
+ {
+  "slug": "yuzu",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "Le modèle M2 valide la durabilité à 96 % alors que le pic de recherche mondial s'est produit en mai 2023 et a baissé à 40 % en octobre 2026. La tendance progresse encore dans les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis sans pays en forte hausse.",
+  "secondes": 35.6
+ },
+ {
+  "slug": "ube",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "La tendance Ube est durable selon le modèle M2 (100 %), soutenue par une hausse moyenne de +51 % sur les 12 derniers mois malgré un pic passé en mars 2026. Les recherches restent fortes aux Émirats arabes unis, France, Japon, Corée du Sud et États-Unis, avec des lancements récents au Japon (+24 mois), en France (+59 mois) et en Corée du Sud (+68 mois).",
+  "secondes": 23.6
+ },
+ {
+  "slug": "ube",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le modèle M2 prédit une durabilité à 100 % alors que le pic de recherche est déjà passé depuis mars 2026 et qu'en octobre l'indice n'est plus qu'à 69 % du maximum. L'ambiguïté au Japon liée à la ville d'Ube et l'absence de données sur les prix matière ne permettent pas de confirmer cette tendance durable.",
+  "secondes": 26
+ },
+ {
+  "slug": "ube",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "La hausse de +51 % sur les 12 derniers mois aux Émirats arabes unis, France, Japon et Corée du Sud contredit l'effondrement attendu après le pic passé en mars 2026. L'ambiguïté au Japon liée à la ville d'Ube et l'absence de données sur les prix matière nécessitent une nuance avant de valider cette durabilité.",
+  "secondes": 27.8
+ },
+ {
+  "slug": "ube",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "La hausse de +51 % sur les 12 derniers mois aux Émirats arabes unis, France, Japon et Corée du Sud contredit l'effondrement attendu après le pic passé en mars 2026. L'ambiguïté au Japon liée à la ville d'Ube et l'absence de données sur les prix matière nécessitent une nuance avant de valider cette durabilité.",
+  "secondes": 30.7
+ },
+ {
+  "slug": "ube",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "La hausse de +51 % sur les 12 derniers mois aux Émirats arabes unis, France, Japon et Corée du Sud contredit l'effondrement attendu après le pic passé en mars 2026. L'ambiguïté au Japon liée à la ville d'Ube et l'absence de données sur les prix matière nécessitent une nuance avant de valider cette durabilité.",
+  "secondes": 32.8
+ },
+ {
+  "slug": "ube",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "La hausse de +51 % sur les 12 derniers mois aux Émirats arabes unis, France, Japon et Corée du Sud contredit l'effondrement attendu après le pic passé en mars 2026. L'ambiguïté au Japon liée à la ville d'Ube et l'absence de données sur les prix matière nécessitent une nuance avant de valider cette durabilité.",
+  "secondes": 34.8
+ },
+ {
+  "slug": "ube",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "La hausse de +51 % sur les 12 derniers mois aux Émirats arabes unis, France, Japon et Corée du Sud contredit l'effondrement attendu après le pic passé en mars 2026. L'ambiguïté au Japon liée à la ville d'Ube et l'absence de données sur les prix matière nécessitent une nuance avant de valider cette durabilité.",
+  "secondes": 38
+ }
+]

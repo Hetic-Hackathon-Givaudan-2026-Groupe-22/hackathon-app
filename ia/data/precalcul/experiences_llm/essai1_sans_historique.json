@@ -1,0 +1,247 @@
+[
+ {
+  "slug": "pistache",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "La tendance durable (probabilité 0,797) est confirmée avec un pic mondial attendu en mars 2025 à 22, suivi d'une baisse de 1% sur 12 mois. Les signaux de hausse se propagent des Émirats arabes unis (septembre 2019) au Japon (novembre 2020), la Corée du Sud (juin 2024) et la France (mars 2025).",
+  "secondes": 31.2
+ },
+ {
+  "slug": "pistache",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "La tendance est durable (probabilité 0,797) avec un pic mondial atteint en mars 2025 à une valeur de 22, suivi d'une baisse de 1% sur 12 mois. La propagation montre des délais variables : Émirats arabes unis (décalage 0), Japon (14 mois), Corée du Sud (57 mois) et France (66 mois), tandis que l'indice des prix aux États-Unis a augmenté de 12,1% entre septembre 2025 et septembre 2026.",
+  "secondes": 33.9
+ },
+ {
+  "slug": "pistache",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "L'intérêt mondial a atteint son pic de 22 en mars 2025 avant de baisser à 13, tandis que les prix aux États-Unis ont augmenté de 12,1 % entre septembre et septembre 2026. La tendance est jugée durable avec une probabilité de 79,7 %, signalée par des pays comme la France dont le premier mois de hausse est prévu pour mars 2025.",
+  "secondes": 30.4
+ },
+ {
+  "slug": "pistache",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "La tendance durable est confirmée avec une probabilité de 0,797 et un pic mondial prévu en mars 2025 à 22. Les prix aux États-Unis ont augmenté de 12,1% entre septembre 2025 et septembre 2026, passant de 214,3 à 240,4.",
+  "secondes": 29.2
+ },
+ {
+  "slug": "pistache",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "La tendance est durable (probabilité 0,797) avec un pic mondial atteint en mars 2025 à une valeur de 22, suivi d'une baisse de 1% sur 12 mois. La propagation montre des délais variables : Émirats arabes unis (décalage 0), Japon (14 mois), Corée du Sud (57 mois) et France (66 mois), tandis que l'indice des prix aux États-Unis a augmenté de 12,1% entre septembre 2025 et septembre 2026.",
+  "secondes": 17.4
+ },
+ {
+  "slug": "pistache",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "La tendance durable (probabilité 0,797) est confirmée avec un pic mondial attendu en mars 2025 à 22, suivi d'une baisse de 1% sur 12 mois. Les signaux de hausse se propagent des Émirats arabes unis (septembre 2019) au Japon (novembre 2020), la Corée du Sud (juin 2024) et la France (mars 2025).",
+  "secondes": 14.9
+ },
+ {
+  "slug": "pistache",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "La tendance mondiale a atteint son pic en mars 2025 avec une valeur de 22 avant de baisser, tandis que l'indice des prix aux États-Unis montre une hausse de 12,1% entre septembre et septembre 2026. Le modèle M2 prédit une trajectoire durable avec une probabilité de 79,7%, bien que la propagation en France soit prévue pour mars 2025 après un décalage de 66 mois.",
+  "secondes": 32.4
+ },
+ {
+  "slug": "matcha",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "La tendance matcha est durable avec un pic mondial prévu en août 2026 (valeur 100). Les signaux de hausse sont observés aux Émirats arabes unis, France, Japon, Corée du Sud et États-Unis.",
+  "secondes": 21.1
+ },
+ {
+  "slug": "matcha",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le pic mondial de 100 atteint en août 2026 avec une valeur actuelle de 71 et un maintien de 71% du pic, tandis que la Corée du Sud signale une hausse dès mars 2025.",
+  "secondes": 21
+ },
+ {
+  "slug": "matcha",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "La tendance matcha est durable avec un pic mondial prévu en août 2026 à 100, après une hausse actuelle de 22% sur 12 mois. Les pays signaux sont les Émirats arabes unis, la France, le Japon, la Corée du Sud et les États-Unis, dont la Corée du Sud est en hausse depuis mars 2025.",
+  "secondes": 25.1
+ },
+ {
+  "slug": "matcha",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "La tendance matcha est durable avec un pic mondial prévu en août 2026 à 100, tandis que la Corée du Sud et les États-Unis entrent en hausse respectivement en mars et avril 2025. Aucune série de prix publique n'est disponible.",
+  "secondes": 22
+ },
+ {
+  "slug": "matcha",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le pic mondial de 100 atteint en août 2026 avec une valeur actuelle de 71 et un maintien de 71% du pic, tandis que la Corée du Sud signale une hausse dès mars 2025.",
+  "secondes": 7.8
+ },
+ {
+  "slug": "matcha",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "La tendance matcha est durable avec un pic mondial prévu en août 2026 (valeur 100). Les signaux de hausse sont observés aux Émirats arabes unis, France, Japon, Corée du Sud et États-Unis.",
+  "secondes": 8.2
+ },
+ {
+  "slug": "matcha",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "L'intérêt mondial a atteint son pic de 100 en août 2026 avec une évolution de +22% sur 12 mois, tandis que la Corée du Sud et les Émirats arabes unis ont signalé des hausses respectivement en mars 2025 et juillet 2019. Le modèle M2 Random Forest prédit cette tendance comme durable avec une probabilité de 1, bien que sa limite principale soit l'absence de données sur le prix.",
+  "secondes": 29.6
+ },
+ {
+  "slug": "dalgona",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "Le pic mondial de 55 atteint en avril 2020 a été suivi d'une baisse à 0,5 avec un maintien de 1 % du niveau maximal. La France signale une hausse dès mai 2020, après le Japon, la Corée du Sud et les États-Unis qui ont débuté leur montée en mars 2020.",
+  "secondes": 23.8
+ },
+ {
+  "slug": "dalgona",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le buzz mondial a atteint son pic de 55 en avril 2020 avant de s'effondrer à 0,5 aujourd'hui. La France suit le Japon, la Corée du Sud et les États-Unis avec un décalage d'un mois.",
+  "secondes": 25.7
+ },
+ {
+  "slug": "dalgona",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "La tendance Dalgona a atteint son pic mondial de 55 en avril 2020 avant de s'effondrer à 0,5 actuellement. Le Japon, la Corée du Sud et les États-Unis ont signalé leur hausse dès mars 2020, tandis que la France est entrée en retard avec un premier mois de hausse en avril 2020.",
+  "secondes": 27.5
+ },
+ {
+  "slug": "dalgona",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "La tendance Dalgona a atteint son pic mondial en avril 2020 avec une valeur de 55, mais l'intérêt actuel est tombé à 0,5. Le Japon, la Corée du Sud et les États-Unis ont signalé leur hausse dès mars 2020, tandis que la France a suivi un mois plus tard en avril 2020.",
+  "secondes": 24.5
+ },
+ {
+  "slug": "dalgona",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le buzz mondial a atteint son pic de 55 en avril 2020 avant de s'effondrer à 0,5 aujourd'hui. La France suit le Japon, la Corée du Sud et les États-Unis avec un décalage d'un mois.",
+  "secondes": 9
+ },
+ {
+  "slug": "dalgona",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "Le pic mondial de 55 atteint en avril 2020 a été suivi d'une baisse à 0,5 avec un maintien de 1 % du niveau maximal. La France signale une hausse dès mai 2020, après le Japon, la Corée du Sud et les États-Unis qui ont débuté leur montée en mars 2020.",
+  "secondes": 11.6
+ },
+ {
+  "slug": "dalgona",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "L'intérêt mondial a atteint son pic de 55 en avril 2020 avant de chuter à 0,5 avec un maintien de 1% du pic, et la France suit le Japon, Corée du Sud et États-Unis avec un décalage d'un mois. Le modèle M2 prédit que cette tendance est éphémère car sa probabilité de durabilité est nulle.",
+  "secondes": 25.7
+ },
+ {
+  "slug": "yuzu",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "Le pic mondial de 100 atteint en mai 2023 marque un maintien à 40% avec une évolution de -11% sur la période 2019-01 → 2026-10. Les signaux de hausse sont observés aux Émirats arabes unis (septembre 2014), en France (novembre 2014) et en Corée du Sud (novembre 2019), tandis que les États-Unis affichent leur premier mois de hausse en mai 2023.",
+  "secondes": 29.4
+ },
+ {
+  "slug": "yuzu",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le pic mondial de 100 atteint en mai 2023 est suivi d'une baisse de 11% sur 12 mois, avec un maintien actuel à 40%. La propagation montre des décalages allant de 0 mois aux Émirats arabes unis (hausse septembre 2014) à 62 mois en Corée du Sud (hausse novembre 2019).",
+  "secondes": 24.6
+ },
+ {
+  "slug": "yuzu",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "L'intérêt mondial a atteint son pic de 100 en mai 2023 et est actuellement à 40 avec une évolution de -11% sur 12 mois. La tendance est jugée durable (probabilité 0,96) avec des signaux d'hausse récents aux Émirats arabes unis (septembre 2014), en France (novembre 2014), en Corée du Sud (novembre 2019) et aux États-Unis (mai 2023).",
+  "secondes": 29.4
+ },
+ {
+  "slug": "yuzu",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "La tendance yuzu est durable avec une probabilité de 0,961 ; le pic mondial de 100 atteint en mai 2023 a baissé à 40 en octobre 2026 (-11% sur 12 mois). Aucun prix n'est disponible, mais les signaux d'achat sont présents aux Émirats arabes unis (septembre 2014), France (novembre 2014), Corée du Sud (novembre 2019) et États-Unis (mai 2023).",
+  "secondes": 28.8
+ },
+ {
+  "slug": "yuzu",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le pic mondial de 100 atteint en mai 2023 est suivi d'une baisse de 11% sur 12 mois, avec un maintien actuel à 40%. La propagation montre des décalages allant de 0 mois aux Émirats arabes unis (hausse septembre 2014) à 62 mois en Corée du Sud (hausse novembre 2019).",
+  "secondes": 12.6
+ },
+ {
+  "slug": "yuzu",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "Le pic mondial de 100 atteint en mai 2023 marque un maintien à 40% avec une évolution de -11% sur la période 2019-01 → 2026-10. Les signaux de hausse sont observés aux Émirats arabes unis (septembre 2014), en France (novembre 2014) et en Corée du Sud (novembre 2019), tandis que les États-Unis affichent leur premier mois de hausse en mai 2023.",
+  "secondes": 17.1
+ },
+ {
+  "slug": "yuzu",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "L'intérêt mondial a atteint son pic de 100 en mai 2023 avant de chuter à 40, avec une trajectoire durable prédite par le modèle M2. Le verdict est de suivre la tendance car les signaux sont présents aux Émirats arabes unis, en France, au Japon, en Corée du Sud et aux États-Unis.",
+  "secondes": 23.8
+ },
+ {
+  "slug": "ube",
+  "tour": 1,
+  "agent": "Veilleur",
+  "contenu": "L'Ube est une tendance durable avec un pic mondial prévu en mars 2026 à 100, après des signaux d'hausse aux Émirats arabes unis, États-Unis et Corée du Sud dès mai 2020. La France n'est signalée qu'en avril 2025 avec un décalage de 59 mois par rapport au pic.",
+  "secondes": 26.5
+ },
+ {
+  "slug": "ube",
+  "tour": 2,
+  "agent": "Sceptique",
+  "contenu": "Le buzz mondial atteint son pic en 2026-03 avec une valeur de 100, mais la France n'est signalée comme pays en hausse qu'à partir de 2025-04. La propagation vers le Japon et la Corée du Sud est encore plus tardive, respectivement en 2022-05 et 2026-01.",
+  "secondes": 24.8
+ },
+ {
+  "slug": "ube",
+  "tour": 3,
+  "agent": "Historien",
+  "contenu": "L'intérêt mondial a atteint son pic en mars 2026 avec une valeur de 100, tandis que la France n'a signalé sa hausse qu'en avril 2025. La propagation montre un décalage de 59 mois entre les Émirats arabes unis et la France.",
+  "secondes": 21.4
+ },
+ {
+  "slug": "ube",
+  "tour": 4,
+  "agent": "Acheteur",
+  "contenu": "L'intérêt mondial pour l'ube atteint son pic en mars 2026 avec une valeur de 100, tandis que la France signale sa première hausse en avril 2025. Aucune série de prix publique n'est disponible.",
+  "secondes": 21
+ },
+ {
+  "slug": "ube",
+  "tour": 5,
+  "agent": "Sceptique",
+  "contenu": "Le buzz mondial atteint son pic en 2026-03 avec une valeur de 100, mais la France n'est signalée comme pays en hausse qu'à partir de 2025-04. La propagation vers le Japon et la Corée du Sud est encore plus tardive, respectivement en 2022-05 et 2026-01.",
+  "secondes": 13.6
+ },
+ {
+  "slug": "ube",
+  "tour": 6,
+  "agent": "Veilleur",
+  "contenu": "L'Ube est une tendance durable avec un pic mondial prévu en mars 2026 à 100, après des signaux d'hausse aux Émirats arabes unis, États-Unis et Corée du Sud dès mai 2020. La France n'est signalée qu'en avril 2025 avec un décalage de 59 mois par rapport au pic.",
+  "secondes": 13.6
+ },
+ {
+  "slug": "ube",
+  "tour": 7,
+  "agent": "Stratège",
+  "contenu": "L'intérêt mondial atteint son pic en 2026-03 avec une valeur de 100, tandis que la France ne signale une hausse qu'en 2025-04. Le modèle M2 prédit une tendance durable mais recommande de surveiller cette trajectoire.",
+  "secondes": 22.9
+ }
+]
