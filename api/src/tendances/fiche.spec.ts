@@ -1,6 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { AuthService } from '../auth/auth.service.js';
+import { DonneesSillageService } from '../donnees/donnees-sillage.service.js';
 import { slugSchema, TendancesController } from './tendances.controller.js';
 import { TendancesService } from './tendances.service.js';
 
@@ -19,6 +20,7 @@ describe('TendancesController.fiche', () => {
           provide: AuthService,
           useValue: { utilisateurDeSession: async () => null },
         },
+        { provide: DonneesSillageService, useValue: {} },
       ],
     }).compile();
     controller = moduleRef.get(TendancesController);

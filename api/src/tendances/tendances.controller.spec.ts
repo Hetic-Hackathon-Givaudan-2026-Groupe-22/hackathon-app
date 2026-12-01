@@ -1,5 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { AuthService } from '../auth/auth.service.js';
+import { DonneesSillageService } from '../donnees/donnees-sillage.service.js';
 import {
   rechercheSchema,
   TendancesController,
@@ -21,6 +22,7 @@ describe('TendancesController', () => {
           provide: AuthService,
           useValue: { utilisateurDeSession: async () => null },
         },
+        { provide: DonneesSillageService, useValue: {} },
       ],
     }).compile();
     controller = moduleRef.get(TendancesController);

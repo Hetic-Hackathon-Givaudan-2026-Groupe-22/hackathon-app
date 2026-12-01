@@ -4,9 +4,15 @@
 import type { z } from 'zod';
 import {
   catalogueSchema,
+  courbeSchema,
   erreurSchema,
   ficheSchema,
+  previsionSchema,
   reponseAnalyseSchema,
+  santeSchema,
+  type Courbe,
+  type Prevision,
+  type Sante,
   type ReponseAnalyse,
   type TendanceFiche,
   type TendanceResume,
@@ -94,6 +100,39 @@ export class ClientSillage {
       {},
       this.delaiLecture,
     );
+  }
+
+  // GET /sillage/tendances/{slug}/courbe : séries par pays et phases M3
+  courbe(
+    slug: string,
+    p: { periodeMois: number; dateFigee?: string; comparer: boolean },
+  ): Promise<Courbe> {
+    const q = new URLSearchParams({
+      periodeMois: String(p.periodeMois),
+      comparer: String(p.comparer),
+      ...(p.dateFigee ? { dateFigee: p.dateFigee } : {}),
+    });
+    return this.appeler(
+      `/sillage/tendances/${encodeURIComponent(slug)}/courbe?${q}`,
+      courbeSchema,
+      {},
+      this.delaiLecture,
+    );
+  }
+
+  // GET /sillage/tendances/{slug}/prevision : prochains marchés, risque prix
+  prevision(slug: string): Promise<Prevision> {
+    return this.appeler(
+      `/sillage/tendances/${encodeURIComponent(slug)}/prevision`,
+      previsionSchema,
+      {},
+      this.delaiLecture,
+    );
+  }
+
+  // GET /sillage/health : modules et sources du service
+  sante(): Promise<Sante> {
+    return this.appeler('/sillage/health', santeSchema, {}, this.delaiLecture);
   }
 
   // Lectures du catalogue : une page ne doit pas attendre un service absent
