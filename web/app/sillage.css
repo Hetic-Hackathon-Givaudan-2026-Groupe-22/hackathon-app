@@ -2816,10 +2816,6 @@ table.stock th {
   }
 }
 /* vue Tendances : liste à gauche, globe à droite */
-.legend {
-  bottom: auto;
-  top: 12px;
-}
 #pnList .sugg {
   max-height: 640px;
 }
@@ -3656,4 +3652,9 @@ a.prof {
 .steps .step.off {
   opacity: 0.45;
   cursor: not-allowed;
+}
+/* Le trajet peut être long (pays entiers) : le bouton reste sur une ligne */
+.sg .f .btn {
+  flex-shrink: 0;
+  white-space: nowrap;
 }
