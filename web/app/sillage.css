@@ -2266,9 +2266,6 @@ table.stock th {
 [hidden] {
   display: none !important;
 }
-#c-room {
-  display: none;
-}
 /* tout ce qui est cliquable doit le paraître */
 .btn {
   transition:

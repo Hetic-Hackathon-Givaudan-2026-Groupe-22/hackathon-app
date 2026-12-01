@@ -37,3 +37,14 @@ export function sieges(n: number): [number, number][] {
     ];
   });
 }
+
+// Étape de la salle des agents (design) : le dernier agent au travail ;
+// le nombre d'agents quand l'analyse est terminée
+export function etapeSalle(agents: Agent[], terminee: boolean): number {
+  if (terminee) return agents.length;
+  let i = -1;
+  agents.forEach((a, k) => {
+    if (a.statut !== 'en_attente') i = k;
+  });
+  return Math.max(i, 0);
+}
