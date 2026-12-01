@@ -10,7 +10,7 @@ import { couleurFamille } from '@/lib/famille';
 import { formatChrono, formatDateHeure } from '@/lib/format';
 import { ListeAgents } from './liste-agents';
 import { Rejouer } from './rejouer';
-import { ResultatAnalyse } from './resultat-analyse';
+import { ResultatAnalyse, type VueAnalyse } from './resultat-analyse';
 
 // US-14 : suivi d'une analyse lancée, interrogée chaque seconde (ADR 0007)
 export function SuiviAnalyse({
@@ -18,7 +18,7 @@ export function SuiviAnalyse({
   vue = 'tour',
 }: {
   id: string;
-  vue?: 'tour' | 'verdict';
+  vue?: VueAnalyse;
 }) {
   const td = useTd();
   const locale = useLocale();

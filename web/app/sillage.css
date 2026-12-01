@@ -2266,8 +2266,6 @@ table.stock th {
 [hidden] {
   display: none !important;
 }
-#c-intro,
-#fx,
 #c-room {
   display: none;
 }
@@ -2451,12 +2449,6 @@ table.stock th {
 }
 .auth .btn {
   justify-content: center;
-}
-.intro-in {
-  gap: 16px;
-}
-.intro-in h1 {
-  font-size: clamp(30px, 4.6vw, 52px);
 }
 .langsw {
   display: inline-flex;
@@ -3459,16 +3451,6 @@ a.lnk {
   font-weight: 800;
   letter-spacing: -0.02em;
 }
-.intro-page {
-  min-height: calc(100vh - 61px);
-  display: grid;
-  place-items: center;
-  text-align: center;
-  padding-block: 48px;
-}
-.intro-page .intro-in {
-  gap: 18px;
-}
 .statusline {
   display: flex;
   gap: 8px;
@@ -3601,7 +3583,8 @@ a.lnk {
 .side .card.mine {
   border: 2px solid var(--ink);
 }
-.steps .step {
+.steps .step,
+.top-in > .step {
   padding: 7px 12px;
   border-radius: 999px;
   font-size: 13.5px;
@@ -3609,11 +3592,13 @@ a.lnk {
   white-space: nowrap;
   text-decoration: none;
 }
-.steps a.step:hover {
+.steps a.step:hover,
+.top-in > a.step:hover {
   background: var(--soft);
   color: var(--ink);
 }
-.steps .step[aria-current='page'] {
+.steps .step[aria-current='page'],
+.top-in > .step[aria-current='page'] {
   background: var(--ink);
   color: #fff;
 }
@@ -3662,8 +3647,13 @@ a.prof {
 .intro-page {
   position: relative;
 }
-.langue-accueil {
-  position: absolute;
-  top: 16px;
-  right: 0;
+/* L'ouverture porte aussi l'accès au compte : elle défile si l'écran est bas */
+#v-intro {
+  overflow-y: auto;
+  align-items: safe center;
+}
+/* Étape indisponible depuis la page courante (pas d'analyse ouverte) */
+.steps .step.off {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
