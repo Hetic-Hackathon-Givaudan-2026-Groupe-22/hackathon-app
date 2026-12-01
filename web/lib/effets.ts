@@ -119,3 +119,61 @@ export function etinceler(
   };
   requestAnimationFrame(image);
 }
+
+// Des comètes partent de « depart » vers chaque cible, l'une après l'autre ;
+// touche(i) est appelé à l'arrivée de la i-ème, fin() quand tout est retombé
+export function cometes(
+  c: HTMLCanvasElement,
+  depart: [number, number],
+  cibles: [number, number][],
+  touche: (i: number) => void,
+  fin: () => void,
+) {
+  const { q, W, H } = preparer(c);
+  if (!q || !cibles.length) return fin();
+  const t0 = performance.now();
+  const C = cibles.map(([tx, ty], i) => ({
+    tx,
+    ty,
+    st: i * 140,
+    col: VIF[FAMILLES_POUDRE[i % 4]].join(','),
+    hit: false,
+    tr: [] as [number, number][],
+  }));
+  const image = (now: number) => {
+    q.clearRect(0, 0, W, H);
+    let vivant = false;
+    C.forEach((k, i) => {
+      const t = Math.max(0, Math.min(1, (now - t0 - k.st) / 720));
+      if (t < 1) vivant = true;
+      if (t <= 0) return;
+      const e = 1 - Math.pow(1 - t, 3);
+      const mx = (depart[0] + k.tx) / 2;
+      const my = Math.min(depart[1], k.ty) - 80;
+      const u = 1 - e;
+      const X = u * u * depart[0] + 2 * u * e * mx + e * e * k.tx;
+      const Y = u * u * depart[1] + 2 * u * e * my + e * e * k.ty;
+      k.tr.push([X, Y]);
+      if (k.tr.length > 18) k.tr.shift();
+      const fondu = t < 1 ? 1 : Math.max(0, 1 - (now - t0 - k.st - 720) / 300);
+      if (fondu > 0) vivant = true;
+      k.tr.forEach((p, j) => {
+        const a = (j + 1) / k.tr.length;
+        q.fillStyle = `rgba(${k.col},${a * 0.85 * fondu})`;
+        q.beginPath();
+        q.arc(p[0], p[1], 1 + a * 3, 0, 6.283);
+        q.fill();
+      });
+      if (t >= 1 && !k.hit) {
+        k.hit = true;
+        touche(i);
+      }
+    });
+    if (vivant) requestAnimationFrame(image);
+    else {
+      q.clearRect(0, 0, W, H);
+      fin();
+    }
+  };
+  requestAnimationFrame(image);
+}
