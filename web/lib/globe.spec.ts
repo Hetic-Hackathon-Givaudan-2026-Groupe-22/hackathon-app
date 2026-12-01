@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { estTerre, pointsDeTerre, projeter, slerp, vec, VILLES } from './globe';
+import {
+  couleurTerre,
+  estTerre,
+  pointsDeTerre,
+  pointsDeTerreColores,
+  projeter,
+  routesSillages,
+  slerp,
+  vec,
+  VILLES,
+} from './globe';
 
 describe('globe (US-08)', () => {
   it('Paris est sur la terre, le milieu de l’Atlantique non', () => {
@@ -35,5 +45,48 @@ describe('globe (US-08)', () => {
       expect(Math.abs(la)).toBeLessThanOrEqual(90);
       expect(Math.abs(lo)).toBeLessThanOrEqual(180);
     }
+  });
+});
+
+describe('globe du design', () => {
+  it('colore glaces, déserts et prairies', () => {
+    expect(couleurTerre(70, 0)).toEqual([238, 242, 246]);
+    expect(couleurTerre(25, 10)).toEqual([226, 204, 152]);
+    expect(couleurTerre(45, 2)).toEqual([146, 192, 120]);
+  });
+
+  it('les points colorés sont des points de terre', () => {
+    const pts = pointsDeTerreColores(6);
+    expect(pts.length).toBeGreaterThan(50);
+    expect(pts[0].c).toHaveLength(3);
+  });
+
+  const t = (o: Partial<Parameters<typeof routesSillages>[0][number]>) => ({
+    slug: 'x',
+    famille: 'vert',
+    statut: 'signal_fort',
+    depart: 'Tokyo',
+    arrivees: ['Paris', 'New York'],
+    prochains: [] as string[],
+    ...o,
+  });
+
+  it('un trajet par marché touché, puis par prochain marché', () => {
+    const r = routesSillages([t({ prochains: ['Séoul'] })]);
+    expect(r.map((x) => [x.de, x.vers, x.prochain])).toEqual([
+      ['Tokyo', 'Paris', false],
+      ['Tokyo', 'New York', false],
+      ['Tokyo', 'Séoul', true],
+    ]);
+  });
+
+  it('une tendance éteinte : un seul trait, sans animation', () => {
+    const r = routesSillages([t({ statut: 'eteint' })]);
+    expect(r).toHaveLength(1);
+    expect(r[0].eteinte).toBe(true);
+  });
+
+  it('sans premier marché connu, pas de trajet', () => {
+    expect(routesSillages([t({ depart: null })])).toEqual([]);
   });
 });

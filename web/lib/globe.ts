@@ -278,3 +278,100 @@ export function slerp(a: Vec3, b: Vec3, t: number): Vec3 {
   const s2 = Math.sin(t * om) / so;
   return [a[0] * s1 + b[0] * s2, a[1] * s1 + b[1] * s2, a[2] * s1 + b[2] * s2];
 }
+
+// Couleur d'un point de terre (design Sillage) : glaces, déserts, forêts, prairies
+export function couleurTerre(la: number, lo: number): [number, number, number] {
+  if (la > 64 || la < -48) return [238, 242, 246];
+  if (
+    (la > 15 && la < 33 && lo > -17 && lo < 60) ||
+    (la > -30 && la < -20 && lo > 118 && lo < 142) ||
+    (la > 35 && la < 48 && lo > 55 && lo < 110)
+  )
+    return [226, 204, 152];
+  if (
+    la > -14 &&
+    la < 10 &&
+    ((lo > -78 && lo < -45) || (lo > 8 && lo < 30) || (lo > 95 && lo < 150))
+  )
+    return [96, 160, 98];
+  if (la > 50) return [132, 172, 120];
+  return [146, 192, 120];
+}
+
+export type PointTerre = { v: Vec3; c: [number, number, number] };
+
+// Terre en points colorés, un tous les 1,25 degré (globe du design), avec un
+// léger grain pour que les aplats ne paraissent pas plats
+export function pointsDeTerreColores(pas = 1.25): PointTerre[] {
+  const pts: PointTerre[] = [];
+  for (let la = -56; la <= 82; la += pas)
+    for (let lo = -180; lo < 180; lo += pas / Math.max(0.3, Math.cos(la * D)))
+      if (estTerre(la, lo)) {
+        const n = Math.sin(lo * 0.31) * Math.cos(la * 0.27) * 0.06;
+        const c = couleurTerre(la, lo).map((x) => Math.round(x * (1 + n)));
+        pts.push({ v: vec(la, lo), c: c as [number, number, number] });
+      }
+  return pts;
+}
+
+export type Route = {
+  slug: string;
+  de: string;
+  vers: string;
+  famille: string | null;
+  // Décalage de départ dans le cycle d'animation, de 0 à 0,64
+  decalage: number;
+  // Marché suivant prévu (trait en pointillés)
+  prochain: boolean;
+  // Tendance éteinte : un seul trait gris, sans animation
+  eteinte: boolean;
+};
+
+// Trajets à dessiner : du premier marché vers chaque marché touché, puis vers
+// les prochains (design Sillage, routes décalées pour ne pas partir ensemble)
+export function routesSillages(
+  tendances: {
+    slug: string;
+    famille: string | null;
+    statut: string | null;
+    depart: string | null;
+    arrivees: string[];
+    prochains: string[];
+  }[],
+): Route[] {
+  const routes: Route[] = [];
+  tendances.forEach((t, i) => {
+    if (!t.depart) return;
+    const base = { slug: t.slug, de: t.depart, famille: t.famille };
+    if (t.statut === 'eteint') {
+      if (t.arrivees[0])
+        routes.push({
+          ...base,
+          vers: t.arrivees[0],
+          decalage: 0,
+          prochain: false,
+          eteinte: true,
+        });
+      return;
+    }
+    t.arrivees.forEach((vers, j) =>
+      routes.push({
+        ...base,
+        vers,
+        decalage: Math.min(0.6, ((i * 0.07) % 0.45) + j * 0.06),
+        prochain: false,
+        eteinte: false,
+      }),
+    );
+    t.prochains.forEach((vers, j) =>
+      routes.push({
+        ...base,
+        vers,
+        decalage: Math.min(0.64, 0.42 + j * 0.08 + (i % 3) * 0.04),
+        prochain: true,
+        eteinte: false,
+      }),
+    );
+  });
+  return routes;
+}

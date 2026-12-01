@@ -3,15 +3,15 @@ import { Acces } from './acces';
 import { ChoixLangue } from './choix-langue';
 import { ApiStatus } from './api-status';
 import { Comete } from './logo';
+import { PoudreOuverture } from './poudre-ouverture';
 
-// Ouverture, reprise du prototype : accroche et accès au compte
+// Ouverture du design Sillage : plein écran, poudre animée, accès au compte
 export default function Accueil() {
   const t = useTranslations();
   return (
-    <section className="intro-page" aria-label={t('ouverture')}>
-      <div className="langue-accueil">
-        <ChoixLangue />
-      </div>
+    <section id="v-intro" aria-label={t('ouverture')}>
+      <PoudreOuverture />
+      <ChoixLangue />
       <div className="intro-in">
         <div className="brand" aria-label="Sillage">
           <Comete taille={64} anime />

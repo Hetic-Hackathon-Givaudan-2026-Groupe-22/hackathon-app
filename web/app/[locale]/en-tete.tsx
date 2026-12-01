@@ -48,12 +48,17 @@ export function EnTete() {
           Sillage
         </Link>
         <NavEtapes />
+        <span className="chip wait" style={{ marginLeft: 'auto' }}>
+          {t('demo_donnees_fictives')}
+        </span>
         <Link
-          href="/profil"
-          className="prof"
-          style={{ marginLeft: 'auto' }}
-          title={t('mon_profil')}
+          href="/historique"
+          className="step"
+          aria-current={chemin.startsWith('/historique') ? 'page' : undefined}
         >
+          {t('historique')}
+        </Link>
+        <Link href="/profil" className="prof" title={t('mon_profil')}>
           <span className="av" aria-hidden="true">
             {initiales(utilisateur.nom)}
           </span>
