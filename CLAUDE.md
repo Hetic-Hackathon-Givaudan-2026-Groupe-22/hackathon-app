@@ -23,4 +23,4 @@ npm workspaces (`api`, `web`), run from the repo root, inside the dev container.
 - `api/src/`: NestJS modules by domain: `tendances/`, `analyses/`, `auth/` (sessions by cookie, `session.guard.ts`, ADR 0012), `compte/`, `plan/`, `health/`. `configure-app.ts` sets the `/api` prefix and is shared by `main.ts` and the e2e tests. Drizzle schema in `db/schema.ts`, migrations in `api/drizzle/`.
 - Analyses: `analyses.service.ts` depends on the `AnalyseProvider` interface; `AnalyseSimulee` produces dummy results today. The real Data service will implement the contract in `ia/openapi.yaml`. Progress is followed by polling (ADR 0007), not push.
 - `web/`: Next.js App Router under `app/[locale]/` (next-intl, `fr`/`en`, `proxy.ts` handles the locale). Pure, tested logic in `web/lib/`; all API calls go through `web/lib/api.ts` to `/api/…`, which Next.js forwards to `API_URL`.
-- `docs/adr/`: decision records 0000–0016; check before changing stack or adding a dependency.
+- `docs/adr/`: decision records 0000–0017; check before changing stack or adding a dependency.

@@ -1,6 +1,6 @@
 # 0005. Simuler l'analyse dans l'API, derrière une interface remplaçable
 
-- Statut : acceptée
+- Statut : acceptée, révisée par [0017](0017-branchement-contrat-data-v0-3.md) : le simulateur devient le dernier repli
 - Date : 2026-11-12
 - Décideurs : Kuami (tech-lead)
 
