@@ -52,7 +52,7 @@ export function EnvoiAlerte({ id, plan }: { id: string; plan: Plan }) {
   }
 
   return (
-    <div className="card" style={{ marginTop: 20 }}>
+    <div className="card" id="sendCard">
       <div className="phead">
         <div>
           <div className="eyebrow">{t('prevenir_les_equipes')}</div>

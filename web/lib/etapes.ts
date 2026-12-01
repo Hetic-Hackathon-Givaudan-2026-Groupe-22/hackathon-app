@@ -30,8 +30,7 @@ export function etapes(chemin: string): Etape[] {
     { cle: 'etape_constellation', href: sous('/constellation') },
     { cle: 'etape_verdict', href: sous('/verdict') },
     { cle: 'etape_alerte', href: sous('/plan') },
-    // Le hub de données arrive avec le ticket #145
-    { cle: 'etape_donnees', href: null },
+    { cle: 'etape_donnees', href: '/donnees' },
   ];
   return liste.map((e) => ({ ...e, courante: estCourante(e.href, chemin) }));
 }
