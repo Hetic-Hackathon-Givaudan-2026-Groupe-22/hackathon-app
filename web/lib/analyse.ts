@@ -62,7 +62,11 @@ export type Analyse = {
   parametres?: { periodeMois: number; comparaisons: string[] };
   dureeMs: number;
   ecouleMs: number;
-  statut: 'en_cours' | 'terminee';
+  // echec : le service Data a refusé l'analyse, son message est dans erreur (ADR 0017)
+  statut: 'en_cours' | 'terminee' | 'echec';
+  erreur?: string | null;
+  // D'où vient le résultat : service Data, sa copie gardée, ou simulateur
+  provenance?: 'calculee' | 'precalculee' | 'copie' | 'simulee';
   agents: Agent[];
   messages?: Message[];
   chaine?: {

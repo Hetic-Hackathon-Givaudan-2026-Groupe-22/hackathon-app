@@ -1,0 +1,105 @@
+// Appels HTTP au service Data Sillage (ia/openapi.yaml v0.3.0, ADR 0017).
+// Deux issues possibles hors succès : un refus (le service a répondu « non »)
+// ou une panne (pas de réponse, délai dépassé, réponse hors contrat).
+import type { z } from 'zod';
+import {
+  erreurSchema,
+  reponseAnalyseSchema,
+  type ReponseAnalyse,
+} from './contrat-sillage.js';
+
+// 400 hors périmètre, 404 tendance inconnue, 422 données insuffisantes
+export class RefusSillage extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+  }
+}
+
+export class PanneSillage extends Error {
+  // false : le service n'a pas répondu du tout (injoignable, délai dépassé)
+  constructor(
+    message: string,
+    readonly joignable: boolean,
+  ) {
+    super(message);
+  }
+}
+
+const REFUS = new Set([400, 404, 422]);
+
+export type OptionsClient = {
+  // Adresse du service, sans / final : DATA_URL dans api/.env
+  base: string;
+  delaiMs: number;
+  fetch?: typeof fetch;
+};
+
+export class ClientSillage {
+  private readonly fetch: typeof fetch;
+
+  constructor(private readonly o: OptionsClient) {
+    this.fetch = o.fetch ?? globalThis.fetch;
+  }
+
+  // POST /sillage/analyses : l'analyse calculée (ou précalculée) par le service
+  analyser(corps: {
+    tendance: string;
+    nom: string;
+    famille: string;
+    periodeMois: number;
+    comparer?: string[];
+  }): Promise<ReponseAnalyse> {
+    return this.appeler('/sillage/analyses', reponseAnalyseSchema, {
+      method: 'POST',
+      body: JSON.stringify(corps),
+    });
+  }
+
+  // GET /sillage/analyses/{slug} : l'analyse précalculée, sans relancer le calcul
+  precalculee(slug: string): Promise<ReponseAnalyse> {
+    return this.appeler(
+      `/sillage/analyses/${encodeURIComponent(slug)}`,
+      reponseAnalyseSchema,
+    );
+  }
+
+  private async appeler<T>(
+    chemin: string,
+    schema: z.ZodType<T>,
+    init: RequestInit = {},
+  ): Promise<T> {
+    let res: Response;
+    try {
+      res = await this.fetch(`${this.o.base}${chemin}`, {
+        ...init,
+        headers: {
+          'content-type': 'application/json',
+          // Le tunnel ngrok de la démo affiche sinon une page d'avertissement
+          'ngrok-skip-browser-warning': 'true',
+        },
+        signal: AbortSignal.timeout(this.o.delaiMs),
+      });
+    } catch (e) {
+      throw new PanneSillage(
+        `Service Data injoignable : ${(e as Error).name}`,
+        false,
+      );
+    }
+    const corps: unknown = await res.json().catch(() => null);
+    if (REFUS.has(res.status)) {
+      const erreur = erreurSchema.safeParse(corps);
+      throw new RefusSillage(
+        erreur.success ? erreur.data.message : `Refus du service Data`,
+        res.status,
+      );
+    }
+    if (!res.ok)
+      throw new PanneSillage(`Service Data : HTTP ${res.status}`, true);
+    const lu = schema.safeParse(corps);
+    if (!lu.success) throw new PanneSillage('Réponse hors contrat', true);
+    return lu.data;
+  }
+}

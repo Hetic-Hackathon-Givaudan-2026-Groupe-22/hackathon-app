@@ -39,7 +39,7 @@ export function SuiviAnalyse({
         setAnalyse(a);
         setEcoule(a.ecouleMs);
         setErreur(null);
-        if (a.statut === 'terminee') fini = true;
+        if (a.statut !== 'en_cours') fini = true;
       } catch (e) {
         setErreur((e as Error).message);
       }
@@ -62,7 +62,7 @@ export function SuiviAnalyse({
   }, [slug]);
 
   useEffect(() => {
-    if (!analyse || analyse.statut === 'terminee') return;
+    if (!analyse || analyse.statut !== 'en_cours') return;
     const t = setInterval(
       () => setEcoule((e) => Math.min(e + 100, analyse.dureeMs)),
       100,
@@ -80,6 +80,17 @@ export function SuiviAnalyse({
       </div>
     );
   if (!analyse) return <p className="note view">{tr('chargement')}</p>;
+  // Le service Data a refusé l'analyse : son message, pas un résultat inventé
+  if (analyse.statut === 'echec')
+    return (
+      <div className="empty view">
+        <b>{tr('analyse_impossible')}</b>
+        <span>{analyse.erreur}</span>
+        <Link href="/tendances" className="lnk">
+          {tr('retour_aux_tendances')}
+        </Link>
+      </div>
+    );
 
   const { perimetre } = analyse;
   const enCours = analyse.statut === 'en_cours';
