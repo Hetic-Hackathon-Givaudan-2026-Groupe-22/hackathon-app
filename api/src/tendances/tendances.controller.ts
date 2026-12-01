@@ -10,6 +10,7 @@ import type { Request } from 'express';
 import { z } from 'zod';
 import { AuthService } from '../auth/auth.service.js';
 import { COOKIE_SESSION, lireCookie } from '../auth/cookie.js';
+import { DonneesSillageService } from '../donnees/donnees-sillage.service.js';
 import { TendancesService } from './tendances.service.js';
 
 // Paramètres de GET /api/tendances, validés par Zod (ADR 0008)
@@ -20,11 +21,27 @@ export const rechercheSchema = z.object({
 // Identifiant d'une tendance dans l'URL : « pistache », « fleur-oranger »
 export const slugSchema = z.string().regex(/^[a-z0-9-]{1,60}$/);
 
+// Paramètres de GET /api/tendances/:slug/courbe (contrat Data v0.3.0)
+export const courbeSchema = z.object({
+  periodeMois: z.coerce
+    .number()
+    .pipe(z.union([z.literal(6), z.literal(12), z.literal(24)]))
+    .default(24),
+  // Mode rejoué : seules les données antérieures à cette date (US-22)
+  dateFigee: z.iso.date().optional(),
+  // Comparer à une tendance de référence passée (dalgona)
+  comparer: z
+    .enum(['true', 'false'])
+    .transform((v) => v === 'true')
+    .default(true),
+});
+
 @Controller('tendances')
 export class TendancesController {
   constructor(
     private readonly tendances: TendancesService,
     private readonly auth: AuthService,
+    private readonly donnees: DonneesSillageService,
   ) {}
 
   // La personne connectée, si elle l'est : ses tendances suivies passent en tête (US-06)
@@ -60,5 +77,20 @@ export class TendancesController {
     );
     if (!tendance) throw new NotFoundException('Tendance introuvable');
     return tendance;
+  }
+
+  // GET /api/tendances/:slug/courbe : séries par pays et phases M3 (Constellation)
+  @Get(':slug/courbe')
+  courbe(
+    @Param('slug', { schema: slugSchema }) slug: string,
+    @Query({ schema: courbeSchema }) q: z.infer<typeof courbeSchema>,
+  ) {
+    return this.donnees.courbe(slug, q);
+  }
+
+  // GET /api/tendances/:slug/prevision : prochains marchés et risque prix (Alerte)
+  @Get(':slug/prevision')
+  prevision(@Param('slug', { schema: slugSchema }) slug: string) {
+    return this.donnees.prevision(slug);
   }
 }

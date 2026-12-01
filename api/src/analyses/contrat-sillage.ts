@@ -161,3 +161,100 @@ export const ficheSchema = tendanceResumeSchema.extend({
 });
 
 export type TendanceFiche = z.infer<typeof ficheSchema>;
+
+// Courbes par pays et phases M3 (écran Constellation, « Rejouer le passé »)
+const seriePaysSchema = z.object({
+  code: z.string(),
+  nomPays: z.string(),
+  requete: z.string(),
+  points: z.array(
+    z.object({
+      date: z.string().regex(/^\d{4}-\d{2}$/),
+      indice: z.number().min(0).max(100),
+    }),
+  ),
+});
+
+export const courbeSchema = z.object({
+  slug: z.string(),
+  periodeMois: z.union([z.literal(6), z.literal(12), z.literal(24)]),
+  dateFigee: nullable(z.string()),
+  pays: z.array(seriePaysSchema),
+  phases: z.array(
+    z.object({
+      pays: z.string(),
+      debut: z.string(),
+      fin: z.string(),
+      phase: z.enum([
+        'emergence',
+        'croissance',
+        'plateau',
+        'repli',
+        'faible_attention',
+      ]),
+      phaseM3: z.string(),
+    }),
+  ),
+  comparaison: nullable(
+    z.object({
+      slug: z.string(),
+      nom: z.string(),
+      raison: z.string(),
+      pays: z.array(seriePaysSchema),
+    }),
+  ),
+  avertissement: z.string(),
+  sources: z.array(sourceSchema),
+  meta: metaSchema,
+});
+
+export type Courbe = z.infer<typeof courbeSchema>;
+
+// Prévision cross-market (écran Alerte)
+export const previsionSchema = z.object({
+  slug: z.string(),
+  prochainsMarches: z.array(
+    z.object({
+      pays: z.string(),
+      delaiMois: z.number().int(),
+      confiance: z.enum(['faible', 'moyenne', 'elevee']),
+    }),
+  ),
+  risquePrix: z.object({
+    niveau: nullable(z.enum(['faible', 'moyen', 'eleve'])),
+    explication: z.string(),
+    source: nullable(sourceSchema),
+    demo: z.boolean(),
+  }),
+  fenetreLancement: nullable(z.object({ debut: z.string(), fin: z.string() })),
+  indicesPrevusM3: z.array(
+    z.object({
+      pays: z.string(),
+      points: z.array(z.object({ date: z.string(), indice: z.number() })),
+    }),
+  ),
+  manquants: z.array(manquantSchema),
+  sources: z.array(sourceSchema),
+  meta: metaSchema,
+});
+
+export type Prevision = z.infer<typeof previsionSchema>;
+
+// État du service, de ses modules et de ses sources (écran Données)
+export const santeSchema = z.object({
+  status: z.enum(['ok', 'degrade', 'ko']),
+  versionContrat: z.string(),
+  modules: z.record(z.string(), z.enum(['ok', 'indisponible'])),
+  sources: z.array(
+    z.object({
+      cle: z.string(),
+      nom: z.string(),
+      statut: z.enum(['connecte', 'a_connecter', 'indisponible']),
+      miseAJour: nullable(z.string()),
+      raison: z.string().optional(),
+    }),
+  ),
+  meta: metaSchema,
+});
+
+export type Sante = z.infer<typeof santeSchema>;
