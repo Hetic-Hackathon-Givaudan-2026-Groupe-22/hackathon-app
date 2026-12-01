@@ -25,7 +25,18 @@ export type Message = {
   sources: Source[];
 };
 
-export type Maillon = { nom: string; detail: string; source: string };
+// Maillon de la chaîne ; les chiffres du prix viennent du contrat Data v0.3.0
+export type Maillon = {
+  nom: string;
+  detail: string;
+  source: string;
+  valeurDebut?: number | null;
+  valeurFin?: number | null;
+  unite?: string | null;
+  variationPct?: number | null;
+  periode?: string | null;
+  demo?: boolean;
+};
 
 // Substitut d'une matière sous tension (US-21) ; prix null = à chiffrer par Data
 export type Substitut = {
