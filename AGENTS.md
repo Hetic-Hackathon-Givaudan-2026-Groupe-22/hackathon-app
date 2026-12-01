@@ -14,7 +14,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 - API NestJS dans `api/src/` : un module par domaine (`tendances/`, `analyses/`), préfixe `/api` posé par `configure-app.ts`.
 - Schéma dans `api/src/db/schema.ts` ; après une modification, `npm run db:generate -w api` crée la migration dans `api/drizzle/` (ADR 0006). `db/init/` ne crée que la base vide.
 - Toute entrée de l'API est validée par un schéma Zod, `@Body({ schema })` ou `@Param(..., { schema })` (ADR 0008).
-- L'analyse vient de l'interface `AnalyseProvider` ; aujourd'hui `AnalyseSimulee` (`mode: "dummy"`, ADR 0005). Le service Data se branchera là, contre `ia/openapi.yaml`, sans toucher au front.
+- L'analyse vient de l'interface `AnalyseProvider`, implémentée par `AnalyseSillage` (ADR 0017) : le service Data désigné par `DATA_URL` (`api/.env`), selon `ia/openapi.yaml` v0.3.0, puis ses replis (analyse précalculée, dernière copie en base, `AnalyseSimulee` en `mode: "dummy"`). Sans `DATA_URL`, l'API simule (ADR 0005).
 - Front Next.js dans `web/app/`, composants daisyUI (ADR 0009) ; la logique testable va dans `web/lib/` avec son `*.spec.ts`.
 - Front traduit avec next-intl (ADR 0016) : pages sous `web/app/[locale]/`, textes dans `web/messages/fr.json` et `en.json`, liens et navigation depuis `web/i18n/navigation.ts`.
 - Le front n'appelle que `/api/…` (`web/lib/api.ts`) ; Next.js relaie vers `API_URL`.
@@ -22,7 +22,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 
 ## Décisions
 
-- Lis `docs/adr/` avant d'ajouter une dépendance ou de changer de composant : dev container (0000), NestJS et Next.js (0001), PostgreSQL 17 (0002), service Data Sillage (0003), analyse simulée (0005), Drizzle (0006), suivi par interrogation (0007), Zod (0008), daisyUI (0009, remplacé par 0011), docker compose (0010).
+- Lis `docs/adr/` avant d'ajouter une dépendance ou de changer de composant : dev container (0000), NestJS et Next.js (0001), PostgreSQL 17 (0002), service Data Sillage (0003, remplacé par 0017), analyse simulée (0005), Drizzle (0006), suivi par interrogation (0007), Zod (0008), daisyUI (0009, remplacé par 0011), docker compose (0010), design du prototype (0011), comptes (0012), globe (0014), alerte simulée (0015), next-intl (0016), branchement du contrat Data v0.3 (0017).
 - Ne contredis pas un ADR au statut « acceptée ».
 - S'il faut en changer, propose un nouvel ADR, puis arrête-toi.
 

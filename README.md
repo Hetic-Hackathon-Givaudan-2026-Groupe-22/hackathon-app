@@ -2,7 +2,9 @@
 
 Sillage aide une analyste Consumer Insights à distinguer un buzz passager d'une tendance durable. Cinq agents confrontent les preuves (recherches, lancements, prix des matières) ; Sillage propose un verdict sourcé, que l'analyste valide ou corrige.
 
-> **Démonstration** : le service Data (modèle d'IA, `ia/openapi.yaml`) n'est pas encore branché. L'analyse est simulée par l'API (ADR 0005) et chaque écran le signale. Seul le prix de la pistache (Financial Times, 19/04/2025) est une donnée réelle.
+> **Démonstration** : l'API appelle le service Data de l'équipe Data (modèles M1 à M5, contrat `ia/openapi.yaml` v0.3.0) quand `DATA_URL` est renseignée (ADR 0017). Sans lui, ou s'il ne répond pas, elle reprend la dernière analyse reçue, puis simule l'analyse (ADR 0005) ; une analyse simulée est signalée à l'écran.
+>
+> Pour brancher le service : `DATA_URL=https://….ngrok-free.app docker compose up`, ou `DATA_URL=…` dans `api/.env` (jamais commitée).
 
 ## Lancer la démo
 

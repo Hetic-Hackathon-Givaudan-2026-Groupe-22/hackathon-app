@@ -60,6 +60,9 @@ services:
       npm run start -w api'
     environment:
       DATABASE_URL: postgres://app:app@db:5432/app
+      # Service Data Sillage (ADR 0017) : DATA_URL=https://….ngrok-free.app docker compose up ;
+      # vide, l'API simule les analyses
+      DATA_URL: ${DATA_URL:-}
     ports:
       - '${API_PORT:-3000}:3000'
     depends_on:

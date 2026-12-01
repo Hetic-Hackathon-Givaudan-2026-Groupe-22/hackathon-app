@@ -3,6 +3,7 @@ import {
   ConflictException,
   Inject,
   Injectable,
+  Logger,
   NotFoundException,
 } from '@nestjs/common';
 import { asc, desc, eq, inArray } from 'drizzle-orm';
@@ -14,28 +15,58 @@ import {
   tendances,
   verdicts,
 } from '../db/schema.js';
-import { ANALYSE_PROVIDER, type AnalyseProvider } from './analyse-provider.js';
+import {
+  ANALYSE_PROVIDER,
+  type AnalyseProvider,
+  type DemandeAnalyse,
+  type Resolution,
+} from './analyse-provider.js';
 import { statutsAgents } from './agents.js';
 import { courbeSimulee } from './courbe.js';
 
-// Durée simulée d'une analyse ; ANALYSE_DUREE_MS=0 dans les tests
-export function dureeAnalyseMs(): number {
-  const v = Number(process.env.ANALYSE_DUREE_MS);
-  return Number.isFinite(v) && v >= 0 ? v : 15_000;
+function msDepuisEnv(nom: string, defaut: number): number {
+  const brut = process.env[nom];
+  const v = Number(brut);
+  return brut !== undefined && brut !== '' && Number.isFinite(v) && v >= 0
+    ? v
+    : defaut;
 }
+
+// Durée de révélation d'une analyse ; ANALYSE_DUREE_MS=0 dans les tests
+export function dureeAnalyseMs(): number {
+  return msDepuisEnv('ANALYSE_DUREE_MS', 15_000);
+}
+
+// Attente maximale de POST /api/analyses avant de rendre l'identifiant
+export function attenteLancementMs(): number {
+  return msDepuisEnv('ANALYSE_ATTENTE_MS', 3_000);
+}
+
+// Au-delà, une analyse encore en attente est résolue hors ligne : le délai du
+// service Data (60 s) plus une marge
+export function delaiAbandonMs(): number {
+  return msDepuisEnv('ANALYSE_ABANDON_MS', 90_000);
+}
+
+const attendre = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 @Injectable()
 export class AnalysesService {
+  private readonly log = new Logger(AnalysesService.name);
+
   constructor(
     @Inject(DRIZZLE) private readonly db: Database,
     @Inject(ANALYSE_PROVIDER) private readonly provider: AnalyseProvider,
   ) {}
 
-  // Lance l'analyse d'une tendance (US-14) : tout est produit et enregistré
-  // tout de suite, puis révélé au fil du temps écoulé (ADR 0007)
+  // Lance l'analyse d'une tendance (US-14) : l'analyse est créée en attente,
+  // le service Data est appelé en arrière-plan (ADR 0017), puis le résultat est
+  // révélé au fil du temps écoulé (ADR 0007). Rend l'identifiant dès que le
+  // résultat est là, ou après le délai d'attente : le front suit l'avancement.
   async lancer(
     slug: string,
-    parametres: { periodeMois?: number; comparer?: string[] } = {},
+    parametres: { periodeMois?: 6 | 12 | 24; comparer?: string[] } = {},
   ): Promise<{ id: number }> {
     const [tendance] = await this.db
       .select()
@@ -56,27 +87,63 @@ export class AnalysesService {
       }
     }
 
-    const r = this.provider.analyser(tendance);
-    return this.db.transaction(async (tx) => {
-      const [analyse] = await tx
-        .insert(analyses)
-        .values({
-          tendanceId: tendance.id,
-          marche: r.marche,
-          periode: `${periodeMois} derniers mois`,
-          periodeMois,
-          comparaisons,
-          mode: r.mode,
-          dureeMs: dureeAnalyseMs(),
-          chaine: r.chaine,
-        })
-        .returning({ id: analyses.id });
+    const [analyse] = await this.db
+      .insert(analyses)
+      .values({
+        tendanceId: tendance.id,
+        marche: '',
+        periode: `${periodeMois} derniers mois`,
+        periodeMois,
+        comparaisons,
+        mode: 'dummy',
+        dureeMs: dureeAnalyseMs(),
+        chaine: { notes: [], matieres: [], prix: [] },
+        etat: 'en_attente',
+      })
+      .returning({ id: analyses.id });
 
-      for (const m of r.messages) {
+    const demande = { tendance, periodeMois, comparer: comparaisons };
+    const remplissage = this.provider
+      .analyser(demande)
+      .then((r) => this.enregistrer(analyse.id, r))
+      .catch((e: unknown) => this.secourir(analyse.id, demande, e));
+    await Promise.race([remplissage, attendre(attenteLancementMs())]);
+    return { id: analyse.id };
+  }
+
+  // Une panne imprévue (base, bug) ne laisse pas l'analyse en attente : repli hors ligne
+  private async secourir(id: number, demande: DemandeAnalyse, e: unknown) {
+    this.log.error(`Analyse ${id} : ${(e as Error).message}`);
+    try {
+      await this.enregistrer(id, await this.provider.horsLigne(demande));
+    } catch (e2) {
+      this.log.error(`Analyse ${id}, repli : ${(e2 as Error).message}`);
+    }
+  }
+
+  // Écrit le résultat d'une analyse encore en attente ; une seule fois
+  private async enregistrer(id: number, r: Resolution): Promise<void> {
+    await this.db.transaction(async (tx) => {
+      const [ligne] = await tx
+        .select({ etat: analyses.etat })
+        .from(analyses)
+        .where(eq(analyses.id, id))
+        .for('update');
+      if (ligne?.etat !== 'en_attente') return;
+
+      if (r.etat === 'echec') {
+        await tx
+          .update(analyses)
+          .set({ etat: 'echec', erreur: r.message })
+          .where(eq(analyses.id, id));
+        return;
+      }
+      const { resultat } = r;
+      for (const m of resultat.messages) {
         const [msg] = await tx
           .insert(messages)
           .values({
-            analyseId: analyse.id,
+            analyseId: id,
             tour: m.tour,
             agent: m.agent,
             repondA: m.repondA,
@@ -92,14 +159,52 @@ export class AnalysesService {
             .values(m.sources.map((s) => ({ ...s, messageId: msg.id })));
         }
       }
-
-      await tx.insert(verdicts).values({ analyseId: analyse.id, ...r.verdict });
-      return { id: analyse.id };
+      await tx.insert(verdicts).values({ analyseId: id, ...resultat.verdict });
+      await tx
+        .update(analyses)
+        .set({
+          etat: 'recue',
+          provenance: r.provenance,
+          mode: resultat.mode,
+          marche: resultat.marche,
+          chaine: resultat.chaine,
+        })
+        .where(eq(analyses.id, id));
     });
   }
 
   // État de l'analyse, interrogé chaque seconde par le front (ADR 0007)
   async obtenir(id: number) {
+    await this.resoudreSiEnRetard(id);
+    return this.lire(id);
+  }
+
+  // Analyse restée en attente au-delà du délai du service (API redémarrée
+  // pendant l'appel) : résolue hors ligne plutôt qu'interrogée sans fin
+  private async resoudreSiEnRetard(id: number) {
+    const [a] = await this.db
+      .select()
+      .from(analyses)
+      .where(eq(analyses.id, id));
+    if (
+      !a ||
+      a.etat !== 'en_attente' ||
+      Date.now() - a.demarreeLe.getTime() <= delaiAbandonMs()
+    )
+      return;
+    const [tendance] = await this.db
+      .select()
+      .from(tendances)
+      .where(eq(tendances.id, a.tendanceId));
+    const demande: DemandeAnalyse = {
+      tendance,
+      periodeMois: a.periodeMois as DemandeAnalyse['periodeMois'],
+      comparer: a.comparaisons,
+    };
+    await this.enregistrer(id, await this.provider.horsLigne(demande));
+  }
+
+  private async lire(id: number) {
     const [ligne] = await this.db
       .select({ analyse: analyses, tendance: tendances })
       .from(analyses)
@@ -109,13 +214,21 @@ export class AnalysesService {
     const { analyse, tendance } = ligne;
 
     const ecouleMs = Math.max(0, Date.now() - analyse.demarreeLe.getTime());
-    const terminee = ecouleMs >= analyse.dureeMs;
+    const recue = analyse.etat === 'recue';
+    const terminee = recue && ecouleMs >= analyse.dureeMs;
+    // En attente du service : les agents travaillent, aucun n'a fini
+    const dureeAgents = recue ? analyse.dureeMs : Math.max(analyse.dureeMs, 1);
+    const ecouleAgents = recue
+      ? ecouleMs
+      : Math.min(ecouleMs, dureeAgents * 0.9);
+    // Tant que le service n'a pas répondu, ni mode ni marché : rien n'est encore connu
     const base = {
       id: analyse.id,
-      mode: analyse.mode,
+      mode: recue ? analyse.mode : null,
+      provenance: recue ? analyse.provenance : null,
       perimetre: {
         tendance: { slug: tendance.slug, nom: tendance.nom },
-        marche: analyse.marche,
+        marche: recue ? analyse.marche : null,
         periode: analyse.periode,
       },
       demarreeLe: analyse.demarreeLe.toISOString(),
@@ -125,8 +238,15 @@ export class AnalysesService {
       },
       dureeMs: analyse.dureeMs,
       ecouleMs: Math.min(ecouleMs, analyse.dureeMs),
-      statut: terminee ? ('terminee' as const) : ('en_cours' as const),
-      agents: statutsAgents(ecouleMs, analyse.dureeMs),
+      statut:
+        analyse.etat === 'echec'
+          ? ('echec' as const)
+          : terminee
+            ? ('terminee' as const)
+            : ('en_cours' as const),
+      agents: statutsAgents(ecouleAgents, dureeAgents),
+      // Refus du service Data (tendance inconnue, données insuffisantes)
+      erreur: analyse.erreur,
     };
     if (!terminee) return base;
 
@@ -191,7 +311,7 @@ export class AnalysesService {
 
   // Un verdict ne se décide qu'une fois l'analyse terminée, et une seule fois
   private async verdictADecider(id: number) {
-    const analyse = await this.obtenir(id);
+    const analyse = await this.lire(id);
     if (analyse.statut !== 'terminee' || !('verdict' in analyse)) {
       throw new ConflictException(
         'Analyse en cours : verdict pas encore proposé',

@@ -1,5 +1,10 @@
 import { Module } from '@nestjs/common';
 import { ANALYSE_PROVIDER } from './analyse-provider.js';
+import {
+  AnalyseSillage,
+  CLIENT_SILLAGE,
+  clientDepuisEnv,
+} from './analyse-sillage.js';
 import { AnalyseSimulee } from './analyse-simulee.js';
 import { AnalysesController } from './analyses.controller.js';
 import { AnalysesService } from './analyses.service.js';
@@ -9,8 +14,10 @@ import { AnalysesService } from './analyses.service.js';
   exports: [AnalysesService],
   providers: [
     AnalysesService,
-    // Le simulateur tant que le service Data n'est pas prêt (ADR 0005)
-    { provide: ANALYSE_PROVIDER, useClass: AnalyseSimulee },
+    AnalyseSimulee,
+    // Service Data Sillage si DATA_URL est renseignée, avec replis (ADR 0017)
+    { provide: CLIENT_SILLAGE, useFactory: () => clientDepuisEnv() },
+    { provide: ANALYSE_PROVIDER, useClass: AnalyseSillage },
   ],
 })
 export class AnalysesModule {}
