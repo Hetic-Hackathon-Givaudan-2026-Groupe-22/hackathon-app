@@ -5,8 +5,8 @@ import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useEffect, useState } from 'react';
 import { apiGet, type Tendance } from '@/lib/api';
-import { couleurFamille, statutTendance } from '@/lib/famille';
-import { formatMois } from '@/lib/format';
+import { couleurFamille, libelleFamille, statutTendance } from '@/lib/famille';
+import { formatDate } from '@/lib/format';
 import { BoutonLancerAnalyse } from './bouton-lancer-analyse';
 
 // US-13 : la fiche d'une tendance, pour juger si elle mérite une analyse
@@ -44,8 +44,9 @@ export function FicheTendance({ slug }: { slug: string }) {
       <div className="head" style={{ marginTop: 14 }}>
         <div>
           <div className="eyebrow">
-            {t('fiche_tendance_observee_depuis')}{' '}
-            {formatMois(tendance.dateDebut, locale)}
+            {tendance.miseAJour
+              ? `${t('fiche_tendance_donnees_au')} ${formatDate(tendance.miseAJour, locale)}`
+              : t('fiche_tendance')}
           </div>
           <h2
             className="t"
@@ -62,11 +63,18 @@ export function FicheTendance({ slug }: { slug: string }) {
             {tendance.nom}
           </h2>
           <div className="cl">
-            <span className="chip off">{tendance.famille}</span>
+            <span className="chip off">
+              {td(libelleFamille(tendance.famille))}
+            </span>
             <span className={`chip ${statut.chip}`}>{td(statut.libelle)}</span>
             {tendance.suivie && <span className="chip go">{t('suivie')}</span>}
           </div>
           <p className="lede">{tendance.description}</p>
+          {tendance.pourquoi && (
+            <p className="note" style={{ margin: 0 }}>
+              <b>{t('pourquoi_2')}</b> {tendance.pourquoi}
+            </p>
+          )}
         </div>
       </div>
 
@@ -74,12 +82,30 @@ export function FicheTendance({ slug }: { slug: string }) {
         {t('signaux_cles')}
       </div>
       <div className="sig">
-        {tendance.signaux.map((s) => (
-          <div key={s.libelle} className="card">
-            <span className="note">{s.libelle}</span>
-            <span className="val">{s.valeur}</span>
+        {tendance.signaux.length === 0 && (
+          <p className="note">{td('À venir')}</p>
+        )}
+        {tendance.signaux.map((s, i) => (
+          <div key={`${s.libelle}-${s.pays ?? i}`} className="card">
             <span className="note">
-              {t('source')} {s.source}{' '}
+              {s.libelle}
+              {s.pays && ` · ${s.pays}`}
+            </span>
+            <span className="val">
+              {typeof s.valeur === 'number'
+                ? s.valeur.toLocaleString(locale)
+                : s.valeur}
+            </span>
+            <span className="note">{s.unite}</span>
+            <span className="note">
+              {t('source')}{' '}
+              {s.source.url ? (
+                <a href={s.source.url} target="_blank" rel="noreferrer">
+                  {s.source.editeur}
+                </a>
+              ) : (
+                s.source.editeur
+              )}{' '}
               {s.demo && (
                 <span className="ph">{t('valeur_de_demonstration')}</span>
               )}

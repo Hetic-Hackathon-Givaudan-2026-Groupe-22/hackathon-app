@@ -7,7 +7,7 @@ import { useEffect, useState } from 'react';
 import { apiGet, type TendanceResume } from '@/lib/api';
 import { couleurFamille, statutTendance } from '@/lib/famille';
 import { filtrer, SANS_FILTRE, type Filtres } from '@/lib/filtres';
-import { formatMois } from '@/lib/format';
+import { texteTrajet } from '@/lib/catalogue';
 import { BarreFiltres } from './barre-filtres';
 import { Globe } from './globe';
 import { LegendeStatuts } from './legende';
@@ -126,13 +126,14 @@ export function ListeTendances() {
                       </span>
                     </div>
                     <div className="why">
-                      <b>{tr('famille_2')}</b>
-                      <span>{td(t.famille)}</span>
+                      <b>{tr('pourquoi_2')}</b>
+                      <span>{t.pourquoi ?? td('À venir')}</span>
                     </div>
                     <div className="f">
                       <span className="note">
-                        {t.origine} → {t.pays.slice(0, 3).join(', ')}{' '}
-                        {tr('depuis_2')} {formatMois(t.dateDebut, locale)}
+                        {texteTrajet(t) ?? td('À venir')}
+                        {t.dureeMois !== null &&
+                          ` · ${tr('depuis_n_mois', { n: t.dureeMois })}`}
                       </span>
                       <span className="go-a">
                         {tr('voir_la_fiche')} <span aria-hidden="true">›</span>

@@ -11,6 +11,10 @@ import {
   timestamp,
 } from 'drizzle-orm/pg-core';
 import type { ResultatAnalyse } from '../analyses/analyse-provider.js';
+import type {
+  TendanceFiche,
+  TendanceResume,
+} from '../analyses/contrat-sillage.js';
 
 export type Signal = {
   libelle: string;
@@ -97,6 +101,15 @@ export const analyses = pgTable('analyses', {
   // calculee | precalculee | copie | simulee : d'où vient le résultat
   provenance: text('provenance').notNull().default('simulee'),
   erreur: text('erreur'),
+});
+
+// Dernier catalogue et dernière fiche reçus du service Data pour une tendance
+// (ADR 0017) ; le seed en pose une première copie, tirée des exemples du contrat
+export const catalogueSillage = pgTable('catalogue_sillage', {
+  slug: text('slug').primaryKey(),
+  resume: jsonb('resume').$type<TendanceResume>().notNull(),
+  fiche: jsonb('fiche').$type<TendanceFiche>(),
+  recueLe: timestamp('recue_le', { withTimezone: true }).notNull().defaultNow(),
 });
 
 // Dernière analyse reçue du service Data pour une tendance, avec les paramètres

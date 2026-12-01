@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
 import type { TendanceResume } from '@/lib/api';
 import { couleurFamille, statutTendance } from '@/lib/famille';
+import { texteTrajet, trajet } from '@/lib/catalogue';
 import { LegendeGlobe } from './legende';
 import {
   pointsDeTerre,
@@ -109,12 +110,13 @@ export function Globe({ tendances }: { tendances: TendanceResume[] }) {
       reperes = [];
       const avance = ((now - t0) / 6000) % 1;
       for (const t of liste.current) {
-        const depart = VILLES[t.origine];
+        const { depart: villeDepart, arrivees } = trajet(t);
+        const depart = villeDepart ? VILLES[villeDepart] : undefined;
         if (!depart) continue;
         const A = vec(...depart);
         const col = couleurFamille(t.famille);
-        const eteinte = t.statut === 'en_baisse';
-        for (const nomPays of t.pays) {
+        const eteinte = t.statut === 'eteint';
+        for (const nomPays of arrivees) {
           const arrivee = VILLES[nomPays];
           if (!arrivee) continue;
           const B = vec(...arrivee);
@@ -266,9 +268,7 @@ export function Globe({ tendances }: { tendances: TendanceResume[] }) {
         >
           <b>{bulle.t.nom}</b> · {td(statutTendance(bulle.t.statut).libelle)}
           <br />
-          <span style={{ fontWeight: 500 }}>
-            {bulle.t.origine} → {bulle.t.pays.join(', ')}
-          </span>
+          <span style={{ fontWeight: 500 }}>{texteTrajet(bulle.t, 4)}</span>
         </div>
       )}
     </div>

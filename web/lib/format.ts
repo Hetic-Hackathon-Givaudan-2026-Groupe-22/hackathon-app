@@ -17,6 +17,16 @@ export function formatMois(isoDate: string, locale = 'fr-FR'): string {
   });
 }
 
+// « 2026-10-31 » -> « 31/10/2026 » (date des données du service Data)
+export function formatDate(isoDate: string, locale = 'fr-FR'): string {
+  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString(locale, {
+    day: '2-digit',
+    month: '2-digit',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 const STATUTS: Record<string, string> = {
   emergente: 'Émergente',
   en_hausse: 'En hausse',

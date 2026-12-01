@@ -27,12 +27,13 @@ export function nombreFiltresActifs(f: Filtres): number {
     .length;
 }
 
-// Valeurs proposées, tirées des tendances elles-mêmes, triées
+// Valeurs proposées, tirées des tendances elles-mêmes, triées ;
+// une valeur pas encore reçue de la Data (null) n'est pas proposée
 export function valeursDe(
   liste: TendanceResume[],
   cle: 'famille' | 'statut',
 ): string[] {
-  return [...new Set(liste.map((t) => t[cle]))].sort((a, b) =>
-    a.localeCompare(b),
-  );
+  return [...new Set(liste.map((t) => t[cle]))]
+    .filter((v): v is NonNullable<typeof v> => v !== null)
+    .sort((a, b) => a.localeCompare(b));
 }

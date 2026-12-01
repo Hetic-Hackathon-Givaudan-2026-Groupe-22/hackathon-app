@@ -4,7 +4,7 @@ import { useTd } from '@/lib/traduction';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { apiGet, type TendanceResume } from '@/lib/api';
-import { couleurFamille } from '@/lib/famille';
+import { couleurFamille, libelleFamille } from '@/lib/famille';
 
 // Cases à cocher du prototype pour choisir les tendances suivies (US-06)
 export function ChoixTendances({
@@ -57,7 +57,7 @@ export function ChoixTendances({
             />
             <span className="t">
               <b>{t.nom}</b>
-              <span>{td(t.famille)}</span>
+              <span>{td(libelleFamille(t.famille))}</span>
             </span>
           </button>
         );

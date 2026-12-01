@@ -108,3 +108,56 @@ export const erreurSchema = z.object({
   ]),
   message: z.string(),
 });
+
+// Catalogue et fiche des tendances (écran Sillages, fiche)
+const lieuSchema = z.object({
+  pays: z.enum(['AE', 'FR', 'JP', 'KR', 'US']),
+  nomPays: z.string(),
+  ville: nullable(z.string()),
+});
+
+export const tendanceResumeSchema = z.object({
+  slug: z.string(),
+  disponible: z.boolean(),
+  nom: z.string(),
+  famille: nullable(z.enum(['gourmand', 'fruite', 'vert', 'floral'])),
+  statut: nullable(
+    z.enum(['a_trancher', 'signal_fort', 'signal_faible', 'eteint']),
+  ),
+  pourquoi: nullable(z.string()),
+  origine: nullable(lieuSchema),
+  destinations: z.array(lieuSchema),
+  prochains: z.array(lieuSchema),
+  dureeMois: nullable(z.number().int()),
+  nbPays: nullable(z.number().int()),
+  notes: nullable(z.array(z.string())),
+  matieres: nullable(z.array(z.string())),
+  score: nullable(z.number().int().min(0).max(100)),
+  miseAJour: nullable(z.string()),
+  demo: z.boolean(),
+  manquants: z.array(manquantSchema),
+});
+
+export type TendanceResume = z.infer<typeof tendanceResumeSchema>;
+
+export const catalogueSchema = z.object({
+  tendances: z.array(tendanceResumeSchema),
+  meta: metaSchema,
+});
+
+const signalSchema = z.object({
+  libelle: z.string(),
+  valeur: z.union([z.number(), z.string()]),
+  unite: z.string(),
+  pays: nullable(z.string()),
+  source: sourceSchema,
+  demo: z.boolean(),
+});
+
+export const ficheSchema = tendanceResumeSchema.extend({
+  description: z.string(),
+  signaux: z.array(signalSchema),
+  meta: metaSchema,
+});
+
+export type TendanceFiche = z.infer<typeof ficheSchema>;

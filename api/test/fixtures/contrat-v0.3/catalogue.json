@@ -1,0 +1,349 @@
+{
+  "tendances": [
+    {
+      "slug": "pistache",
+      "disponible": true,
+      "nom": "Pistache",
+      "famille": "gourmand",
+      "statut": "signal_faible",
+      "pourquoi": "L'intérêt est installé mais ne progresse que dans 1 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "JP",
+        "nomPays": "Japon",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 80,
+      "miseAJour": "2026-10-31",
+      "demo": true,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        },
+        {
+          "champ": "score",
+          "raison": "Cas provisoire : série normalisée sur 2019-2026 et label de référence à valider."
+        }
+      ]
+    },
+    {
+      "slug": "matcha",
+      "disponible": true,
+      "nom": "Matcha",
+      "famille": "vert",
+      "statut": "signal_fort",
+      "pourquoi": "L'intérêt progresse dans 3 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 77,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 100,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "dalgona",
+      "disponible": true,
+      "nom": "Dalgona",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 1 % du pic dans les 5 pays (pic d'avril 2020).",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 78,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 0,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "yuzu",
+      "disponible": true,
+      "nom": "Yuzu",
+      "famille": "fruite",
+      "statut": "signal_faible",
+      "pourquoi": "L'intérêt recule dans 4 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "KR",
+        "nomPays": "Corée du Sud",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 96,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "ube",
+      "disponible": true,
+      "nom": "Ube",
+      "famille": "gourmand",
+      "statut": "signal_fort",
+      "pourquoi": "L'intérêt progresse dans 5 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 77,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 100,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "fleur-oranger",
+      "disponible": false,
+      "nom": "Fleur d'oranger",
+      "famille": "floral",
+      "statut": null,
+      "pourquoi": null,
+      "origine": null,
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": null,
+      "nbPays": null,
+      "notes": null,
+      "matieres": null,
+      "score": null,
+      "miseAJour": null,
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "*",
+          "raison": "Aucune série Google Trends collectée ni prédiction M2 : à venir après la démo."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.0",
+    "genereLe": "2026-12-01T18:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "random_forest 2.1.0-comparison-experimental",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": []
+  }
+}
