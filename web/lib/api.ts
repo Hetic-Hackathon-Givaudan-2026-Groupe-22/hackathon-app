@@ -1,26 +1,64 @@
 // Appels à l'API NestJS, relayés par Next.js sous /api (next.config.ts)
 
+// Catalogue et fiche des tendances, au format du contrat Data v0.3.0 (ADR 0017),
+// plus « suivie » (notre base). Un champ absent vaut null et figure dans manquants.
+
+export type Lieu = {
+  pays: 'AE' | 'FR' | 'JP' | 'KR' | 'US';
+  nomPays: string;
+  ville: string | null;
+};
+
+export type Manquant = { champ: string; raison: string };
+
+export type Famille = 'gourmand' | 'fruite' | 'vert' | 'floral';
+
+export type StatutTendance =
+  'a_trancher' | 'signal_fort' | 'signal_faible' | 'eteint';
+
 export type TendanceResume = {
   slug: string;
+  // false : la Data ne sait pas encore analyser cette tendance
+  disponible: boolean;
   nom: string;
-  famille: string;
-  statut: string;
-  dateDebut: string;
+  famille: Famille | null;
+  statut: StatutTendance | null;
+  pourquoi: string | null;
+  // Premier marché où le signal apparaît, puis les suivants (M4)
+  origine: Lieu | null;
+  destinations: Lieu[];
+  prochains: Lieu[];
+  dureeMois: number | null;
+  nbPays: number | null;
+  notes: string[] | null;
+  matieres: string[] | null;
+  // Probabilité « durable » du modèle M2, sur 100
+  score: number | null;
+  miseAJour: string | null;
+  demo: boolean;
+  manquants: Manquant[];
   suivie: boolean;
-  // Ville d'origine et villes touchées, pour le globe (US-08)
-  origine: string;
-  pays: string[];
+};
+
+export type Source = {
+  titre: string;
+  editeur: string;
+  date: string;
+  url: string | null;
+  verifiee: boolean;
 };
 
 export type Signal = {
   libelle: string;
-  valeur: string;
-  source: string;
+  valeur: number | string;
+  unite: string;
+  // Code ISO2 du pays, null si global au modèle
+  pays: string | null;
+  source: Source;
   demo: boolean;
 };
 
 export type Tendance = TendanceResume & {
-  id: number;
   description: string;
   signaux: Signal[];
 };

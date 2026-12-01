@@ -3,9 +3,13 @@
 // ou une panne (pas de réponse, délai dépassé, réponse hors contrat).
 import type { z } from 'zod';
 import {
+  catalogueSchema,
   erreurSchema,
+  ficheSchema,
   reponseAnalyseSchema,
   type ReponseAnalyse,
+  type TendanceFiche,
+  type TendanceResume,
 } from './contrat-sillage.js';
 
 // 400 hors périmètre, 404 tendance inconnue, 422 données insuffisantes
@@ -36,6 +40,7 @@ export type OptionsClient = {
   delaiMs: number;
   // Le précalcul vient après un échec du calcul : il doit répondre vite
   delaiPrecalculMs?: number;
+  delaiLectureMs?: number;
   fetch?: typeof fetch;
 };
 
@@ -68,6 +73,32 @@ export class ClientSillage {
       {},
       this.o.delaiPrecalculMs ?? 10_000,
     );
+  }
+
+  // GET /sillage/tendances : le catalogue (écran Sillages)
+  async catalogue(): Promise<TendanceResume[]> {
+    const r = await this.appeler(
+      '/sillage/tendances',
+      catalogueSchema,
+      {},
+      this.delaiLecture,
+    );
+    return r.tendances;
+  }
+
+  // GET /sillage/tendances/{slug} : la fiche d'une tendance
+  fiche(slug: string): Promise<TendanceFiche> {
+    return this.appeler(
+      `/sillage/tendances/${encodeURIComponent(slug)}`,
+      ficheSchema,
+      {},
+      this.delaiLecture,
+    );
+  }
+
+  // Lectures du catalogue : une page ne doit pas attendre un service absent
+  private get delaiLecture(): number {
+    return this.o.delaiLectureMs ?? 5_000;
   }
 
   private async appeler<T>(

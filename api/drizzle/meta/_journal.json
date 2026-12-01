@@ -71,6 +71,13 @@
       "when": 1796160983139,
       "tag": "0009_service_data",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796163377356,
+      "tag": "0010_catalogue_sillage",
+      "breakpoints": true
     }
   ]
 }

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   formatChrono,
   formatDateHeure,
+  formatDate,
   formatMois,
   libelleStatut,
 } from './format';
@@ -33,5 +34,11 @@ describe('libelleStatut', () => {
 describe('formatDateHeure', () => {
   it('date et heure de Paris', () => {
     expect(formatDateHeure('2026-11-12T19:30:00Z')).toBe('12/11/2026 20:30');
+  });
+});
+
+describe('formatDate', () => {
+  it('date des données, au jour près', () => {
+    expect(formatDate('2026-10-31')).toBe('31/10/2026');
   });
 });

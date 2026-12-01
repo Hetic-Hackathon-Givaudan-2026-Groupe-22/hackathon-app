@@ -7,11 +7,13 @@ import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthController } from './health/health.controller.js';
+import { SillageModule } from './analyses/sillage.module.js';
 import { TendancesModule } from './tendances/tendances.module.js';
 
 @Module({
   imports: [
     DatabaseModule,
+    SillageModule,
     AuthModule,
     CompteModule,
     TendancesModule,

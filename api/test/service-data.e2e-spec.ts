@@ -26,6 +26,10 @@ function fauxService(): Promise<Server> {
         res.writeHead(status, { 'content-type': 'application/json' });
         res.end(json);
       };
+      if (req.method === 'GET' && req.url === '/sillage/tendances')
+        return envoyer(200, exemple('catalogue.json'));
+      if (req.method === 'GET' && req.url === '/sillage/tendances/yuzu')
+        return envoyer(200, exemple('fiche-yuzu.json'));
       if (req.method === 'GET' && req.url === '/sillage/analyses/matcha')
         return envoyer(200, exemple('analyse-matcha.json'));
       if (req.method !== 'POST' || req.url !== '/sillage/analyses')
@@ -168,5 +172,29 @@ describe('Service Data Sillage (e2e)', () => {
       `/api/analyses/${lance.id}`,
     );
     expect(ensuite.provenance).toBe('simulee');
+  });
+
+  it('relaie le catalogue et la fiche du service, et en garde la copie', async () => {
+    const avant = new Date();
+    const { body: liste } = await request(app.getHttpServer())
+      .get('/api/tendances')
+      .expect(200);
+    expect(
+      liste.find((t: { slug: string }) => t.slug === 'matcha'),
+    ).toMatchObject({
+      statut: 'signal_fort',
+      score: 100,
+    });
+    const { body: fiche } = await request(app.getHttpServer())
+      .get('/api/tendances/yuzu')
+      .expect(200);
+    expect(fiche.signaux.length).toBeGreaterThan(0);
+    const { rows } = await app
+      .get<pg.Pool>(DB)
+      .query<{ n: string }>(
+        'select count(*) as n from catalogue_sillage where recue_le >= $1',
+        [avant],
+      );
+    expect(Number(rows[0].n)).toBeGreaterThanOrEqual(6);
   });
 });

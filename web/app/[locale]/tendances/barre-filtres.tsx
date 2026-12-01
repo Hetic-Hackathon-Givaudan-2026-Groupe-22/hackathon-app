@@ -3,7 +3,7 @@
 import { useTd } from '@/lib/traduction';
 import { useTranslations } from 'next-intl';
 import type { TendanceResume } from '@/lib/api';
-import { statutTendance } from '@/lib/famille';
+import { libelleFamille, statutTendance } from '@/lib/famille';
 import {
   type Filtres,
   nombreFiltresActifs,
@@ -42,7 +42,7 @@ export function BarreFiltres({
           <option value="">{t('toutes')}</option>
           {valeursDe(toutes, 'famille').map((f) => (
             <option key={f} value={f}>
-              {td(f)}
+              {td(libelleFamille(f))}
             </option>
           ))}
         </select>
