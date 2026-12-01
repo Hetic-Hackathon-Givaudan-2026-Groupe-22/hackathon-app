@@ -312,5 +312,9 @@
   "Europe": "europe",
   "Asie": "asie",
   "Amériques": "ameriques",
-  "Moyen-Orient": "moyen_orient"
+  "Moyen-Orient": "moyen_orient",
+  "Signal faible détecté": "signal_faible_detecte",
+  "Sillage qui s’étend": "sillage_qui_s_etend",
+  "Installée": "installee",
+  "En repli": "en_repli"
 }
