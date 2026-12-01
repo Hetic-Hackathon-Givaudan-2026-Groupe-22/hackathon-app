@@ -7,6 +7,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   catalogueSillage,
+  copiesDonnees,
   suivis,
   tendances,
   utilisateurs,
@@ -169,6 +170,30 @@ async function main() {
   );
   console.log(
     `Catalogue du contrat Data copié (${catalogue.length} tendances)`,
+  );
+
+  // Courbes, prévisions et santé : mêmes clés que DonneesSillageService
+  type Courbe = { slug: string; periodeMois: number; dateFigee: string | null };
+  const copies = [...fiches].flatMap((f) => {
+    if (f.startsWith('courbe-')) {
+      const c = lire(f) as Courbe;
+      return [
+        {
+          cle: `courbe:${c.slug}:${c.periodeMois}:${c.dateFigee ?? ''}:true`,
+          valeur: c,
+        },
+      ];
+    }
+    if (f.startsWith('prevision-')) {
+      const p = lire(f) as { slug: string };
+      return [{ cle: `prevision:${p.slug}`, valeur: p }];
+    }
+    return f === 'sante.json' ? [{ cle: 'sante', valeur: lire(f) }] : [];
+  });
+  await db.execute(sql`TRUNCATE copies_donnees`);
+  await db.insert(copiesDonnees).values(copies);
+  console.log(
+    `Courbes, prévisions et santé du contrat copiées (${copies.length})`,
   );
 
   // Compte de démonstration (ADR 0012) : valeurs de test, jamais un vrai compte

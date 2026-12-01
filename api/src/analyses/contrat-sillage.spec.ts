@@ -2,9 +2,12 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
   catalogueSchema,
+  courbeSchema,
   erreurSchema,
   ficheSchema,
+  previsionSchema,
   reponseAnalyseSchema,
+  santeSchema,
 } from './contrat-sillage.js';
 
 // Les exemples de ia/openapi.yaml v0.3.0, extraits dans test/fixtures (ADR 0017)
@@ -42,6 +45,22 @@ describe('contrat Data v0.3.0', () => {
       expect(r.error?.issues).toBeUndefined();
     },
   );
+
+  it.each([
+    ['courbe-', courbeSchema],
+    ['prevision-', previsionSchema],
+  ] as const)('les exemples %s* respectent leur schéma', (prefixe, schema) => {
+    const exemples = fichiers.filter((f) => f.startsWith(prefixe));
+    expect(exemples.length).toBeGreaterThanOrEqual(5);
+    for (const f of exemples)
+      expect(schema.safeParse(lire(f)).error?.issues).toBeUndefined();
+  });
+
+  it('la santé du service respecte son schéma', () => {
+    expect(
+      santeSchema.safeParse(lire('sante.json')).error?.issues,
+    ).toBeUndefined();
+  });
 
   it('refuse une réponse où le Stratège manque de messages', () => {
     const r = lire('analyse-pistache.json') as { messages: unknown[] };

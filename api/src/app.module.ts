@@ -9,6 +9,7 @@ import { DatabaseModule } from './database/database.module.js';
 import { HealthController } from './health/health.controller.js';
 import { SillageModule } from './analyses/sillage.module.js';
 import { TendancesModule } from './tendances/tendances.module.js';
+import { DonneesModule } from './donnees/donnees.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { TendancesModule } from './tendances/tendances.module.js';
     TendancesModule,
     AnalysesModule,
     PlanModule,
+    DonneesModule,
   ],
   controllers: [AppController, HealthController],
   providers: [AppService],

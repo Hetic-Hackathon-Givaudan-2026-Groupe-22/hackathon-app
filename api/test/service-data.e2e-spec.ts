@@ -26,6 +26,12 @@ function fauxService(): Promise<Server> {
         res.writeHead(status, { 'content-type': 'application/json' });
         res.end(json);
       };
+      if (req.method === 'GET' && req.url === '/sillage/health')
+        return envoyer(200, exemple('sante.json'));
+      if (req.url?.startsWith('/sillage/tendances/yuzu/courbe?periodeMois=24'))
+        return envoyer(200, exemple('courbe-yuzu.json'));
+      if (req.url === '/sillage/tendances/inconnue-data/prevision')
+        return envoyer(404, exemple('erreur-404.json'));
       if (req.method === 'GET' && req.url === '/sillage/tendances')
         return envoyer(200, exemple('catalogue.json'));
       if (req.method === 'GET' && req.url === '/sillage/tendances/yuzu')
@@ -196,5 +202,20 @@ describe('Service Data Sillage (e2e)', () => {
         [avant],
       );
     expect(Number(rows[0].n)).toBeGreaterThanOrEqual(6);
+  });
+
+  it('relaie courbe et santé du service ; un refus donne 404', async () => {
+    const { body: courbe } = await request(app.getHttpServer())
+      .get('/api/tendances/yuzu/courbe')
+      .expect(200);
+    expect(courbe.provenance).toBe('service');
+    expect(courbe.slug).toBe('yuzu');
+    const { body: sante } = await request(app.getHttpServer())
+      .get('/api/donnees/sante')
+      .expect(200);
+    expect(sante.provenance).toBe('service');
+    await request(app.getHttpServer())
+      .get('/api/tendances/inconnue-data/prevision')
+      .expect(404);
   });
 });

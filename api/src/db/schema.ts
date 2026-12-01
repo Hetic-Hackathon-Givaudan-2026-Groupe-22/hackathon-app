@@ -112,6 +112,14 @@ export const catalogueSillage = pgTable('catalogue_sillage', {
   recueLe: timestamp('recue_le', { withTimezone: true }).notNull().defaultNow(),
 });
 
+// Dernière réponse du service Data pour une lecture (courbe, prévision, santé),
+// par clé « courbe:pistache:24::true » ; sert de repli (ADR 0017)
+export const copiesDonnees = pgTable('copies_donnees', {
+  cle: text('cle').primaryKey(),
+  valeur: jsonb('valeur').notNull(),
+  recueLe: timestamp('recue_le', { withTimezone: true }).notNull().defaultNow(),
+});
+
 // Dernière analyse reçue du service Data pour une tendance, avec les paramètres
 // par défaut : sert de repli quand le service ne répond plus (ADR 0017)
 export const copiesSillage = pgTable('copies_sillage', {
