@@ -34,6 +34,8 @@ export type OptionsClient = {
   // Adresse du service, sans / final : DATA_URL dans api/.env
   base: string;
   delaiMs: number;
+  // Le précalcul vient après un échec du calcul : il doit répondre vite
+  delaiPrecalculMs?: number;
   fetch?: typeof fetch;
 };
 
@@ -63,6 +65,8 @@ export class ClientSillage {
     return this.appeler(
       `/sillage/analyses/${encodeURIComponent(slug)}`,
       reponseAnalyseSchema,
+      {},
+      this.o.delaiPrecalculMs ?? 10_000,
     );
   }
 
@@ -70,6 +74,7 @@ export class ClientSillage {
     chemin: string,
     schema: z.ZodType<T>,
     init: RequestInit = {},
+    delaiMs = this.o.delaiMs,
   ): Promise<T> {
     let res: Response;
     try {
@@ -80,7 +85,7 @@ export class ClientSillage {
           // Le tunnel ngrok de la démo affiche sinon une page d'avertissement
           'ngrok-skip-browser-warning': 'true',
         },
-        signal: AbortSignal.timeout(this.o.delaiMs),
+        signal: AbortSignal.timeout(delaiMs),
       });
     } catch (e) {
       throw new PanneSillage(
@@ -99,7 +104,14 @@ export class ClientSillage {
     if (!res.ok)
       throw new PanneSillage(`Service Data : HTTP ${res.status}`, true);
     const lu = schema.safeParse(corps);
-    if (!lu.success) throw new PanneSillage('Réponse hors contrat', true);
+    if (!lu.success) {
+      // Les premiers écarts au contrat, pour corriger vite avec la Data
+      const ecarts = lu.error.issues
+        .slice(0, 3)
+        .map((i) => `${i.path.join('.')} : ${i.message}`)
+        .join(' ; ');
+      throw new PanneSillage(`Réponse hors contrat (${ecarts})`, true);
+    }
     return lu.data;
   }
 }

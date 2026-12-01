@@ -221,13 +221,14 @@ export class AnalysesService {
     const ecouleAgents = recue
       ? ecouleMs
       : Math.min(ecouleMs, dureeAgents * 0.9);
+    // Tant que le service n'a pas répondu, ni mode ni marché : rien n'est encore connu
     const base = {
       id: analyse.id,
-      mode: analyse.mode,
-      provenance: analyse.provenance,
+      mode: recue ? analyse.mode : null,
+      provenance: recue ? analyse.provenance : null,
       perimetre: {
         tendance: { slug: tendance.slug, nom: tendance.nom },
-        marche: analyse.marche,
+        marche: recue ? analyse.marche : null,
         periode: analyse.periode,
       },
       demarreeLe: analyse.demarreeLe.toISOString(),

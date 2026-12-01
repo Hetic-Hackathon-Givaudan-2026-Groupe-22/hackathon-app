@@ -51,10 +51,11 @@ export type Verdict = {
 
 export type Analyse = {
   id: number;
-  mode: 'dummy' | 'reel';
+  // null tant que le service Data n'a pas répondu
+  mode: 'dummy' | 'reel' | null;
   perimetre: {
     tendance: { slug: string; nom: string };
-    marche: string;
+    marche: string | null;
     periode: string;
   };
   demarreeLe: string;
