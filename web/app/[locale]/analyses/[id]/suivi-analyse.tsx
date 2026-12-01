@@ -112,7 +112,7 @@ export function SuiviAnalyse({
             {td(enCours ? 'Analyse en cours' : 'Analyse terminée')}
           </span>
           <span className="tb-r">
-            {perimetre.marche} ·{' '}
+            {perimetre.marche && `${perimetre.marche} · `}
             {analyse.parametres
               ? tr('periode_derniers_mois', {
                   n: analyse.parametres.periodeMois,

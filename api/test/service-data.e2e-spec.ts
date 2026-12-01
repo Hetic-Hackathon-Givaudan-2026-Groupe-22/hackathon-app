@@ -5,12 +5,17 @@ import type { AddressInfo } from 'node:net';
 import { join } from 'node:path';
 import request from 'supertest';
 import { App } from 'supertest/types.js';
+import pg from 'pg';
+import { DB } from '../src/database/database.module.js';
 import { demarrerApi } from './setup.js';
 
 // Branchement sur le service Data (ADR 0017), contre un faux service qui rejoue
 // les exemples du contrat v0.3.0 (test/fixtures/contrat-v0.3)
 const exemple = (f: string) =>
   readFileSync(join(import.meta.dirname, 'fixtures/contrat-v0.3', f), 'utf8');
+
+const LENTEUR_MS = 1500;
+const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function fauxService(): Promise<Server> {
   const serveur = createServer((req, res) => {
@@ -30,6 +35,12 @@ function fauxService(): Promise<Server> {
         return envoyer(200, exemple('analyse-pistache.json'));
       if (tendance === 'matcha')
         return envoyer(503, exemple('erreur-503.json'));
+      // Calcul lent : l'API rend la main avant la réponse
+      if (tendance === 'yuzu' || tendance === 'ube')
+        return void setTimeout(
+          () => envoyer(200, exemple(`analyse-${tendance}.json`)),
+          LENTEUR_MS,
+        );
       return envoyer(404, exemple('erreur-404.json'));
     });
   });
@@ -48,14 +59,26 @@ describe('Service Data Sillage (e2e)', () => {
     process.env.DATA_URL = `http://127.0.0.1:${port}`;
     process.env.ANALYSE_DUREE_MS = '0';
     app = await demarrerApi();
+    await viderCopies();
+  });
+
+  afterEach(() => {
+    delete process.env.ANALYSE_ATTENTE_MS;
+    delete process.env.ANALYSE_ABANDON_MS;
   });
 
   afterAll(async () => {
+    // Les réponses du faux service ne doivent pas servir de repli en dev
+    await viderCopies();
     delete process.env.DATA_URL;
     delete process.env.ANALYSE_DUREE_MS;
     await app.close();
+    serveur.closeAllConnections();
     await new Promise((r) => serveur.close(r));
   });
+
+  const viderCopies = () =>
+    app.get<pg.Pool>(DB).query('delete from copies_sillage');
 
   const lancer = async (tendance: string) => {
     const { body: lance } = await request(app.getHttpServer())
@@ -100,5 +123,50 @@ describe('Service Data Sillage (e2e)', () => {
     expect(a.statut).toBe('terminee');
     expect(a.provenance).toBe('precalculee');
     expect(a.verdict.propose).toBe('durable');
+  });
+
+  it('calcul lent : POST rend la main, l’analyse attend puis se termine', async () => {
+    process.env.ANALYSE_ATTENTE_MS = '100';
+    const { body: lance } = await request(app.getHttpServer())
+      .post('/api/analyses')
+      .send({ tendance: 'yuzu' })
+      .expect(201);
+    const { body: avant } = await request(app.getHttpServer()).get(
+      `/api/analyses/${lance.id}`,
+    );
+    expect(avant.statut).toBe('en_cours');
+    expect(avant.mode).toBeNull();
+    expect(avant.perimetre.marche).toBeNull();
+    expect(avant.messages).toBeUndefined();
+    expect(
+      avant.agents.every((a: { statut: string }) => a.statut === 'termine'),
+    ).toBe(false);
+
+    await attendre(LENTEUR_MS + 300);
+    const { body: apres } = await request(app.getHttpServer()).get(
+      `/api/analyses/${lance.id}`,
+    );
+    expect(apres.statut).toBe('terminee');
+    expect(apres.verdict.score).toBe(96);
+  });
+
+  it('analyse restée en attente trop longtemps : résolue hors ligne', async () => {
+    process.env.ANALYSE_ATTENTE_MS = '50';
+    const { body: lance } = await request(app.getHttpServer())
+      .post('/api/analyses')
+      .send({ tendance: 'ube' })
+      .expect(201);
+    process.env.ANALYSE_ABANDON_MS = '0';
+    const { body } = await request(app.getHttpServer()).get(
+      `/api/analyses/${lance.id}`,
+    );
+    expect(body.statut).toBe('terminee');
+    expect(body.provenance).toBe('simulee');
+    // La réponse tardive du service ne remplace pas le résultat déjà affiché
+    await attendre(LENTEUR_MS + 300);
+    const { body: ensuite } = await request(app.getHttpServer()).get(
+      `/api/analyses/${lance.id}`,
+    );
+    expect(ensuite.provenance).toBe('simulee');
   });
 });
