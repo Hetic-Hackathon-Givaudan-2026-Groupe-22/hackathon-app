@@ -15,18 +15,28 @@ describe('Fiche d’une tendance (e2e)', () => {
     await app.close();
   });
 
-  it('montre nom, description et 3 à 4 signaux sourcés', async () => {
+  it('montre nom, description et des signaux sourcés par pays (contrat Data)', async () => {
     const res = await request(app.getHttpServer())
       .get('/api/tendances/pistache')
       .expect(200);
     expect(res.body.nom).toBe('Pistache');
     expect(res.body.description.length).toBeGreaterThan(20);
-    expect(res.body.signaux.length).toBeGreaterThanOrEqual(3);
-    expect(res.body.signaux.length).toBeLessThanOrEqual(4);
+    expect(res.body.signaux.length).toBeGreaterThan(0);
     for (const signal of res.body.signaux) {
-      expect(signal.source).toBeTruthy();
+      expect(signal.source.titre).toBeTruthy();
+      expect(signal.source.editeur).toBeTruthy();
       expect(typeof signal.demo).toBe('boolean');
     }
+    expect(typeof res.body.suivie).toBe('boolean');
+  });
+
+  it('fiche d’une tendance sans données Data : description de notre base, « à venir »', async () => {
+    const res = await request(app.getHttpServer())
+      .get('/api/tendances/fleur-oranger')
+      .expect(200);
+    expect(res.body.disponible).toBe(false);
+    expect(res.body.description.length).toBeGreaterThan(20);
+    expect(res.body.signaux).toEqual([]);
   });
 
   it('répond 404 pour une tendance inconnue', async () => {

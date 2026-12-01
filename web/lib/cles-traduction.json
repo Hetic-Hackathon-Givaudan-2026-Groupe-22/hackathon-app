@@ -290,5 +290,12 @@
   "Cherche les signes d’un buzz passager": "agent_sceptique_role",
   "Compare aux tendances passées": "agent_historien_role",
   "Mesure l’enjeu matières et prix": "agent_acheteur_role",
-  "Propose le verdict": "agent_stratege_role"
+  "Propose le verdict": "agent_stratege_role",
+  "À trancher": "a_trancher",
+  "Signal fort": "signal_fort",
+  "Signal faible": "signal_faible",
+  "Éteint": "eteint",
+  "À venir": "a_venir",
+  "Fruité": "fruite",
+  "Vert et frais": "vert_et_frais"
 }

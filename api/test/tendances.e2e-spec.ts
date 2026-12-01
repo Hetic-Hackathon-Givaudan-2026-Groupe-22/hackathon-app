@@ -15,17 +15,37 @@ describe('Tendances (e2e)', () => {
     await app.close();
   });
 
-  it('US-09 : liste chaque tendance avec nom, famille, statut et date de début', async () => {
+  it('US-09 : liste chaque tendance au format du contrat Data (ADR 0017)', async () => {
     const res = await request(app.getHttpServer())
       .get('/api/tendances')
       .expect(200);
     expect(res.body.length).toBeGreaterThanOrEqual(6);
-    expect(res.body[0]).toMatchObject({
-      nom: expect.any(String),
-      famille: expect.any(String),
-      statut: expect.any(String),
-      dateDebut: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+    const pistache = res.body.find(
+      (t: { slug: string }) => t.slug === 'pistache',
+    );
+    expect(pistache).toMatchObject({
+      nom: 'Pistache',
+      famille: 'gourmand',
+      statut: 'signal_faible',
+      pourquoi: expect.any(String),
+      origine: { pays: 'JP', nomPays: 'Japon', ville: null },
+      score: 80,
+      demo: true,
+      suivie: expect.any(Boolean),
     });
+    // Ce que la Data n'a pas encore : déclaré, jamais inventé
+    expect(pistache.notes).toBeNull();
+    expect(pistache.manquants.map((m: { champ: string }) => m.champ)).toContain(
+      'notes',
+    );
+  });
+
+  it('une tendance que la Data ne sait pas encore analyser est « à venir »', async () => {
+    const res = await request(app.getHttpServer()).get('/api/tendances');
+    const fleur = res.body.find(
+      (t: { slug: string }) => t.slug === 'fleur-oranger',
+    );
+    expect(fleur).toMatchObject({ disponible: false, statut: null });
   });
 
   it('US-09 : les tendances suivies sont en tête', async () => {
@@ -47,7 +67,7 @@ describe('Tendances (e2e)', () => {
 
   it('US-10 : cherche aussi dans la famille', async () => {
     const res = await request(app.getHttpServer()).get(
-      '/api/tendances?q=agrume',
+      '/api/tendances?q=fruit',
     );
     expect(res.body.map((t: { slug: string }) => t.slug)).toEqual(['yuzu']);
   });

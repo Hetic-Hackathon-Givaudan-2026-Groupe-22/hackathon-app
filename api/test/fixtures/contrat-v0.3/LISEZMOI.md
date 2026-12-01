@@ -1,6 +1,6 @@
 # Exemples du contrat Data v0.3.0
 
-Réponses d'exemple de `ia/openapi.yaml` (`POST /sillage/analyses` : 200, 400, 404, 422, 503), extraites telles quelles. Elles servent aux tests de `src/analyses/contrat-sillage.spec.ts`, `analyse-sillage.spec.ts` et `test/service-data.e2e-spec.ts`.
+Réponses d'exemple de `ia/openapi.yaml`, extraites telles quelles : `POST /sillage/analyses` (200, 400, 404, 422, 503), `GET /sillage/tendances` (`catalogue.json`) et `GET /sillage/tendances/{slug}` (`fiche-*.json`). Elles servent aux tests (`src/analyses/contrat-sillage.spec.ts`, `analyse-sillage.spec.ts`, `test/service-data.e2e-spec.ts`) et au seed, qui en fait la première copie du catalogue (ADR 0017).
 
 À régénérer quand la Data change le contrat, depuis la racine du dépôt (Python 3 et PyYAML) :
 
@@ -14,5 +14,10 @@ for k, v in r['200']['content']['application/json']['examples'].items():
     json.dump(v['value'], open(out + f'analyse-{k}.json', 'w'), ensure_ascii=False, indent=2)
 for code in ('400', '404', '422', '503'):
     json.dump(r[code]['content']['application/json']['example'], open(out + f'erreur-{code}.json', 'w'), ensure_ascii=False, indent=2)
+t = d['paths']['/sillage/tendances']['get']['responses']['200']['content']['application/json']
+json.dump(t['example'], open(out + 'catalogue.json', 'w'), ensure_ascii=False, indent=2)
+f = d['paths']['/sillage/tendances/{slug}']['get']['responses']['200']['content']['application/json']
+for k, v in f['examples'].items():
+    json.dump(v['value'], open(out + f'fiche-{k}.json', 'w'), ensure_ascii=False, indent=2)
 "
 ```

@@ -9,37 +9,48 @@ import {
 
 const t = (
   slug: string,
-  famille: string,
-  statut: string,
+  famille: TendanceResume['famille'],
+  statut: TendanceResume['statut'],
   suivie = false,
 ): TendanceResume => ({
   slug,
+  disponible: true,
   nom: slug,
   famille,
   statut,
+  pourquoi: null,
+  origine: null,
+  destinations: [],
+  prochains: [],
+  dureeMois: null,
+  nbPays: null,
+  notes: null,
+  matieres: null,
+  score: null,
+  miseAJour: null,
+  demo: false,
+  manquants: [],
   suivie,
-  dateDebut: '2024-01-01',
-  origine: 'Paris',
-  pays: [],
 });
 
 const liste = [
-  t('pistache', 'Gourmand', 'en_hausse', true),
-  t('dalgona', 'Gourmand', 'en_baisse'),
-  t('yuzu', 'Agrume', 'en_hausse'),
-  t('matcha', 'Végétal', 'stable', true),
+  t('pistache', 'gourmand', 'signal_faible', true),
+  t('dalgona', 'gourmand', 'eteint'),
+  t('yuzu', 'fruite', 'signal_faible'),
+  t('matcha', 'vert', 'signal_fort', true),
+  t('fleur-oranger', null, null),
 ];
 
 describe('filtrer (US-11)', () => {
   it('sans filtre, tout reste', () => {
-    expect(filtrer(liste, SANS_FILTRE)).toHaveLength(4);
+    expect(filtrer(liste, SANS_FILTRE)).toHaveLength(5);
   });
 
   it('les filtres se cumulent', () => {
     const r = filtrer(liste, {
       ...SANS_FILTRE,
-      famille: 'Gourmand',
-      statut: 'en_hausse',
+      famille: 'gourmand',
+      statut: 'signal_faible',
     });
     expect(r.map((x) => x.slug)).toEqual(['pistache']);
   });
@@ -53,7 +64,7 @@ describe('filtrer (US-11)', () => {
     expect(nombreFiltresActifs(SANS_FILTRE)).toBe(0);
     expect(
       nombreFiltresActifs({
-        famille: 'Agrume',
+        famille: 'fruite',
         statut: '',
         suiviesSeulement: true,
       }),
@@ -61,10 +72,6 @@ describe('filtrer (US-11)', () => {
   });
 
   it('propose les valeurs présentes, triées, sans doublon', () => {
-    expect(valeursDe(liste, 'famille')).toEqual([
-      'Agrume',
-      'Gourmand',
-      'Végétal',
-    ]);
+    expect(valeursDe(liste, 'famille')).toEqual(['fruite', 'gourmand', 'vert']);
   });
 });

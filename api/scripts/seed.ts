@@ -3,7 +3,14 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { eq, inArray, sql } from 'drizzle-orm';
 import pg from 'pg';
-import { suivis, tendances, utilisateurs } from '../src/db/schema.ts';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import {
+  catalogueSillage,
+  suivis,
+  tendances,
+  utilisateurs,
+} from '../src/db/schema.ts';
 import { hacher } from '../src/auth/mot-de-passe.ts';
 
 try {
@@ -30,7 +37,7 @@ export const TENDANCES = [
     origine: 'Dubaï',
     pays: ['Paris', 'Londres', 'Berlin', 'New York'],
     nom: 'Pistache',
-    famille: 'Gourmand',
+    famille: 'gourmand',
     statut: 'en_hausse',
     dateDebut: '2023-09-01',
     description:
@@ -48,7 +55,7 @@ export const TENDANCES = [
     origine: 'Tokyo',
     pays: ['Los Angeles', 'Paris', 'Londres', 'Séoul'],
     nom: 'Matcha',
-    famille: 'Végétal',
+    famille: 'vert',
     statut: 'stable',
     dateDebut: '2019-03-01',
     description:
@@ -65,7 +72,7 @@ export const TENDANCES = [
     origine: 'Séoul',
     pays: ['New York', 'Londres', 'Paris'],
     nom: 'Dalgona',
-    famille: 'Gourmand',
+    famille: 'gourmand',
     statut: 'en_baisse',
     dateDebut: '2020-03-01',
     description:
@@ -86,7 +93,7 @@ export const TENDANCES = [
     origine: 'Tokyo',
     pays: ['Paris', 'New York', 'Londres'],
     nom: 'Yuzu',
-    famille: 'Agrume',
+    famille: 'fruite',
     statut: 'en_hausse',
     dateDebut: '2022-05-01',
     description:
@@ -103,7 +110,7 @@ export const TENDANCES = [
     origine: 'Manille',
     pays: ['Los Angeles', 'Londres'],
     nom: 'Ube',
-    famille: 'Gourmand',
+    famille: 'gourmand',
     statut: 'emergente',
     dateDebut: '2024-02-01',
     description:
@@ -120,7 +127,7 @@ export const TENDANCES = [
     origine: 'Marrakech',
     pays: ['Paris', 'Madrid', 'Londres'],
     nom: "Fleur d'oranger",
-    famille: 'Floral',
+    famille: 'floral',
     statut: 'stable',
     dateDebut: '2018-01-01',
     description:
@@ -140,6 +147,29 @@ async function main() {
   await db.execute(sql`TRUNCATE tendances RESTART IDENTITY CASCADE`);
   await db.insert(tendances).values(TENDANCES);
   console.log(`${TENDANCES.length} tendances de démonstration insérées`);
+
+  // Première copie du catalogue (ADR 0017) : les exemples du contrat Data
+  // v0.3.0, pour que la démo marche sans le service ; il la remplace dès qu'il répond
+  const dossier = join(import.meta.dirname, '../test/fixtures/contrat-v0.3');
+  const lire = (f: string) =>
+    JSON.parse(readFileSync(join(dossier, f), 'utf8'));
+  const { tendances: catalogue } = lire('catalogue.json') as {
+    tendances: { slug: string }[];
+  };
+  const fiches = new Set(readdirSync(dossier));
+  await db.execute(sql`TRUNCATE catalogue_sillage`);
+  await db.insert(catalogueSillage).values(
+    catalogue.map((resume) => ({
+      slug: resume.slug,
+      resume,
+      fiche: fiches.has(`fiche-${resume.slug}.json`)
+        ? lire(`fiche-${resume.slug}.json`)
+        : null,
+    })) as (typeof catalogueSillage.$inferInsert)[],
+  );
+  console.log(
+    `Catalogue du contrat Data copié (${catalogue.length} tendances)`,
+  );
 
   // Compte de démonstration (ADR 0012) : valeurs de test, jamais un vrai compte
   await db

@@ -5,6 +5,7 @@ import {
   ETEINT,
   LEGENDE_FAMILLES,
   LEGENDE_STATUTS,
+  libelleFamille,
 } from '@/lib/famille';
 
 // US-12 : sur le globe, chaque couleur nommée ; la couleur n'est jamais la seule information
@@ -19,12 +20,12 @@ export function LegendeGlobe() {
             className="dot"
             style={{ background: `rgb(${couleurFamille(f)})` }}
           />
-          {td(f)}
+          {td(libelleFamille(f))}
         </span>
       ))}
       <span>
         <i className="dot" style={{ background: `rgb(${ETEINT})` }} />
-        {t('en_baisse_trait_en_pointilles')}
+        {t('eteint_trait_en_pointilles')}
       </span>
     </div>
   );
