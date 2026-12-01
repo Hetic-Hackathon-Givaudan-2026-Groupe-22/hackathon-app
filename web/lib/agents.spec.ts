@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { couleurAgent, sieges, STATUT_AGENT, tousTermines } from './agents';
+import type { Agent } from './analyse';
+import {
+  couleurAgent,
+  etapeSalle,
+  sieges,
+  STATUT_AGENT,
+  tousTermines,
+} from './agents';
 
 describe('STATUT_AGENT (US-15)', () => {
   it('nomme les trois statuts', () => {
@@ -47,5 +54,18 @@ describe('couleurAgent', () => {
   it('une couleur par agent, grise sinon', () => {
     expect(couleurAgent('Veilleur')).toBe('169,184,245');
     expect(couleurAgent('Inconnu')).toBe('201,204,214');
+  });
+});
+
+describe('etapeSalle', () => {
+  const a = (statut: Agent['statut']) => ({ nom: 'x', role: 'r', statut });
+  it('le dernier agent au travail, le premier au départ', () => {
+    expect(etapeSalle([a('en_attente'), a('en_attente')], false)).toBe(0);
+    expect(
+      etapeSalle([a('termine'), a('en_cours'), a('en_attente')], false),
+    ).toBe(1);
+  });
+  it('tous les agents une fois l’analyse terminée', () => {
+    expect(etapeSalle([a('termine'), a('termine')], true)).toBe(2);
   });
 });

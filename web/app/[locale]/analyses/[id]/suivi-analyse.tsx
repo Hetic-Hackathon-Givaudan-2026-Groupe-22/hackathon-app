@@ -11,6 +11,7 @@ import { formatChrono, formatDateHeure } from '@/lib/format';
 import { ListeAgents } from './liste-agents';
 import { Rejouer } from './rejouer';
 import { ResultatAnalyse, type VueAnalyse } from './resultat-analyse';
+import { VueAgents } from './vue-agents';
 
 // US-14 : suivi d'une analyse lancée, interrogée chaque seconde (ADR 0007)
 export function SuiviAnalyse({
@@ -149,17 +150,23 @@ export function SuiviAnalyse({
         </div>
       </div>
 
-      <section className="view">
-        <div className="eyebrow">
-          {enCours
-            ? `${analyse.agents.length} ${td('agents au travail')}`
-            : td('Les agents ont terminé')}
-        </div>
-        <ListeAgents agents={analyse.agents} />
-        {!enCours && (
-          <ResultatAnalyse analyse={analyse} onMaj={setAnalyse} vue={vue} />
-        )}
-      </section>
+      {vue === 'tour' ? (
+        <section className="view" id="v-agents">
+          <VueAgents analyse={analyse} />
+        </section>
+      ) : (
+        <section className="view">
+          <div className="eyebrow">
+            {enCours
+              ? `${analyse.agents.length} ${td('agents au travail')}`
+              : td('Les agents ont terminé')}
+          </div>
+          <ListeAgents agents={analyse.agents} />
+          {!enCours && (
+            <ResultatAnalyse analyse={analyse} onMaj={setAnalyse} vue={vue} />
+          )}
+        </section>
+      )}
       {rejeu && <Rejouer analyse={analyse} onFermer={() => setRejeu(false)} />}
     </>
   );
