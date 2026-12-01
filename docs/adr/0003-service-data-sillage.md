@@ -1,6 +1,6 @@
 # 0003. Confier l'IA au service Data Sillage, appelé selon openapi.yaml
 
-- Statut : acceptée
+- Statut : remplacée par [0017](0017-branchement-contrat-data-v0-3.md)
 - Date : 2026-11-10
 - Décideurs : Kuami (tech-lead)
 

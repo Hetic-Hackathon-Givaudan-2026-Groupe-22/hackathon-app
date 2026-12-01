@@ -1,6 +1,6 @@
 # 0017. Brancher l'API sur le contrat Data v0.3, avec repli précalculé puis simulé
 
-- Statut : proposée, remplacera [0003](0003-service-data-sillage.md) et révisera [0005](0005-analyse-simulee.md)
+- Statut : acceptée, remplace [0003](0003-service-data-sillage.md) et révise [0005](0005-analyse-simulee.md)
 - Date : 2026-12-01
 - Décideurs : Kuami (tech-lead), équipe Data (contrat v0.3.0 validé)
 
