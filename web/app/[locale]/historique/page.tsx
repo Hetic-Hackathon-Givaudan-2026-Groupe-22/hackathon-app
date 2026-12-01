@@ -158,7 +158,7 @@ export default function Historique() {
                     </td>
                     <td>
                       <Link
-                        href={`/analyses/${d.analyseId}?vue=verdict`}
+                        href={`/analyses/${d.analyseId}/verdict`}
                         className="lnk"
                       >
                         {d.tendance.nom}

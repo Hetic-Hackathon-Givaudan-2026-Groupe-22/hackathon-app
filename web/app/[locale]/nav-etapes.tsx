@@ -1,33 +1,38 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { Link } from '@/i18n/navigation';
-import { usePathname } from '@/i18n/navigation';
+import { Link, usePathname } from '@/i18n/navigation';
+import { etapes } from '@/lib/etapes';
 
-// Les étapes du parcours, comme dans le prototype ; l'étape courante est en noir
+// Les six étapes du design ; l'étape courante est en noir, les étapes
+// indisponibles depuis la page courante sont grisées
 export function NavEtapes() {
   const t = useTranslations();
   const chemin = usePathname();
-  const enAnalyse = chemin.startsWith('/analyses');
   return (
     <nav className="steps" aria-label={t('etapes')}>
-      <Link
-        href="/tendances"
-        className="step"
-        aria-current={chemin.startsWith('/tendances') ? 'page' : undefined}
-      >
-        {t('1_tendances')}
-      </Link>
-      <span className="step" aria-current={enAnalyse ? 'page' : undefined}>
-        {t('2_analyse_et_verdict')}
-      </span>
-      <Link
-        href="/historique"
-        className="step"
-        aria-current={chemin.startsWith('/historique') ? 'page' : undefined}
-      >
-        {t('3_historique')}
-      </Link>
+      {etapes(chemin).map((e, i) => {
+        const libelle = `${i + 1} · ${t(e.cle)}`;
+        return e.href ? (
+          <Link
+            key={e.cle}
+            href={e.href}
+            className="step"
+            aria-current={e.courante ? 'page' : undefined}
+          >
+            {libelle}
+          </Link>
+        ) : (
+          <span
+            key={e.cle}
+            className="step off"
+            aria-disabled="true"
+            title={t('etape_indisponible')}
+          >
+            {libelle}
+          </span>
+        );
+      })}
     </nav>
   );
 }
