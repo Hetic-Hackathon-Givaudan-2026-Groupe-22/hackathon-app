@@ -13,6 +13,7 @@ import { Rejouer } from './rejouer';
 import { ResultatAnalyse, type VueAnalyse } from './resultat-analyse';
 import { VueAgents } from './vue-agents';
 import { VueConstellation } from './vue-constellation';
+import { VueVerdict } from './vue-verdict';
 
 // US-14 : suivi d'une analyse lancée, interrogée chaque seconde (ADR 0007)
 export function SuiviAnalyse({
@@ -154,6 +155,10 @@ export function SuiviAnalyse({
       {vue === 'tour' ? (
         <section className="view" id="v-agents">
           <VueAgents analyse={analyse} />
+        </section>
+      ) : vue === 'verdict' && !enCours ? (
+        <section className="view" id="v-verdict">
+          <VueVerdict analyse={analyse} onMaj={setAnalyse} />
         </section>
       ) : vue === 'chaine' && !enCours ? (
         <section className="view" id="v-constellation">
