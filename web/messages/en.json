@@ -28,6 +28,7 @@
   "ajouter_une_equipe_au_plan": "Add a team to the plan",
   "aller_au_verdict": "Go to the verdict",
   "analyse_en_cours": "Analysis in progress",
+  "analyse_impossible": "Analysis not possible for this trend",
   "analyse_simulee": "Simulated analysis",
   "analyse_simulee_2": "Simulated analysis.",
   "analyse_terminee": "Analysis complete",

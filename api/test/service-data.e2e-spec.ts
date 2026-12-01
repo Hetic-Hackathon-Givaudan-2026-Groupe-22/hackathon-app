@@ -1,0 +1,104 @@
+import { INestApplication } from '@nestjs/common';
+import { readFileSync } from 'node:fs';
+import { createServer, type Server } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { join } from 'node:path';
+import request from 'supertest';
+import { App } from 'supertest/types.js';
+import { demarrerApi } from './setup.js';
+
+// Branchement sur le service Data (ADR 0017), contre un faux service qui rejoue
+// les exemples du contrat v0.3.0 (test/fixtures/contrat-v0.3)
+const exemple = (f: string) =>
+  readFileSync(join(import.meta.dirname, 'fixtures/contrat-v0.3', f), 'utf8');
+
+function fauxService(): Promise<Server> {
+  const serveur = createServer((req, res) => {
+    let corps = '';
+    req.on('data', (c: Buffer) => (corps += c.toString()));
+    req.on('end', () => {
+      const envoyer = (status: number, json: string) => {
+        res.writeHead(status, { 'content-type': 'application/json' });
+        res.end(json);
+      };
+      if (req.method === 'GET' && req.url === '/sillage/analyses/matcha')
+        return envoyer(200, exemple('analyse-matcha.json'));
+      if (req.method !== 'POST' || req.url !== '/sillage/analyses')
+        return envoyer(404, exemple('erreur-404.json'));
+      const { tendance } = JSON.parse(corps) as { tendance: string };
+      if (tendance === 'pistache')
+        return envoyer(200, exemple('analyse-pistache.json'));
+      if (tendance === 'matcha')
+        return envoyer(503, exemple('erreur-503.json'));
+      return envoyer(404, exemple('erreur-404.json'));
+    });
+  });
+  return new Promise((resolve) =>
+    serveur.listen(0, '127.0.0.1', () => resolve(serveur)),
+  );
+}
+
+describe('Service Data Sillage (e2e)', () => {
+  let app: INestApplication<App>;
+  let serveur: Server;
+
+  beforeAll(async () => {
+    serveur = await fauxService();
+    const { port } = serveur.address() as AddressInfo;
+    process.env.DATA_URL = `http://127.0.0.1:${port}`;
+    process.env.ANALYSE_DUREE_MS = '0';
+    app = await demarrerApi();
+  });
+
+  afterAll(async () => {
+    delete process.env.DATA_URL;
+    delete process.env.ANALYSE_DUREE_MS;
+    await app.close();
+    await new Promise((r) => serveur.close(r));
+  });
+
+  const lancer = async (tendance: string) => {
+    const { body: lance } = await request(app.getHttpServer())
+      .post('/api/analyses')
+      .send({ tendance })
+      .expect(201);
+    const { body } = await request(app.getHttpServer())
+      .get(`/api/analyses/${lance.id}`)
+      .expect(200);
+    return body;
+  };
+
+  it('affiche le débat et le verdict calculés par le service', async () => {
+    const a = await lancer('pistache');
+    expect(a.statut).toBe('terminee');
+    expect(a.mode).toBe('reel');
+    expect(a.provenance).toBe('precalculee');
+    expect(a.perimetre.marche).toBe('FR, US, JP, KR, AE');
+    expect(a.messages).toHaveLength(7);
+    expect(a.messages.at(-1).agent).toBe('Stratège');
+    expect(a.verdict).toMatchObject({ propose: 'durable', score: 80 });
+    expect(a.chaine.prix[0]).toMatchObject({
+      nom: 'Pistache',
+      variationPct: 12.1,
+    });
+  });
+
+  it('un refus du service met l’analyse en échec, avec son message', async () => {
+    const a = await lancer('fleur-oranger');
+    expect(a.statut).toBe('echec');
+    expect(a.erreur).toBe(
+      'Aucune série Google Trends collectée pour fleur-oranger',
+    );
+    expect(a.messages).toBeUndefined();
+    expect(
+      a.agents.some((x: { statut: string }) => x.statut !== 'termine'),
+    ).toBe(true);
+  });
+
+  it('service en panne (503) : l’analyse précalculée du service', async () => {
+    const a = await lancer('matcha');
+    expect(a.statut).toBe('terminee');
+    expect(a.provenance).toBe('precalculee');
+    expect(a.verdict.propose).toBe('durable');
+  });
+});

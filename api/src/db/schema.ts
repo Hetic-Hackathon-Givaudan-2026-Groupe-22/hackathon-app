@@ -10,6 +10,7 @@ import {
   text,
   timestamp,
 } from 'drizzle-orm/pg-core';
+import type { ResultatAnalyse } from '../analyses/analyse-provider.js';
 
 export type Signal = {
   libelle: string;
@@ -36,7 +37,26 @@ export const tendances = pgTable('tendances', {
   pays: jsonb('pays').$type<string[]>().notNull().default([]),
 });
 
-export type Maillon = { nom: string; detail: string; source: string };
+// Maillon de la chaîne note → matière → prix. Les champs du contrat Data v0.3
+// (id, liens, origine, chiffres du prix) sont facultatifs : les analyses
+// simulées et les anciennes analyses ne les ont pas (ADR 0017)
+export type Maillon = {
+  nom: string;
+  detail: string;
+  source: string;
+  id?: string;
+  liens?: string[];
+  origine?: string | null;
+  valeurDebut?: number | null;
+  valeurFin?: number | null;
+  unite?: string | null;
+  variationPct?: number | null;
+  periode?: string | null;
+  demo?: boolean;
+};
+
+// Champ que le service Data n'a pas pu fournir, et pourquoi : affiché « à venir »
+export type Manquant = { champ: string; raison: string };
 
 // Substitut d'une matière sous tension (US-21) ; prix null = à chiffrer par Data
 export type Substitut = {
@@ -51,6 +71,7 @@ export type Chaine = {
   matieres: Maillon[];
   prix: Maillon[];
   substituts?: Substitut[];
+  manquants?: Manquant[];
 };
 
 export const analyses = pgTable('analyses', {
@@ -70,6 +91,20 @@ export const analyses = pgTable('analyses', {
     .defaultNow(),
   dureeMs: integer('duree_ms').notNull(),
   chaine: jsonb('chaine').$type<Chaine>().notNull(),
+  // en_attente : le service Data n'a pas encore répondu ; recue ; echec :
+  // le service a refusé l'analyse, avec son message (ADR 0017)
+  etat: text('etat').notNull().default('recue'),
+  // calculee | precalculee | copie | simulee : d'où vient le résultat
+  provenance: text('provenance').notNull().default('simulee'),
+  erreur: text('erreur'),
+});
+
+// Dernière analyse reçue du service Data pour une tendance, avec les paramètres
+// par défaut : sert de repli quand le service ne répond plus (ADR 0017)
+export const copiesSillage = pgTable('copies_sillage', {
+  slug: text('slug').primaryKey(),
+  resultat: jsonb('resultat').$type<ResultatAnalyse>().notNull(),
+  recueLe: timestamp('recue_le', { withTimezone: true }).notNull().defaultNow(),
 });
 
 export const messages = pgTable('messages', {

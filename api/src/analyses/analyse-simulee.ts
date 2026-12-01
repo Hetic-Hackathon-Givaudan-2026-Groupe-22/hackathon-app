@@ -3,7 +3,6 @@
 import { Injectable } from '@nestjs/common';
 import type { Chaine, Substitut } from '../db/schema.js';
 import type {
-  AnalyseProvider,
   MessageProduit,
   ResultatAnalyse,
   SourceProduite,
@@ -152,7 +151,8 @@ export function substituts(t: TendanceAnalysee): Substitut[] {
 }
 
 @Injectable()
-export class AnalyseSimulee implements AnalyseProvider {
+// Dernier repli d'AnalyseSillage (ADR 0017), seul utilisé sans DATA_URL
+export class AnalyseSimulee {
   analyser(t: TendanceAnalysee): ResultatAnalyse {
     const p = PROFILS[t.slug] ?? {
       propose: 'durable',
