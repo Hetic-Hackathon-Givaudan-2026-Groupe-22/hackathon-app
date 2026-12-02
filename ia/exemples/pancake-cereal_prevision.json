@@ -1,0 +1,113 @@
+{
+  "slug": "pancake-cereal",
+  "prochainsMarches": [],
+  "risquePrix": {
+    "niveau": null,
+    "explication": "Aucune série de prix publique identifiée pour cette matière.",
+    "source": null,
+    "demo": false
+  },
+  "fenetreLancement": null,
+  "indicesPrevusM3": [
+    {
+      "pays": "AE",
+      "points": [
+        {
+          "date": "2026-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2027-01",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "pays": "FR",
+      "points": [
+        {
+          "date": "2026-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2027-01",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "pays": "JP",
+      "points": [
+        {
+          "date": "2026-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2027-01",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "pays": "US",
+      "points": [
+        {
+          "date": "2026-11",
+          "indice": 5.0
+        },
+        {
+          "date": "2026-12",
+          "indice": 5.0
+        },
+        {
+          "date": "2027-01",
+          "indice": 5.0
+        }
+      ]
+    }
+  ],
+  "manquants": [
+    {
+      "champ": "prochainsMarches",
+      "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : KR."
+    },
+    {
+      "champ": "fenetreLancement",
+      "raison": "Aucun modèle validé ne prédit une fenêtre de lancement ; M3 v0.3 reconduit la dernière valeur (MAE 10,97 points sur le test final)."
+    }
+  ],
+  "sources": [
+    {
+      "titre": "Prévisions M3 v0.3 (last value, horizons 1-3 mois)",
+      "editeur": "Équipe G22 — sillage-ml",
+      "date": "12/11/2026",
+      "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv",
+      "verifiee": true
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": [],
+    "tendance": "pancake-cereal"
+  }
+}

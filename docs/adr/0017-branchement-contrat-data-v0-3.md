@@ -30,4 +30,5 @@ Nous choisissons l'option 1. Le service Data reste la seule source des résultat
 
 - Positives : les écrans du design reçoivent de vraies données (Google Trends par pays, prix FRED, phases M3) ; la démo continue sans le tunnel.
 - Négatives, à accepter : un délai jusqu'à 60 s avant le repli ; une copie du catalogue et des analyses à rafraîchir, qui n'existe qu'après un premier appel réussi ; la Constellation reste partielle tant que le Product n'a pas fourni notes et matières.
+- Constaté le 02/12/2026 : la v0.3.2 garde les mêmes schémas et passe à 30 tendances précalculées. La Data livre leurs réponses complètes dans `ia/exemples/`, que lisent les tests et le seed.
 - À revoir si : la Data héberge son service hors de sa machine, ou si les notes et matières arrivent par un autre canal que le contrat.

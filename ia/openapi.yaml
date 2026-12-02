@@ -1,13 +1,18 @@
 openapi: 3.1.0
 info:
   title: Sillage – API IA (G22 Auralis)
-  version: 0.3.1
+  version: 0.3.2
   description:
     "Contrat entre l'équipe Data (service IA, FastAPI) et l'équipe Tech (API NestJS) pour Sillage, détecteur
     de tendances (Givaudan, thème 3).
 
 
     **v0.3 : contrat complet pour les 6 écrans de l'app** (Sillages, Agents, Constellation, Verdict, Alerte, Données).
+
+
+    **v0.3.2 : 30 tendances** (référentiel Google Trends 5 pays + M2 V4.3) disponibles sur toutes les routes. Le YAML garde
+    5 exemples détaillés par route ; les 30 réponses complètes sont dans `exemples/` (`<slug>_analyse.json`, `_fiche`, `_courbe`,
+    `_prevision`) et le catalogue complet dans l'exemple de `GET /sillage/tendances`.
 
 
     **Données manquantes** : un champ non disponible vaut `null` (ou une liste vide) et est expliqué dans `manquants[{champ,
@@ -20,7 +25,7 @@ info:
     qui implémente `AnalyseProvider`, sans conversion de champs.
 
 
-    **v0.3.1 (proposition, à valider Data + Tech) :** alignement sur le CR Data du 30/11 et sur les artefacts du dépôt `example-rag`
+    **v0.3.2 (proposition, à valider Data + Tech) :** alignement sur le CR Data du 30/11 et sur les artefacts du dépôt `example-rag`
     (branche `main`) — voir CHANGELOG.
 
 
@@ -310,8 +315,8 @@ paths:
                         le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Prix : série peu réactive
                         : la valeur reste parfois identique plusieurs mois."
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -492,8 +497,8 @@ paths:
                         Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic.
                         Indices Google Trends relatifs (0-100) par pays, non sommables."
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -672,8 +677,8 @@ paths:
                         Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic.
                         Indices Google Trends relatifs (0-100) par pays, non sommables."
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -851,8 +856,8 @@ paths:
                         Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic.
                         Indices Google Trends relatifs (0-100) par pays, non sommables."
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -1035,8 +1040,8 @@ paths:
                         pays, non sommables. Requête « ube » ambiguë hors des pays anglophones (ex. ville et entreprise Ube
                         au Japon) : l'indice japonais est à lire avec prudence."
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -1291,7 +1296,7 @@ paths:
                     nom: Dalgona
                     famille: gourmand
                     statut: eteint
-                    pourquoi: Au mieux 1 % du pic dans les 5 pays (pic d'avril 2020).
+                    pourquoi: Au mieux 1 % du pic dans les pays où le sujet a été recherché.
                     origine:
                       pays: AE
                       nomPays: Émirats arabes unis
@@ -1418,6 +1423,1030 @@ paths:
                           pays.
                       - champ: origine.ville
                         raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: acai-bowl
+                    disponible: true
+                    nom: Açaí bowl
+                    famille: fruite
+                    statut: signal_faible
+                    pourquoi: L'intérêt est installé mais ne progresse que dans 1 pays sur 5 depuis 12 mois.
+                    origine:
+                      pays: FR
+                      nomPays: France
+                      ville: null
+                    destinations:
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                    prochains: []
+                    dureeMois: 76
+                    nbPays: 3
+                    notes: null
+                    matieres: null
+                    score: 73
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: baked-feta-pasta
+                    disponible: true
+                    nom: Pâtes à la feta au four
+                    famille: null
+                    statut: eteint
+                    pourquoi: Au mieux 7 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                    prochains: []
+                    dureeMois: 67
+                    nbPays: 3
+                    notes: null
+                    matieres: null
+                    score: 12
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: 'Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product.'
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : JP."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: birria
+                    disponible: true
+                    nom: Birria
+                    famille: null
+                    statut: signal_fort
+                    pourquoi: L'intérêt progresse dans 3 pays sur 5 depuis 12 mois.
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations:
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: AE
+                        nomPays: Émirats arabes unis
+                        ville: null
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 77
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 64
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: 'Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product.'
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: butter-board
+                    disponible: true
+                    nom: Butter board
+                    famille: null
+                    statut: eteint
+                    pourquoi: Au mieux 9 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 48
+                    nbPays: 4
+                    notes: null
+                    matieres: null
+                    score: 31
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: 'Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product.'
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: chamoy-pickle
+                    disponible: true
+                    nom: Pickle au chamoy
+                    famille: fruite
+                    statut: eteint
+                    pourquoi: Au mieux 4 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations:
+                      - pays: AE
+                        nomPays: Émirats arabes unis
+                        ville: null
+                    prochains: []
+                    dureeMois: 50
+                    nbPays: 2
+                    notes: null
+                    matieres: null
+                    score: 20
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : JP, KR."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: charcoal-ice-cream
+                    disponible: true
+                    nom: Glace au charbon
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « buzz » mais signale : revue de qualité du signal nécessaire.'
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: 7
+                    nbPays: 1
+                    notes: null
+                    matieres: null
+                    score: 38
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : FR, JP, KR."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: cloud-bread
+                    disponible: true
+                    nom: Cloud bread
+                    famille: gourmand
+                    statut: eteint
+                    pourquoi: Au mieux 5 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                    prochains: []
+                    dureeMois: 74
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 35
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: cold-brew
+                    disponible: true
+                    nom: Cold brew
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 74
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 66
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: chocolat-dubai
+                    disponible: true
+                    nom: Chocolat de Dubaï
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « buzz » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                    prochains: []
+                    dureeMois: 28
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 43
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: espresso-martini
+                    disponible: true
+                    nom: Espresso martini
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 58/100).
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 78
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 58
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: freakshake
+                    disponible: true
+                    nom: Freakshake
+                    famille: gourmand
+                    statut: eteint
+                    pourquoi: Au mieux 0 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: 60
+                    nbPays: 1
+                    notes: null
+                    matieres: null
+                    score: 19
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : JP, KR."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: gochujang
+                    disponible: true
+                    nom: Gochujang
+                    famille: null
+                    statut: signal_fort
+                    pourquoi: L'intérêt progresse dans 3 pays sur 5 depuis 12 mois.
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 79
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 72
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: 'Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product.'
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: grimace-shake
+                    disponible: true
+                    nom: Grimace shake
+                    famille: fruite
+                    statut: eteint
+                    pourquoi: Au mieux 3 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                    prochains: []
+                    dureeMois: 39
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 17
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: hot-honey
+                    disponible: true
+                    nom: Miel pimenté (hot honey)
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine:
+                      pays: FR
+                      nomPays: France
+                      ville: null
+                    destinations:
+                      - pays: AE
+                        nomPays: Émirats arabes unis
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 79
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 64
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: kombucha
+                    disponible: true
+                    nom: Kombucha
+                    famille: vert
+                    statut: signal_faible
+                    pourquoi: L'intérêt recule dans 3 pays sur 5 depuis 12 mois.
+                    origine:
+                      pays: KR
+                      nomPays: Corée du Sud
+                      ville: null
+                    destinations:
+                      - pays: AE
+                        nomPays: Émirats arabes unis
+                        ville: null
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                    prochains: []
+                    dureeMois: 63
+                    nbPays: 4
+                    notes: null
+                    matieres: null
+                    score: 74
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: mochi
+                    disponible: true
+                    nom: Mochi
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 67
+                    nbPays: 4
+                    notes: null
+                    matieres: null
+                    score: 76
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: natures-cereal
+                    disponible: true
+                    nom: Nature's cereal
+                    famille: fruite
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « buzz » mais signale : revue de qualité du signal nécessaire.'
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: 66
+                    nbPays: 1
+                    notes: null
+                    matieres: null
+                    score: 40
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : FR, JP, KR."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: lait-avoine
+                    disponible: true
+                    nom: Lait d'avoine
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                    prochains: []
+                    dureeMois: 79
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 64
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: pancake-cereal
+                    disponible: true
+                    nom: Pancake cereal
+                    famille: gourmand
+                    statut: eteint
+                    pourquoi: Au mieux 5 % du pic dans les pays où le sujet a été recherché.
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: 76
+                    nbPays: 1
+                    notes: null
+                    matieres: null
+                    score: 12
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : KR."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: pink-sauce
+                    disponible: true
+                    nom: Pink sauce
+                    famille: null
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « buzz » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine:
+                      pays: AE
+                      nomPays: Émirats arabes unis
+                      ville: null
+                    destinations:
+                      - pays: FR
+                        nomPays: France
+                        ville: null
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                      - pays: US
+                        nomPays: États-Unis
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                    prochains: []
+                    dureeMois: 78
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 36
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: 'Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product.'
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: poke-bowl
+                    disponible: true
+                    nom: Poké bowl
+                    famille: null
+                    statut: signal_fort
+                    pourquoi: L'intérêt progresse dans 2 pays sur 5 depuis 12 mois.
+                    origine:
+                      pays: FR
+                      nomPays: France
+                      ville: null
+                    destinations:
+                      - pays: KR
+                        nomPays: Corée du Sud
+                        ville: null
+                      - pays: JP
+                        nomPays: Japon
+                        ville: null
+                      - pays: AE
+                        nomPays: Émirats arabes unis
+                        ville: null
+                    prochains: []
+                    dureeMois: 76
+                    nbPays: 4
+                    notes: null
+                    matieres: null
+                    score: 71
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: 'Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product.'
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
+                  - slug: rainbow-bagel
+                    disponible: true
+                    nom: Rainbow bagel
+                    famille: gourmand
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « buzz » mais signale : ambiguïté détectée, revue nécessaire.'
+                    origine: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: null
+                    nbPays: 3
+                    notes: null
+                    matieres: null
+                    score: 13
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : FR, JP."
+                      - champ: origine
+                        raison:
+                          Chronologie de diffusion M4 indisponible pour ce sujet (pas assez de pays avec un premier signal
+                          détecté).
+                      - champ: dureeMois
+                        raison: 'Pas de premier signal M4 : durée non calculable.'
+                  - slug: raindrop-cake
+                    disponible: true
+                    nom: Raindrop cake
+                    famille: gourmand
+                    statut: eteint
+                    pourquoi: Au mieux 6 % du pic dans les pays où le sujet a été recherché.
+                    origine: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: null
+                    nbPays: 4
+                    notes: null
+                    matieres: null
+                    score: 13
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : KR."
+                      - champ: origine
+                        raison:
+                          Chronologie de diffusion M4 indisponible pour ce sujet (pas assez de pays avec un premier signal
+                          détecté).
+                      - champ: dureeMois
+                        raison: 'Pas de premier signal M4 : durée non calculable.'
+                  - slug: unicorn-frappuccino
+                    disponible: true
+                    nom: Unicorn frappuccino
+                    famille: gourmand
+                    statut: eteint
+                    pourquoi: Au mieux 2 % du pic dans les pays où le sujet a été recherché.
+                    origine: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: null
+                    nbPays: 5
+                    notes: null
+                    matieres: null
+                    score: 22
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5
+                          pays.
+                      - champ: origine
+                        raison:
+                          Chronologie de diffusion M4 indisponible pour ce sujet (pas assez de pays avec un premier signal
+                          détecté).
+                      - champ: dureeMois
+                        raison: 'Pas de premier signal M4 : durée non calculable.'
+                  - slug: whipped-lemonade
+                    disponible: true
+                    nom: Whipped lemonade
+                    famille: fruite
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « buzz » mais signale : abstention (qualité insuffisante).'
+                    origine:
+                      pays: US
+                      nomPays: États-Unis
+                      ville: null
+                    destinations: []
+                    prochains: []
+                    dureeMois: 76
+                    nbPays: 1
+                    notes: null
+                    matieres: null
+                    score: 33
+                    miseAJour: '2026-10-31'
+                    demo: false
+                    manquants:
+                      - champ: famille
+                        raison: Famille proposée par la Data, à valider par Product.
+                      - champ: notes
+                        raison: À fournir par Product (catalogue olfactif).
+                      - champ: matieres
+                        raison:
+                          'À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des
+                          droits.'
+                      - champ: prochains
+                        raison:
+                          "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal
+                          à ce jour : AE, FR, JP, KR."
+                      - champ: origine.ville
+                        raison: Google Trends est collecté par pays, pas par ville.
                   - slug: fleur-oranger
                     disponible: false
                     nom: Fleur d'oranger
@@ -1438,8 +2467,8 @@ paths:
                       - champ: '*'
                         raison: 'Aucune série Google Trends collectée ni prédiction M2 : à venir après la démo.'
                 meta:
-                  versionContrat: 0.3.1
-                  genereLe: '2026-12-02T10:00:00+01:00'
+                  versionContrat: 0.3.2
+                  genereLe: '2026-12-02T15:00:00+01:00'
                   dureeMs: 0
                   source: precalculee
                   modeles:
@@ -1670,8 +2699,8 @@ paths:
                           verifiee: true
                         demo: false
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -1874,8 +2903,8 @@ paths:
                           verifiee: true
                         demo: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -1892,7 +2921,7 @@ paths:
                     nom: Dalgona
                     famille: gourmand
                     statut: eteint
-                    pourquoi: Au mieux 1 % du pic dans les 5 pays (pic d'avril 2020).
+                    pourquoi: Au mieux 1 % du pic dans les pays où le sujet a été recherché.
                     origine:
                       pays: AE
                       nomPays: Émirats arabes unis
@@ -2078,8 +3107,8 @@ paths:
                           verifiee: true
                         demo: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -2282,8 +3311,8 @@ paths:
                           verifiee: true
                         demo: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -2486,8 +3515,8 @@ paths:
                           verifiee: true
                         demo: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -3362,8 +4391,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -4180,8 +5209,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -4499,8 +5528,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -5222,8 +6251,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -5980,8 +7009,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6290,8 +7319,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6378,7 +7407,9 @@ paths:
                             indice: 59.0
                     manquants:
                       - champ: prochainsMarches
-                        raison: Les 5 marchés suivis ont déjà un signal (M4) ; aucune donnée au-delà de ces 5 pays.
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces
+                          5 pays.
                       - champ: fenetreLancement
                         raison:
                           Aucun modèle validé ne prédit une fenêtre de lancement ; M3 v0.3 reconduit la dernière valeur
@@ -6390,8 +7421,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6454,7 +7485,9 @@ paths:
                             indice: 67.0
                     manquants:
                       - champ: prochainsMarches
-                        raison: Les 5 marchés suivis ont déjà un signal (M4) ; aucune donnée au-delà de ces 5 pays.
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces
+                          5 pays.
                       - champ: fenetreLancement
                         raison:
                           Aucun modèle validé ne prédit une fenêtre de lancement ; M3 v0.3 reconduit la dernière valeur
@@ -6466,8 +7499,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6530,7 +7563,9 @@ paths:
                             indice: 1.0
                     manquants:
                       - champ: prochainsMarches
-                        raison: Les 5 marchés suivis ont déjà un signal (M4) ; aucune donnée au-delà de ces 5 pays.
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces
+                          5 pays.
                       - champ: fenetreLancement
                         raison:
                           Aucun modèle validé ne prédit une fenêtre de lancement ; M3 v0.3 reconduit la dernière valeur
@@ -6542,8 +7577,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6606,7 +7641,9 @@ paths:
                             indice: 35.0
                     manquants:
                       - champ: prochainsMarches
-                        raison: Les 5 marchés suivis ont déjà un signal (M4) ; aucune donnée au-delà de ces 5 pays.
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces
+                          5 pays.
                       - champ: fenetreLancement
                         raison:
                           Aucun modèle validé ne prédit une fenêtre de lancement ; M3 v0.3 reconduit la dernière valeur
@@ -6618,8 +7655,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6682,7 +7719,9 @@ paths:
                             indice: 54.0
                     manquants:
                       - champ: prochainsMarches
-                        raison: Les 5 marchés suivis ont déjà un signal (M4) ; aucune donnée au-delà de ces 5 pays.
+                        raison:
+                          Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces
+                          5 pays.
                       - champ: fenetreLancement
                         raison:
                           Aucun modèle validé ne prédit une fenêtre de lancement ; M3 v0.3 reconduit la dernière valeur
@@ -6694,8 +7733,8 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.1
-                      genereLe: '2026-12-02T10:00:00+01:00'
+                      versionContrat: 0.3.2
+                      genereLe: '2026-12-02T15:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
@@ -6720,7 +7759,7 @@ paths:
                 $ref: '#/components/schemas/Sante'
               example:
                 status: degrade
-                versionContrat: 0.3.1
+                versionContrat: 0.3.2
                 modules:
                   m1: ok
                   m2: ok
@@ -6757,8 +7796,8 @@ paths:
                     miseAJour: null
                     raison: 'Pas de données historiques réutilisables à 0 € (issue #133).'
                 meta:
-                  versionContrat: 0.3.1
-                  genereLe: '2026-12-02T10:00:00+01:00'
+                  versionContrat: 0.3.2
+                  genereLe: '2026-12-02T15:00:00+01:00'
                   dureeMs: 0
                   source: calculee
                   modeles:
@@ -7321,8 +8360,9 @@ components:
             - eteint
             - null
           description:
-            'eteint : M2 V4.3 « buzz », score < 35 et ≤ 5 % du pic partout ; a_trancher : M2 V4.3 demande une revue
-            (ambiguïté, qualité) ou profil incertain ; signal_fort : hausse > 2 points sur 12 mois dans ≥ 2 pays ; sinon signal_faible'
+            'eteint : M2 V4.3 « buzz », score < 35 et ≤ 10 % du pic partout ; a_trancher : M2 V4.3 demande une
+            revue (ambiguïté, qualité) ou profil incertain ; signal_fort : hausse > 2 points sur 12 mois dans ≥ 2 pays ; sinon
+            signal_faible'
         pourquoi:
           type:
             - string

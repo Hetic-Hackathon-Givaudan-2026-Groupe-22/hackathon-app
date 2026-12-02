@@ -10,9 +10,15 @@ import { DB } from '../src/database/database.module.js';
 import { demarrerApi } from './setup.js';
 
 // Branchement sur le service Data (ADR 0017), contre un faux service qui rejoue
-// les exemples du contrat v0.3.0 (test/fixtures/contrat-v0.3)
+// les réponses livrées avec le contrat v0.3.2 (ia/exemples) et ses exemples
+// d'erreur (test/fixtures/contrat-v0.3)
 const exemple = (f: string) =>
-  readFileSync(join(import.meta.dirname, 'fixtures/contrat-v0.3', f), 'utf8');
+  readFileSync(
+    f.startsWith('erreur-')
+      ? join(import.meta.dirname, 'fixtures/contrat-v0.3', f)
+      : join(import.meta.dirname, '../../ia/exemples', f),
+    'utf8',
+  );
 
 const LENTEUR_MS = 1500;
 const attendre = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -27,28 +33,28 @@ function fauxService(): Promise<Server> {
         res.end(json);
       };
       if (req.method === 'GET' && req.url === '/sillage/health')
-        return envoyer(200, exemple('sante.json'));
+        return envoyer(200, exemple('health.json'));
       if (req.url?.startsWith('/sillage/tendances/yuzu/courbe?periodeMois=24'))
-        return envoyer(200, exemple('courbe-yuzu.json'));
+        return envoyer(200, exemple('yuzu_courbe.json'));
       if (req.url === '/sillage/tendances/inconnue-data/prevision')
         return envoyer(404, exemple('erreur-404.json'));
       if (req.method === 'GET' && req.url === '/sillage/tendances')
-        return envoyer(200, exemple('catalogue.json'));
+        return envoyer(200, exemple('tendances.json'));
       if (req.method === 'GET' && req.url === '/sillage/tendances/yuzu')
-        return envoyer(200, exemple('fiche-yuzu.json'));
+        return envoyer(200, exemple('yuzu_fiche.json'));
       if (req.method === 'GET' && req.url === '/sillage/analyses/matcha')
-        return envoyer(200, exemple('analyse-matcha.json'));
+        return envoyer(200, exemple('matcha_analyse.json'));
       if (req.method !== 'POST' || req.url !== '/sillage/analyses')
         return envoyer(404, exemple('erreur-404.json'));
       const { tendance } = JSON.parse(corps) as { tendance: string };
       if (tendance === 'pistache')
-        return envoyer(200, exemple('analyse-pistache.json'));
+        return envoyer(200, exemple('pistache_analyse.json'));
       if (tendance === 'matcha')
         return envoyer(503, exemple('erreur-503.json'));
       // Calcul lent : l'API rend la main avant la réponse
       if (tendance === 'yuzu' || tendance === 'ube')
         return void setTimeout(
-          () => envoyer(200, exemple(`analyse-${tendance}.json`)),
+          () => envoyer(200, exemple(`${tendance}_analyse.json`)),
           LENTEUR_MS,
         );
       return envoyer(404, exemple('erreur-404.json'));

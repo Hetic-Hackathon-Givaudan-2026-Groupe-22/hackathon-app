@@ -69,7 +69,10 @@ describe('Tendances (e2e)', () => {
     const res = await request(app.getHttpServer()).get(
       '/api/tendances?q=fruit',
     );
-    expect(res.body.map((t: { slug: string }) => t.slug)).toEqual(['yuzu']);
+    // Les tendances fruitées du contrat v0.3.2 : yuzu, acai-bowl, chamoy-pickle…
+    const trouvees = res.body as { slug: string; famille: string }[];
+    expect(trouvees.map((t) => t.slug)).toContain('yuzu');
+    expect(trouvees.every((t) => t.famille === 'fruite')).toBe(true);
   });
 
   it('US-10 : aucune tendance ne correspond, liste vide', async () => {

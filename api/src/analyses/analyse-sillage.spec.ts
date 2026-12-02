@@ -10,9 +10,16 @@ import {
 import { AnalyseSimulee } from './analyse-simulee.js';
 import { ClientSillage } from './client-sillage.js';
 
-const dossier = join(import.meta.dirname, '../../test/fixtures/contrat-v0.3');
+// Réponses de la Data (ia/exemples) et exemples d'erreur du contrat (fixtures)
 const exemple = (f: string): unknown =>
-  JSON.parse(readFileSync(join(dossier, f), 'utf8'));
+  JSON.parse(
+    readFileSync(
+      f.startsWith('erreur-')
+        ? join(import.meta.dirname, '../../test/fixtures/contrat-v0.3', f)
+        : join(import.meta.dirname, '../../../ia/exemples', f),
+      'utf8',
+    ),
+  );
 
 const demande = (o: Partial<DemandeAnalyse> = {}): DemandeAnalyse => ({
   tendance: {
@@ -113,7 +120,7 @@ describe('AnalyseSillage', () => {
   });
 
   it("rend l'analyse du service et la garde pour le repli", async () => {
-    const { f, appels } = faux(json(exemple('analyse-pistache.json')));
+    const { f, appels } = faux(json(exemple('pistache_analyse.json')));
     const { s, ecrites } = source(f);
     const r = await s.analyser(demande());
     expect(provenance(r)).toBe('precalculee');
@@ -123,7 +130,7 @@ describe('AnalyseSillage', () => {
   });
 
   it('ne garde pas de copie pour un rejeu sur 6 mois', async () => {
-    const { f } = faux(json(exemple('analyse-pistache.json')));
+    const { f } = faux(json(exemple('pistache_analyse.json')));
     const { s, ecrites } = source(f);
     await s.analyser(demande({ periodeMois: 6 }));
     expect(ecrites).toHaveLength(0);
@@ -143,7 +150,7 @@ describe('AnalyseSillage', () => {
   it('503 : se replie sur l’analyse précalculée du service', async () => {
     const { f, appels } = faux(
       json(exemple('erreur-503.json'), 503),
-      json(exemple('analyse-pistache.json')),
+      json(exemple('pistache_analyse.json')),
     );
     const r = await source(f).s.analyser(demande());
     expect(provenance(r)).toBe('precalculee');
