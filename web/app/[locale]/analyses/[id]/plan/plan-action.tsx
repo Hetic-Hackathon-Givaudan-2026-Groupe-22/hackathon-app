@@ -3,8 +3,10 @@
 import { useTd } from '@/lib/traduction';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ApiError, apiGet, apiPost } from '@/lib/api';
+import { mouvementReduit } from '@/lib/canvas-anime';
+import { cometes } from '@/lib/effets';
 import { formatDateHeure } from '@/lib/format';
 import {
   CHIP_PRIORITE,
@@ -17,6 +19,10 @@ import { libelleVerdict } from '@/lib/verdict';
 import { EnvoiAlerte } from './envoi-alerte';
 
 // US-27 : le plan d'action par équipe, repris du prototype
+type Prevision = {
+  risquePrix: { niveau: 'faible' | 'moyen' | 'eleve' | null };
+};
+
 export function PlanAction({ id }: { id: string }) {
   const td = useTd();
   const locale = useLocale();
@@ -27,6 +33,14 @@ export function PlanAction({ id }: { id: string }) {
   const [choisie, setChoisie] = useState<string | null>(null);
   const [ajout, setAjout] = useState(false);
   const [erreurAjout, setErreurAjout] = useState<string | null>(null);
+  // Envoi à tous les pôles, simulé (ADR 0015) : rien ne part, c'est dit
+  const [envoyes, setEnvoyes] = useState<Set<string>>(new Set());
+  const [envoiTous, setEnvoiTous] = useState<'' | 'envoi' | 'fait'>('');
+  const [toast, setToast] = useState('');
+  const [risque, setRisque] = useState<Prevision['risquePrix'] | null>(null);
+  const refFx = useRef<HTMLCanvasElement>(null);
+  const refEnvoi = useRef<HTMLButtonElement>(null);
+  const refPoles = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     apiGet<Plan>(`/analyses/${encodeURIComponent(id)}/plan`)
@@ -39,6 +53,48 @@ export function PlanAction({ id }: { id: string }) {
         else setErreur(e.message);
       });
   }, [id]);
+
+  // Risque prix de la tendance, d'après la prévision du service Data
+  useEffect(() => {
+    apiGet<{ perimetre: { tendance: { slug: string } } }>(
+      `/analyses/${encodeURIComponent(id)}`,
+    )
+      .then((a) =>
+        apiGet<Prevision>(
+          `/tendances/${encodeURIComponent(a.perimetre.tendance.slug)}/prevision`,
+        ),
+      )
+      .then((p) => setRisque(p.risquePrix))
+      .catch(() => setRisque(null));
+  }, [id]);
+
+  function envoyerATous() {
+    if (!plan) return;
+    setEnvoiTous('envoi');
+    const fini = () => {
+      setEnvoyes(new Set(plan.equipes.map((e) => e.cle)));
+      setEnvoiTous('fait');
+      setToast(t('plan_envoye_a_n_poles', { n: plan.equipes.length }));
+      setTimeout(() => setToast(''), 3400);
+    };
+    const b = refEnvoi.current;
+    const c = refFx.current;
+    const cartes = [
+      ...(refPoles.current?.querySelectorAll<HTMLElement>('[data-p]') ?? []),
+    ];
+    if (!b || !c || mouvementReduit()) return fini();
+    const r = b.getBoundingClientRect();
+    cometes(
+      c,
+      [r.left + r.width / 2, r.top + r.height / 2],
+      cartes.map((el) => {
+        const q = el.getBoundingClientRect();
+        return [q.left + q.width / 2, q.top + q.height / 2];
+      }),
+      (i) => setEnvoyes((s) => new Set(s).add(cartes[i]?.dataset.p ?? '')),
+      fini,
+    );
+  }
 
   const retour = (
     <Link href={`/analyses/${id}`} className="lnk">
@@ -95,12 +151,24 @@ export function PlanAction({ id }: { id: string }) {
         <span className={`chip ${plan.verdict === 'durable' ? 'go' : 'risk'}`}>
           {td(libelleVerdict(plan.verdict))}
         </span>
+        {risque?.niveau && (
+          <span
+            className={`chip ${risque.niveau === 'faible' ? 'go' : 'risk'}`}
+          >
+            {t(`risque_prix_${risque.niveau}`)}
+          </span>
+        )}
         <span className="note">
           {t('decide_le')} {formatDateHeure(plan.decideLe, locale)}
         </span>
       </div>
 
-      <div className="poles" role="tablist" aria-label={t('equipes')}>
+      <div
+        className="poles"
+        role="tablist"
+        aria-label={t('equipes')}
+        ref={refPoles}
+      >
         {plan.equipes.map((e) => {
           const [lettre, fond] = iconeEquipe(e.cle);
           return (
@@ -108,6 +176,7 @@ export function PlanAction({ id }: { id: string }) {
               key={e.cle}
               role="tab"
               className="pcard"
+              data-p={e.cle}
               aria-selected={e.cle === equipe?.cle}
               onClick={() => setChoisie(e.cle)}
             >
@@ -116,9 +185,13 @@ export function PlanAction({ id }: { id: string }) {
                   {lettre}
                 </span>
                 <b>{e.nom}</b>
-                <span className={`chip ${chipUrgence(e.urgence)}`}>
-                  {td(e.urgence)}
-                </span>
+                {envoyes.has(e.cle) ? (
+                  <span className="chip go">{t('envoye')}</span>
+                ) : (
+                  <span className={`chip ${chipUrgence(e.urgence)}`}>
+                    {td(e.urgence)}
+                  </span>
+                )}
               </div>
               <span className="eyebrow">{t('premiere_action')}</span>
               <span className="pc-a">{e.actions[0]?.texte}</span>
@@ -185,41 +258,66 @@ export function PlanAction({ id }: { id: string }) {
         </div>
       )}
 
-      {equipe && (
-        <div className="card" role="tabpanel" style={{ marginTop: 20 }}>
-          <div className="phead">
-            <div>
-              <div className="eyebrow">{t('plan_pour')}</div>
-              <h3>{equipe.nom}</h3>
-              <span className="note">{equipe.destinataire}</span>
+      <div className="g5">
+        {equipe && (
+          <div className="card" role="tabpanel">
+            <div className="phead">
+              <div>
+                <div className="eyebrow">{t('plan_pour')}</div>
+                <h3>{equipe.nom}</h3>
+                <span className="note">{equipe.destinataire}</span>
+              </div>
+              <span className={`chip ${chipUrgence(equipe.urgence)}`}>
+                {td(equipe.urgence)}
+              </span>
             </div>
-            <span className={`chip ${chipUrgence(equipe.urgence)}`}>
-              {td(equipe.urgence)}
-            </span>
-          </div>
-          <div className="concl">
-            <b>{t('ce_qu_il_faut_retenir')}</b>
-            <p>{equipe.conclusion}</p>
-          </div>
-          <ol className="steps2">
-            {equipe.actions.map((a, i) => (
-              <li key={a.texte}>
-                <span className="num">{i + 1}</span>
-                <span>
-                  <b>{a.texte}</b>
-                  <span className="note">
-                    {a.qui} {t('avant_le_2')} {jourMois(a.echeance)}
+            <div className="concl">
+              <b>{t('ce_qu_il_faut_retenir')}</b>
+              <p>{equipe.conclusion}</p>
+            </div>
+            <ol className="steps2">
+              {equipe.actions.map((a, i) => (
+                <li key={a.texte}>
+                  <span className="num">{i + 1}</span>
+                  <span>
+                    <b>{a.texte}</b>
+                    <span className="note">
+                      {a.qui} {t('avant_le_2')} {jourMois(a.echeance)}
+                    </span>
                   </span>
-                </span>
-                <span className={`chip ${CHIP_PRIORITE[a.priorite]}`}>
-                  {td(a.priorite)}
-                </span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      )}
-      <EnvoiAlerte id={id} plan={plan} />
+                  <span className={`chip ${CHIP_PRIORITE[a.priorite]}`}>
+                    {td(a.priorite)}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        <EnvoiAlerte id={id} plan={plan} />
+      </div>
+      <div className="foot">
+        <Link href="/donnees" className="btn ghost">
+          {t('voir_les_donnees_echangees')}
+        </Link>
+        <button
+          ref={refEnvoi}
+          type="button"
+          id="send"
+          className={`btn${envoiTous === 'envoi' ? ' sending' : envoiTous === 'fait' ? ' done' : ''}`}
+          disabled={envoiTous !== ''}
+          onClick={envoyerATous}
+        >
+          {envoiTous === 'fait'
+            ? t('plan_envoye_a_tous_les_poles')
+            : envoiTous === 'envoi'
+              ? t('envoi_en_cours')
+              : t('envoyer_le_plan_a_tous_les_poles')}
+        </button>
+      </div>
+      <canvas id="fx" ref={refFx} aria-hidden="true" />
+      <div className={`toast${toast ? ' on' : ''}`} role="status">
+        {toast}
+      </div>
     </>
   );
 }
