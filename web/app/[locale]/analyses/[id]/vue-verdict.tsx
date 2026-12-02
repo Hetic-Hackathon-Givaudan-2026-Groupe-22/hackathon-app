@@ -26,7 +26,12 @@ import {
 } from '@/lib/regle';
 import { useTd } from '@/lib/traduction';
 import { FIABILITE } from '@/lib/verdict';
-import { DetailMessage } from './detail-message';
+import { cartesAgents } from '@/lib/cartes-agents';
+import {
+  OUVRE_DETAIL,
+  PanneauDetail,
+  type CibleDetail,
+} from './panneau-detail';
 import { HistoriqueVerdict } from './historique-verdict';
 
 // Libellés et couleurs de la maquette finale
@@ -95,7 +100,9 @@ export function VueVerdict({
   const [envoi, setEnvoi] = useState(false);
   const [fete, setFete] = useState<'celebrate' | 'settled' | ''>('');
   const [erreur, setErreur] = useState<string | null>(null);
-  const [ouvert, setOuvert] = useState<Message | null>(null);
+  const [cible, setCible] = useState<CibleDetail | null>(null);
+  const setOuvert = (m: Message | null) =>
+    setCible(m ? { agent: m.agent, tour: m.tour } : null);
   const [alertes, setAlertes] = useState(false);
 
   if (!v) return null;
@@ -199,6 +206,7 @@ export function VueVerdict({
       <button
         key={cle}
         type="button"
+        {...OUVRE_DETAIL}
         className="src"
         onClick={() => m && setOuvert(m)}
         disabled={!m}
@@ -238,6 +246,7 @@ export function VueVerdict({
             {veilleur && (
               <li
                 className="oa"
+                {...OUVRE_DETAIL}
                 title={t('vd_voir_agent', { agent: 'Veilleur' })}
                 onClick={() => setOuvert(veilleur)}
               >
@@ -248,6 +257,7 @@ export function VueVerdict({
             {(v.reserve || sceptique) && (
               <li
                 className="oa"
+                {...OUVRE_DETAIL}
                 title={t('vd_voir_agent', { agent: 'Sceptique' })}
                 onClick={() => sceptique && setOuvert(sceptique)}
               >
@@ -257,6 +267,7 @@ export function VueVerdict({
             )}
             <li
               className="oa"
+              {...OUVRE_DETAIL}
               title={t('vd_voir_agent', { agent: 'Stratège' })}
               onClick={() => stratege && setOuvert(stratege)}
             >
@@ -482,6 +493,7 @@ export function VueVerdict({
                       {m?.sources[0] && (
                         <button
                           type="button"
+                          {...OUVRE_DETAIL}
                           className="src"
                           onClick={() => setOuvert(m)}
                         >
@@ -539,6 +551,7 @@ export function VueVerdict({
               return m?.sources[0] ? (
                 <button
                   type="button"
+                  {...OUVRE_DETAIL}
                   className="src"
                   onClick={() => setOuvert(m)}
                 >
@@ -701,10 +714,11 @@ export function VueVerdict({
 
       <HistoriqueVerdict courante={analyse.id} maj={v.decideLe} />
 
-      <DetailMessage
-        messages={messages}
-        message={ouvert}
-        onFermer={() => setOuvert(null)}
+      <PanneauDetail
+        cartes={cartesAgents(analyse, resume, locale)}
+        tendance={nom}
+        cible={cible}
+        onCible={setCible}
       />
     </div>
   );

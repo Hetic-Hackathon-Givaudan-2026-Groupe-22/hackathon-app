@@ -1,207 +1,287 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { useLocale, useTranslations } from 'next-intl';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
+import type { Analyse } from '@/lib/analyse';
+import type { TendanceResume } from '@/lib/api';
+import { cartesAgents, type Chiffre } from '@/lib/cartes-agents';
+import { decisionProposee } from '@/lib/decision';
+import { formatChrono, formatDateHeure } from '@/lib/format';
+import { premierePhrase, sourcesIndependantes } from '@/lib/regle';
 import { useTd } from '@/lib/traduction';
-import type { Analyse, Message } from '@/lib/analyse';
-import { etapeSalle } from '@/lib/agents';
-import type { TextesSalle } from '@/lib/salle-agents';
-import { DetailMessage } from './detail-message';
-import { SalleAgents } from './salle-agents';
-import { TourDeTable } from './tour-de-table';
+import { FIABILITE } from '@/lib/verdict';
+import { Flacon } from './flacon';
+import {
+  OUVRE_DETAIL,
+  PanneauDetail,
+  type CibleDetail,
+} from './panneau-detail';
 
-// Couleur de chaque agent dans la salle (teintes du design)
-const TEINTES = [
-  '169,184,245',
-  '244,166,183',
-  '120,170,220',
-  '246,195,94',
-  '120,126,142',
-];
+// Temps de travail de chaque agent, mesuré ici pendant l'analyse (US-53) :
+// l'API dit qui travaille, pas depuis quand
+function useChronos(analyse: Analyse) {
+  const debuts = useRef(new Map<string, number>());
+  const fins = useRef(new Map<string, number>());
+  const [, rafraichir] = useState(0);
+  useEffect(() => {
+    const maintenant = performance.now();
+    for (const a of analyse.agents) {
+      if (a.statut !== 'en_attente' && !debuts.current.has(a.nom))
+        debuts.current.set(
+          a.nom,
+          a.statut === 'termine' && analyse.statut !== 'en_cours'
+            ? NaN
+            : maintenant,
+        );
+      if (a.statut === 'termine' && !fins.current.has(a.nom))
+        fins.current.set(a.nom, maintenant);
+    }
+  }, [analyse]);
+  useEffect(() => {
+    if (analyse.statut !== 'en_cours') return;
+    const t = setInterval(() => rafraichir((n) => n + 1), 250);
+    return () => clearInterval(t);
+  }, [analyse.statut]);
+  return (nom: string): number | null => {
+    const d = debuts.current.get(nom);
+    if (d === undefined || Number.isNaN(d)) return null;
+    return (fins.current.get(nom) ?? performance.now()) - d;
+  };
+}
 
-// Étape 2 · Agents, comme dans le design : la chaîne des agents, leur salle et
-// leur fil ; l'avancement vient de l'API (ADR 0007)
-export function VueAgents({ analyse }: { analyse: Analyse }) {
+// Étape 2 · Analyse de la maquette finale : le bilan, puis une carte chiffrée
+// par agent dans l'ordre du dossier (US-38, US-39) ; un chiffre ouvre le
+// panneau de détail (US-73). La salle animée des agents est retirée.
+export function VueAgents({
+  analyse,
+  resume,
+}: {
+  analyse: Analyse;
+  resume: TendanceResume | null | undefined;
+}) {
   const t = useTranslations();
   const td = useTd();
-  const [ouvert, setOuvert] = useState<Message | null>(null);
-  const [rejeu, setRejeu] = useState(0);
+  const locale = useLocale();
+  const [cible, setCible] = useState<CibleDetail | null>(null);
+  const chrono = useChronos(analyse);
   const terminee = analyse.statut === 'terminee';
+  const cartes = cartesAgents(analyse, resume, locale);
+  const v = analyse.verdict;
   const messages = analyse.messages ?? [];
-  const etape = etapeSalle(analyse.agents, terminee);
+  const nbSources = sourcesIndependantes(messages).length;
+  const sceptique = [...messages]
+    .reverse()
+    .find((m) => m.agent === 'Sceptique');
 
-  const taches = [
-    t('tache_signaux'),
-    t('tache_buzz_ou_durable'),
-    t('tache_diffusion'),
-    t('tache_matieres_et_prix'),
-    t('tache_verdict'),
-  ];
-  const noms = analyse.agents.map((a) => a.nom);
-  const roles = analyse.agents.map((a) => td(a.role));
-  // Lus par la salle à son ouverture
-  const textes: TextesSalle = {
-    etapes: taches.map(
-      (tache, i) => [tache, noms[i] ?? ''] as [string, string],
-    ),
-    paroles: roles.map((r) => `${r}.`),
-    dossier: `${t('dossier')} · ${analyse.perimetre.tendance.nom.toUpperCase()}`,
-    mur: t('sillage_labo'),
-    cafe: t('cafe').toUpperCase(),
-    passe: t('voici_le_dossier'),
-    reveil: t('reveil_agent'),
-    debout: t('debout_dossier'),
-    conclusion: t('a_vous_de_trancher'),
-    ronchon: [t('ronchon_1'), t('ronchon_2'), t('ronchon_3')],
-    discussion: [
-      [t('discussion_a1'), t('discussion_a2'), t('discussion_a3')],
-      [t('discussion_b1'), t('discussion_b2'), t('discussion_b3')],
-    ],
-    etats: {
-      travaille: t('etat_travaille'),
-      dort: t('etat_dort'),
-      cafe: t('etat_cafe'),
-      rale: t('etat_rale'),
-      discute: t('etat_discute'),
-      observe: t('etat_observe'),
-      etire: t('etat_etire'),
-      celebre: t('etat_celebre'),
-      deplace: t('etat_deplace'),
-      fini: t('etat_fini'),
-      attend: t('etat_attend'),
-    },
-  };
+  const valeur = (c: Chiffre) =>
+    c.valeur === null
+      ? td('À venir')
+      : c.traduire === 'cle'
+        ? t(c.valeur as 'vd_suivre')
+        : c.traduire === 'td'
+          ? td(c.valeur)
+          : c.valeur;
+  const libelle = (c: Chiffre) => t(c.libelle as 'ag_score', c.params as never);
+  const ouvrir = (agent: string, chiffre?: number) =>
+    setCible({ agent, chiffre });
+  // Les chiffres du bilan, pris dans les cartes
+  const bilan = (['Veilleur', 'Historien', 'Sceptique', 'Acheteur'] as const)
+    .map((nom) => cartes.find((c) => c.nom === nom))
+    .filter((c) => c !== undefined);
 
   return (
     <>
       <div className="head">
         <div>
-          <div className="eyebrow">
-            {t('analyse')} · {analyse.perimetre.tendance.nom.toLowerCase()}
+          <div className="eyebrow" id="agEye">
+            {t('analyse')} · {analyse.perimetre.tendance.nom}
             {analyse.perimetre.marche && ` · ${analyse.perimetre.marche}`}
+            {/* Ce qui est simulé ou pré-calculé est dit (US-43, ADR 0019) */}
+            {analyse.mode === 'dummy'
+              ? ` · ${t('analyse_simulee')}`
+              : analyse.provenance === 'copie' ||
+                  analyse.provenance === 'precalculee'
+                ? ` · ${t('reponse_precalculee')}`
+                : analyse.provenance === 'calculee'
+                  ? ` · ${t('generee_en_direct')}`
+                  : ''}
           </div>
-          <h2 className="t">{t('la_salle_des_agents')}</h2>
-          <p className="lede">{t('cinq_agents_travaillent_a_la_chaine')}</p>
+          <h2 className="t">{t('ag_titre')}</h2>
+          <p className="lede">{t('ag_lede', { n: cartes.length })}</p>
         </div>
-        <span className={`chip ${terminee ? 'go' : 'wait'}`}>
-          {td(terminee ? 'Analyse terminée' : 'Analyse en cours')}
-        </span>
+        <div
+          style={{
+            display: 'flex',
+            gap: 10,
+            alignItems: 'center',
+            flexWrap: 'wrap',
+          }}
+        >
+          <span className={`chip ${terminee ? 'go' : 'wait'}`} id="agStatus">
+            {terminee
+              ? t('ag_terminee_le', {
+                  date: formatDateHeure(analyse.demarreeLe, locale),
+                  n: cartes.length,
+                })
+              : td('Analyse en cours')}
+          </span>
+        </div>
       </div>
 
-      <div className="pipe" role="list" aria-label={t('agents')}>
-        {analyse.agents.map((a, i) => (
-          <div
-            key={a.nom}
-            role="listitem"
-            className={`st${a.statut === 'en_cours' ? ' on' : ''}${a.statut === 'termine' ? ' done' : ''}`}
-          >
-            <b>
-              {i + 1} · {taches[i]}
-            </b>
-            <span>{a.nom}</span>
+      {terminee && v && (
+        <div className="recapbar" id="recapBar">
+          <div className="rb-v">
+            <span className="eyebrow">{t('ag_bilan')}</span>
+            <b>{t(`vd_${decisionProposee(v)}` as const)}</b>
+            <span>
+              {t('ag_bilan_score', {
+                score: v.score,
+                fiabilite: td(FIABILITE[v.fiabilite].libelle).toLowerCase(),
+                n: nbSources,
+              })}
+            </span>
           </div>
-        ))}
-      </div>
-
-      <div className="g2">
-        <SalleAgents etape={etape} rejeu={rejeu} textes={textes} />
-        <div className="feed" aria-live="polite">
-          {terminee
-            ? [...messages].reverse().map((m) => {
-                const i = noms.indexOf(m.agent);
-                return (
-                  <div key={m.tour} className="msg">
-                    <div className="h">
-                      <p className="w">
-                        <span
-                          className="ico"
-                          style={{
-                            width: 22,
-                            height: 22,
-                            borderRadius: 6,
-                            background: `rgba(${TEINTES[i] ?? '201,204,214'},.35)`,
-                            fontSize: 11,
-                          }}
-                        >
-                          {m.tour}
-                        </span>
-                        {m.agent}
-                      </p>
-                      {m.sources.length > 0 && (
-                        <button
-                          type="button"
-                          className="src"
-                          onClick={() => setOuvert(m)}
-                        >
-                          {m.sources[0].editeur}
-                          {m.sources.length > 1 && ` +${m.sources.length - 1}`}
-                        </button>
-                      )}
-                    </div>
-                    <p>{m.contenu}</p>
-                  </div>
-                );
-              })
-            : analyse.agents
-                .map((a, i) => ({ a, i }))
-                .filter(({ a }) => a.statut !== 'en_attente')
-                .reverse()
-                .map(({ a, i }) => (
-                  <div key={a.nom} className="msg">
-                    <div className="h">
-                      <p className="w">
-                        <span
-                          className="ico"
-                          style={{
-                            width: 22,
-                            height: 22,
-                            borderRadius: 6,
-                            background: `rgba(${TEINTES[i]},.35)`,
-                            fontSize: 11,
-                          }}
-                        >
-                          {i + 1}
-                        </span>
-                        {a.nom}
-                      </p>
-                    </div>
-                    <p>{roles[i]}…</p>
-                  </div>
-                ))}
+          <div className="rb-k">
+            {bilan.map((c) => (
+              <button
+                key={c.nom}
+                type="button"
+                {...OUVRE_DETAIL}
+                onClick={() => ouvrir(c.nom, 0)}
+              >
+                <b>{valeur(c.principal)}</b>
+                <span>{libelle(c.principal)}</span>
+              </button>
+            ))}
+          </div>
+          <div className="rb-r">
+            <b>{t('vd_reserve_sceptique')}</b>
+            <span>
+              {premierePhrase(v.reserve ?? sceptique?.contenu ?? '') ||
+                td('À venir')}
+            </span>
+            <Link href={`/analyses/${analyse.id}/verdict`} className="btn sm">
+              {t('ag_aller_verdict')} ›
+            </Link>
+          </div>
         </div>
+      )}
+
+      <div className="eyebrow" style={{ margin: '20px 0 8px' }}>
+        {t('ag_ordre', { n: cartes.length })}
+      </div>
+      <div className="agrid" id="feed" aria-live="polite">
+        {cartes.map((c, i) => {
+          const etat = analyse.agents[i]?.statut ?? 'termine';
+          const ms = chrono(c.nom);
+          return (
+            <div
+              key={c.nom}
+              className={`agcard${etat === 'en_attente' ? ' pend' : ''}`}
+              data-ag={i}
+              role="button"
+              tabIndex={0}
+              {...OUVRE_DETAIL}
+              style={{ '--ac': c.teinte } as React.CSSProperties}
+              onClick={() => ouvrir(c.nom)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  ouvrir(c.nom);
+                }
+              }}
+            >
+              <div className="h">
+                <span className="agbot">
+                  <Flacon
+                    teinte={c.teinte}
+                    id={`c-${i}`}
+                    chef={c.nom === 'Stratège'}
+                  />
+                </span>
+                <div className="nm">
+                  <b>
+                    {i + 1}. {c.nom}
+                  </b>
+                  <span className="rl">{td(c.role)}</span>
+                  {ms !== null && (
+                    <em className="mono" title={t('ag_temps_travail')}>
+                      {formatChrono(ms)}
+                    </em>
+                  )}
+                </div>
+                {etat !== 'termine' && (
+                  <span
+                    className={`chip ${etat === 'en_cours' ? 'wait' : 'off'}`}
+                  >
+                    {t(etat === 'en_cours' ? 'ag_travaille' : 'ag_attend')}
+                  </span>
+                )}
+              </div>
+              {etat === 'termine' || terminee ? (
+                <>
+                  <button
+                    className="kbig"
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      ouvrir(c.nom, 0);
+                    }}
+                  >
+                    <b>{valeur(c.principal)}</b>
+                    <span>{libelle(c.principal)}</span>
+                  </button>
+                  {c.conclusion && <p className="concl1">{c.conclusion}</p>}
+                  <div className="ksm">
+                    {c.secondaires.map((s, k) => (
+                      <button
+                        key={k}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          ouvrir(c.nom, k + 1);
+                        }}
+                      >
+                        <b>{valeur(s)}</b>
+                        <span>{libelle(s)}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <span className="more">{t('ag_voir_detail')} ›</span>
+                </>
+              ) : (
+                <p className="concl1 note">{td(c.role)}…</p>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       <div className="foot">
-        <button
-          type="button"
-          className="btn ghost"
-          onClick={() => setRejeu((r) => r + 1)}
-        >
-          {td('Rejouer')}
-        </button>
+        <Link href={`/analyses/${analyse.id}/verdict`} className="btn ghost">
+          {t('ag_aller_verdict')}
+        </Link>
         {terminee ? (
-          <Link href={`/analyses/${analyse.id}/constellation`} className="btn">
-            {t('voir_la_constellation')}
+          <Link
+            href={`/analyses/${analyse.id}/constellation`}
+            className="btn"
+            id="toConst"
+          >
+            {t('etape_traduction')} <span aria-hidden="true">›</span>
           </Link>
         ) : (
           <button type="button" className="btn" disabled>
-            {t('voir_la_constellation')}
+            {t('etape_traduction')} <span aria-hidden="true">›</span>
           </button>
         )}
       </div>
 
-      {terminee && messages.length > 0 && (
-        <section style={{ marginTop: 28 }}>
-          <div className="eyebrow">{t('le_tour_de_table_tour_par_tour')}</div>
-          <TourDeTable messages={messages} onOuvrir={setOuvert} />
-        </section>
-      )}
-
-      <DetailMessage
-        messages={messages}
-        message={ouvert}
-        onFermer={() => setOuvert(null)}
+      <PanneauDetail
+        cartes={cartes}
+        tendance={analyse.perimetre.tendance.nom}
+        cible={cible}
+        onCible={setCible}
       />
     </>
   );

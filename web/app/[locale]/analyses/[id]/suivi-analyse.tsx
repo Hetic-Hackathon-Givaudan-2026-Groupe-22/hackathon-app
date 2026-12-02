@@ -1,16 +1,12 @@
 'use client';
 
-import { useTd } from '@/lib/traduction';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useEffect, useState } from 'react';
 import { apiGet } from '@/lib/api';
 import type { Analyse } from '@/lib/analyse';
-import { formatChrono, formatDateHeure } from '@/lib/format';
 import { BarreTendance, useResume } from './barre-tendance';
-import { ListeAgents } from './liste-agents';
-import { Rejouer } from './rejouer';
-import { ResultatAnalyse, type VueAnalyse } from './resultat-analyse';
+import type { VueAnalyse } from './page-vue';
 import { VueAgents } from './vue-agents';
 import { VueConstellation } from './vue-constellation';
 import { VueVerdict } from './vue-verdict';
@@ -23,14 +19,9 @@ export function SuiviAnalyse({
   id: string;
   vue?: VueAnalyse;
 }) {
-  const td = useTd();
-  const locale = useLocale();
   const tr = useTranslations();
   const [analyse, setAnalyse] = useState<Analyse | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
-  // Chronomètre local, recalé sur l'API à chaque réponse
-  const [ecoule, setEcoule] = useState(0);
-  const [rejeu, setRejeu] = useState(false);
 
   useEffect(() => {
     let fini = false;
@@ -39,7 +30,6 @@ export function SuiviAnalyse({
       try {
         const a = await apiGet<Analyse>(`/analyses/${encodeURIComponent(id)}`);
         setAnalyse(a);
-        setEcoule(a.ecouleMs);
         setErreur(null);
         if (a.statut !== 'en_cours') fini = true;
       } catch (e) {
@@ -58,15 +48,6 @@ export function SuiviAnalyse({
   const resume = useResume(analyse?.perimetre.tendance.slug);
   // undefined : pas encore lue ; null : tendance sans famille (6 plats salés du contrat v0.3.2)
   const famille = resume === undefined ? undefined : (resume?.famille ?? null);
-
-  useEffect(() => {
-    if (!analyse || analyse.statut !== 'en_cours') return;
-    const t = setInterval(
-      () => setEcoule((e) => Math.min(e + 100, analyse.dureeMs)),
-      100,
-    );
-    return () => clearInterval(t);
-  }, [analyse]);
 
   if (erreur && !analyse)
     return (
@@ -90,57 +71,12 @@ export function SuiviAnalyse({
       </div>
     );
 
-  const { perimetre } = analyse;
   const enCours = analyse.statut === 'en_cours';
 
   return (
     <>
       <BarreTendance analyse={analyse} resume={resume} />
-      {vue === 'tour' && (
-        <div className="ameta gutter">
-          <span className="tb-r">
-            {perimetre.marche && `${perimetre.marche} · `}
-            {analyse.parametres
-              ? tr('periode_derniers_mois', {
-                  n: analyse.parametres.periodeMois,
-                })
-              : perimetre.periode}{' '}
-            {tr('lancee_le')} {formatDateHeure(analyse.demarreeLe, locale)}
-            {analyse.parametres?.comparaisons.length
-              ? ` · ${td('comparée à')} ${analyse.parametres.comparaisons.join(', ')}`
-              : ''}
-          </span>
-          {analyse.mode === 'dummy' ? (
-            <span className="ph">{tr('analyse_simulee')}</span>
-          ) : analyse.provenance === 'copie' ||
-            analyse.provenance === 'precalculee' ? (
-            // Ce qui est pré-calculé est dit (kit, semaine 2 ; ADR 0019)
-            <span className="ph" title={tr('reponse_precalculee_detail')}>
-              {tr('reponse_precalculee')}
-            </span>
-          ) : analyse.provenance === 'calculee' ? (
-            <span className="ph">{tr('generee_en_direct')}</span>
-          ) : null}
-          <span
-            className={`chrono${enCours ? '' : ' stop'}`}
-            data-testid="chrono"
-            aria-label={tr('chronometre')}
-          >
-            {formatChrono(ecoule)}
-          </span>
-          {!enCours && (
-            <button className="btn sm ghost" onClick={() => setRejeu(true)}>
-              {tr('rejouer_lanalyse')}
-            </button>
-          )}
-        </div>
-      )}
-
-      {vue === 'tour' ? (
-        <section className="view" id="v-agents">
-          <VueAgents analyse={analyse} />
-        </section>
-      ) : vue === 'verdict' && !enCours ? (
+      {vue === 'verdict' && !enCours ? (
         <section className="view" id="v-verdict">
           <VueVerdict analyse={analyse} resume={resume} onMaj={setAnalyse} />
         </section>
@@ -157,19 +93,11 @@ export function SuiviAnalyse({
           )}
         </section>
       ) : (
-        <section className="view">
-          <div className="eyebrow">
-            {enCours
-              ? `${analyse.agents.length} ${td('agents au travail')}`
-              : td('Les agents ont terminé')}
-          </div>
-          <ListeAgents agents={analyse.agents} />
-          {!enCours && (
-            <ResultatAnalyse analyse={analyse} onMaj={setAnalyse} vue={vue} />
-          )}
+        // L'analyse, et pendant qu'elle tourne, l'avancement des agents
+        <section className="view" id="v-agents">
+          <VueAgents analyse={analyse} resume={resume} />
         </section>
       )}
-      {rejeu && <Rejouer analyse={analyse} onFermer={() => setRejeu(false)} />}
     </>
   );
 }
