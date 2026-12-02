@@ -23,7 +23,9 @@
     "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "db:seed": "node scripts/seed.ts"
+    "db:seed": "node scripts/seed.ts",
+    "db:migrate:prod": "node scripts/migrate.ts",
+    "db:seed:prod": "node scripts/seed.ts --si-vide"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",

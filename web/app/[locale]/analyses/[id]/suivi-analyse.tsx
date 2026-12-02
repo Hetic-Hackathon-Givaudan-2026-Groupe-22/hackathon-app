@@ -126,9 +126,17 @@ export function SuiviAnalyse({
               ? ` · ${td('comparée à')} ${analyse.parametres.comparaisons.join(', ')}`
               : ''}
           </span>
-          {analyse.mode === 'dummy' && (
+          {analyse.mode === 'dummy' ? (
             <span className="ph">{tr('analyse_simulee')}</span>
-          )}
+          ) : analyse.provenance === 'copie' ||
+            analyse.provenance === 'precalculee' ? (
+            // Ce qui est pré-calculé est dit (kit, semaine 2 ; ADR 0019)
+            <span className="ph" title={tr('reponse_precalculee_detail')}>
+              {tr('reponse_precalculee')}
+            </span>
+          ) : analyse.provenance === 'calculee' ? (
+            <span className="ph">{tr('generee_en_direct')}</span>
+          ) : null}
           <span
             className={`chrono${enCours ? '' : ' stop'}`}
             data-testid="chrono"

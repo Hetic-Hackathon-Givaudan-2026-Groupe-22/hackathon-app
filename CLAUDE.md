@@ -16,7 +16,8 @@ npm workspaces (`api`, `web`), run from the repo root, inside the dev container.
 - API unit tests: `npm test -w api` (`**/*.spec.ts`, Vitest). One file: `npx vitest run src/analyses/courbe.spec.ts` from `api/`, or add `-t "<test name>"`.
 - API e2e tests: `npm run test:e2e -w api` (`**/*.e2e-spec.ts` in `api/test/`). They hit the real database (`api/.env` in dev) and run one file at a time.
 - Web tests: `npm test -w web`; one file: `npx vitest run lib/verdict.spec.ts` from `web/`.
-- Database: `npm run db:generate -w api` (migration from `schema.ts`), `npm run db:migrate -w api`, `npm run db:seed -w api`.
+- Database: `npm run db:generate -w api` (migration from `schema.ts`), `npm run db:migrate -w api`, `npm run db:seed -w api`. In production (image, ADR 0019): `db:migrate:prod` (drizzle-orm migrator, no drizzle-kit) and `db:seed:prod` (seeds only an empty database).
+- Production: `docker build -t sillage-prod .` builds one image (API on internal port 3000, Next.js on `PORT`), started by `scripts/demarrer-prod.sh`; Render deploys it from `main` (`render.yaml`); guide in `docs/deploiement.md`.
 - The API is linted with `oxlint --type-aware`, the rest with ESLint; lint-staged + husky run on commit.
 
 ## Architecture
@@ -26,4 +27,4 @@ npm workspaces (`api`, `web`), run from the repo root, inside the dev container.
 - Trends: `GET /api/tendances` and the trend sheet return the Data contract format (`TendanceResume`, `TendanceFiche`) plus `suivie`. `TendancesService` re-reads the Data catalogue at most once a minute and keeps a copy in `catalogue_sillage`; the seed writes a first copy from the contract examples (`api/test/fixtures/contrat-v0.3/`), so the demo works without the service.
 - Curves, forecast and Data health: `GET /api/tendances/:slug/courbe`, `/prevision` and `GET /api/donnees/sante` relay the Data service through `DonneesSillageService` (`donnees/`), keep each answer in `copies_donnees` (seeded from the contract examples), serve the copy when the service is down (no new call for 30 s), and answer 503 without either. `GET /api/analyses/courbes` is still the simulated replay curve, until the design views use the real one.
 - `web/`: Next.js App Router under `app/[locale]/` (next-intl, `fr`/`en`, `proxy.ts` handles the locale). Pure, tested logic in `web/lib/`; all API calls go through `web/lib/api.ts` to `/api/…`, which Next.js forwards to `API_URL`.
-- `docs/adr/`: decision records 0000–0018; check before changing stack or adding a dependency.
+- `docs/adr/`: decision records 0000–0019; check before changing stack or adding a dependency.

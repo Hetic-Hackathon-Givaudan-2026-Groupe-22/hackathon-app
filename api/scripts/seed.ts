@@ -8,6 +8,7 @@ import { join } from 'node:path';
 import {
   catalogueSillage,
   copiesDonnees,
+  copiesSillage,
   suivis,
   tendances,
   utilisateurs,
@@ -145,6 +146,17 @@ export const TENDANCES = [
 async function main() {
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
   const db = drizzle(pool);
+  // En production (ADR 0019) : une base déjà semée garde ses analyses et décisions
+  if (process.argv.includes('--si-vide')) {
+    const { rows } = await pool.query(
+      'select count(*)::int as n from tendances',
+    );
+    if ((rows[0] as { n: number }).n > 0) {
+      console.log('Base déjà semée : rien à faire');
+      await pool.end();
+      return;
+    }
+  }
   await db.execute(sql`TRUNCATE tendances RESTART IDENTITY CASCADE`);
   await db.insert(tendances).values(TENDANCES);
   console.log(`${TENDANCES.length} tendances de démonstration insérées`);
@@ -190,6 +202,21 @@ async function main() {
     }
     return f === 'sante.json' ? [{ cle: 'sante', valeur: lire(f) }] : [];
   });
+  // Cache des analyses (ADR 0019) : les 5 analyses précalculées par le service
+  // Data, servies quand il ne répond pas et que ANALYSE_CACHE=actif
+  const analyses = [...fiches]
+    .filter((f) => f.startsWith('analyse-'))
+    .map((f) => {
+      const { meta, ...resultat } = lire(f) as Record<string, unknown> & {
+        meta?: { tendance?: string };
+      };
+      return { slug: meta?.tendance ?? f.slice(8, -5), resultat };
+    });
+  await db.execute(sql`TRUNCATE copies_sillage`);
+  await db
+    .insert(copiesSillage)
+    .values(analyses as (typeof copiesSillage.$inferInsert)[]);
+  console.log(`Analyses précalculées du contrat copiées (${analyses.length})`);
   await db.execute(sql`TRUNCATE copies_donnees`);
   await db.insert(copiesDonnees).values(copies);
   console.log(
