@@ -46,7 +46,7 @@ describe('trier', () => {
   const rangs = classer(liste);
   const slugs = (l: TendanceResume[]) => l.map((x) => x.slug);
 
-  it('par rang par défaut, puis par colonne, les inconnus en bas', () => {
+  it('par priorité décroissante par défaut, puis par colonne, les inconnus en bas', () => {
     expect(slugs(trier(liste, rangs, TRI_PAR_DEFAUT))).toEqual([
       'a',
       'b',

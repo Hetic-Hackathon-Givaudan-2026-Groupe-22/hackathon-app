@@ -5,7 +5,8 @@ import type { TendanceResume } from './api';
 export type ColonneTri = 'rang' | 'nom' | 'priorite' | 'pays' | 'duree';
 export type Tri = { cle: ColonneTri; sens: 1 | -1 };
 
-export const TRI_PAR_DEFAUT: Tri = { cle: 'rang', sens: 1 };
+// Comme la maquette : par priorité, la plus haute d'abord
+export const TRI_PAR_DEFAUT: Tri = { cle: 'priorite', sens: -1 };
 
 // Priorité d'une tendance. La maquette la veut « score × fiabilité des
 // sources » ; le catalogue Data ne donne pas encore la fiabilité par tendance,
@@ -45,15 +46,19 @@ export function trier(
         return t.dureeMois;
     }
   };
+  // À égalité, le rang départage
+  const rang = (a: TendanceResume, b: TendanceResume) =>
+    (rangs.get(a.slug) ?? 0) - (rangs.get(b.slug) ?? 0);
   return [...liste].sort((a, b) => {
     const x = val(a);
     const y = val(b);
-    if (x === null || y === null) return x === y ? 0 : x === null ? 1 : -1;
+    if (x === null || y === null)
+      return x === y ? rang(a, b) : x === null ? 1 : -1;
     const c =
       typeof x === 'string'
         ? x.localeCompare(String(y), 'fr')
         : x - (y as number);
-    return c * tri.sens;
+    return c * tri.sens || rang(a, b);
   });
 }
 

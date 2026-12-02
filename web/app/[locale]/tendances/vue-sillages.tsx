@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { Link, useRouter } from '@/i18n/navigation';
+import { useRouter } from '@/i18n/navigation';
 import { useTd } from '@/lib/traduction';
 import { apiGet, apiPost, type TendanceResume } from '@/lib/api';
 import { texteTrajet } from '@/lib/catalogue';
@@ -14,11 +14,9 @@ import {
   trier,
   type ColonneTri,
 } from '@/lib/classement';
-import { useDerniereAnalyse } from '@/lib/derniere-analyse';
 import { couleurFamille, ETEINT, statutTendance } from '@/lib/famille';
-import { filtrer, regionVisee, SANS_FILTRE } from '@/lib/filtres';
+import { regionVisee, SANS_FILTRE } from '@/lib/filtres';
 import { formatDate } from '@/lib/format';
-import { BarreFiltresSillages } from './barre-filtres-sillages';
 import { GlobeSillages } from './globe-sillages';
 
 const couleur = (x: TendanceResume) =>
@@ -32,10 +30,8 @@ export function VueSillages() {
   const td = useTd();
   const locale = useLocale();
   const router = useRouter();
-  const derniere = useDerniereAnalyse();
   const [toutes, setToutes] = useState<TendanceResume[] | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [filtres, setFiltres] = useState(SANS_FILTRE);
   const [recherche, setRecherche] = useState('');
   const [tri, setTri] = useState(TRI_PAR_DEFAUT);
   const [survol, setSurvol] = useState<string | null>(null);
@@ -73,15 +69,13 @@ export function VueSillages() {
   const q = recherche.trim().toLowerCase();
   const rangs = classer(toutes);
   const visibles = trier(
-    filtrer(toutes, filtres).filter(
-      (x) => !q || x.nom.toLowerCase().includes(q),
-    ),
+    toutes.filter((x) => !q || x.nom.toLowerCase().includes(q)),
     rangs,
     TRI_PAR_DEFAUT,
   );
-  // Les 3 premières en cartes, les autres dans le tableau, sans répétition (US-41)
+  // Les 3 premières en cartes, puis toutes côte à côte (maquette finale)
   const top = visibles.slice(0, 3);
-  const reste = trier(visibles.slice(3), rangs, tri);
+  const reste = trier(visibles, rangs, tri);
   const focus = visibles.find((x) => x.slug === survol) ?? visibles[0] ?? null;
   const miseAJour = toutes
     .map((x) => x.miseAJour)
@@ -138,14 +132,6 @@ export function VueSillages() {
           <h2 className="t">{t('tn_titre')}</h2>
           <p className="lede">{t('tn_lede', { n: toutes.length })}</p>
         </div>
-        {derniere && (
-          <Link
-            href={derniere.chemin ?? `/analyses/${derniere.id}`}
-            className="btn ghost sm"
-          >
-            ‹ {t('tn_revenir', { nom: derniere.nom })}
-          </Link>
-        )}
       </div>
 
       <div id="topPick" className="top3">
@@ -225,12 +211,6 @@ export function VueSillages() {
               />
             </form>
           </div>
-          <BarreFiltresSillages
-            toutes={toutes}
-            filtres={filtres}
-            onChange={setFiltres}
-            cles={['famille', 'statut', 'depart', 'pays', 'debut']}
-          />
           <div className="hint" aria-live="polite">
             {indice}
           </div>
@@ -238,8 +218,8 @@ export function VueSillages() {
             <table className="ttab" id="suggList">
               <thead>
                 <tr>
-                  {entete('rang', t('tn_rang'))}
-                  {entete('nom', t('tendance'))}
+                  {entete(null, t('tn_rang'))}
+                  {entete(null, t('tendance'))}
                   {entete('priorite', t('tn_priorite'), true)}
                   {entete(null, t('tn_recherches_12_col'), true)}
                   {entete('pays', t('tn_pays'), true)}
@@ -253,21 +233,14 @@ export function VueSillages() {
                 {reste.length === 0 ? (
                   <tr>
                     <td colSpan={9} className="empty">
-                      {visibles.length === 0
-                        ? t('aucune_tendance_ne_correspond')
-                        : t('tn_rien_de_plus')}{' '}
-                      {visibles.length === 0 && (
-                        <button
-                          type="button"
-                          className="freset"
-                          onClick={() => {
-                            setFiltres(SANS_FILTRE);
-                            setRecherche('');
-                          }}
-                        >
-                          {t('reinitialiser_les_filtres')}
-                        </button>
-                      )}
+                      {t('aucune_tendance_ne_correspond')}{' '}
+                      <button
+                        type="button"
+                        className="freset"
+                        onClick={() => setRecherche('')}
+                      >
+                        {t('reinitialiser_les_filtres')}
+                      </button>
                     </td>
                   </tr>
                 ) : (
@@ -326,14 +299,15 @@ export function VueSillages() {
               </tbody>
             </table>
           </div>
-          <p className="rankwhy">{t('tn_classement')}</p>
+          <p className="rankwhy">{t('tn_classement', { n: toutes.length })}</p>
         </div>
 
         <div className="gside">
           <GlobeSillages
             toutes={toutes}
             visibles={focus ? [focus] : visibles}
-            cible={regionVisee(filtres)}
+            cible={regionVisee(SANS_FILTRE)}
+            onAnalyser={(x) => void ouvrir(x)}
           >
             {focus && (
               <div className="gcap" id="gCap">
@@ -351,6 +325,8 @@ export function VueSillages() {
                         n: focus.nbPays ?? 0,
                       })
                     : aVenir}
+                  {focus.prochains[0] &&
+                    ` · ${t('tn_prochain_prevu', { pays: td(focus.prochains[0].nomPays) })}`}
                 </span>
                 {focus.pourquoi && (
                   <span className="gvol">{focus.pourquoi}</span>
