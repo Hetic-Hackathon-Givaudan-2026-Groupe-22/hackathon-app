@@ -96,43 +96,45 @@ export function SuiviAnalyse({
   return (
     <>
       <BarreTendance analyse={analyse} resume={resume} />
-      <div className="ameta gutter">
-        <span className="tb-r">
-          {perimetre.marche && `${perimetre.marche} · `}
-          {analyse.parametres
-            ? tr('periode_derniers_mois', {
-                n: analyse.parametres.periodeMois,
-              })
-            : perimetre.periode}{' '}
-          {tr('lancee_le')} {formatDateHeure(analyse.demarreeLe, locale)}
-          {analyse.parametres?.comparaisons.length
-            ? ` · ${td('comparée à')} ${analyse.parametres.comparaisons.join(', ')}`
-            : ''}
-        </span>
-        {analyse.mode === 'dummy' ? (
-          <span className="ph">{tr('analyse_simulee')}</span>
-        ) : analyse.provenance === 'copie' ||
-          analyse.provenance === 'precalculee' ? (
-          // Ce qui est pré-calculé est dit (kit, semaine 2 ; ADR 0019)
-          <span className="ph" title={tr('reponse_precalculee_detail')}>
-            {tr('reponse_precalculee')}
+      {vue === 'tour' && (
+        <div className="ameta gutter">
+          <span className="tb-r">
+            {perimetre.marche && `${perimetre.marche} · `}
+            {analyse.parametres
+              ? tr('periode_derniers_mois', {
+                  n: analyse.parametres.periodeMois,
+                })
+              : perimetre.periode}{' '}
+            {tr('lancee_le')} {formatDateHeure(analyse.demarreeLe, locale)}
+            {analyse.parametres?.comparaisons.length
+              ? ` · ${td('comparée à')} ${analyse.parametres.comparaisons.join(', ')}`
+              : ''}
           </span>
-        ) : analyse.provenance === 'calculee' ? (
-          <span className="ph">{tr('generee_en_direct')}</span>
-        ) : null}
-        <span
-          className={`chrono${enCours ? '' : ' stop'}`}
-          data-testid="chrono"
-          aria-label={tr('chronometre')}
-        >
-          {formatChrono(ecoule)}
-        </span>
-        {!enCours && (
-          <button className="btn sm ghost" onClick={() => setRejeu(true)}>
-            {tr('rejouer_lanalyse')}
-          </button>
-        )}
-      </div>
+          {analyse.mode === 'dummy' ? (
+            <span className="ph">{tr('analyse_simulee')}</span>
+          ) : analyse.provenance === 'copie' ||
+            analyse.provenance === 'precalculee' ? (
+            // Ce qui est pré-calculé est dit (kit, semaine 2 ; ADR 0019)
+            <span className="ph" title={tr('reponse_precalculee_detail')}>
+              {tr('reponse_precalculee')}
+            </span>
+          ) : analyse.provenance === 'calculee' ? (
+            <span className="ph">{tr('generee_en_direct')}</span>
+          ) : null}
+          <span
+            className={`chrono${enCours ? '' : ' stop'}`}
+            data-testid="chrono"
+            aria-label={tr('chronometre')}
+          >
+            {formatChrono(ecoule)}
+          </span>
+          {!enCours && (
+            <button className="btn sm ghost" onClick={() => setRejeu(true)}>
+              {tr('rejouer_lanalyse')}
+            </button>
+          )}
+        </div>
+      )}
 
       {vue === 'tour' ? (
         <section className="view" id="v-agents">
@@ -140,7 +142,7 @@ export function SuiviAnalyse({
         </section>
       ) : vue === 'verdict' && !enCours ? (
         <section className="view" id="v-verdict">
-          <VueVerdict analyse={analyse} onMaj={setAnalyse} />
+          <VueVerdict analyse={analyse} resume={resume} onMaj={setAnalyse} />
         </section>
       ) : vue === 'chaine' && !enCours ? (
         <section className="view" id="v-constellation">

@@ -6778,7 +6778,8 @@ a.lnk {
   color: var(--muted);
 }
 .trendbar {
-  margin-inline: calc(-1 * max(20px, env(safe-area-inset-left, 0px)));
+  /* Pleine largeur comme dans la maquette, hors de la colonne de main */
+  margin-inline: calc(50% - 50vw);
 }
 .rt .seat {
   cursor: default;
@@ -6994,4 +6995,14 @@ a.prof {
 }
 .ameta .chrono {
   margin-left: auto;
+}
+
+/* Critère de la règle que la Data ne fournit pas encore (US-75, ADR 0017) */
+.rulec li.na i {
+  background: rgba(180, 183, 190, 0.14);
+  color: var(--dusk);
+}
+.rulec li.na b {
+  color: var(--muted);
+  font-weight: 600;
 }

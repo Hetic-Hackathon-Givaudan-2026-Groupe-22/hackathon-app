@@ -48,6 +48,8 @@ export function BarreTendance({
   const decision = etatDecision(analyse.verdict);
   const trajet = resume ? texteTrajet(resume) : null;
   const changer = () => router.push('/tendances');
+  // Le score de l'analyse ouverte, le même que sur son verdict (US-66)
+  const score = analyse.verdict?.score ?? resume?.score ?? null;
 
   return (
     <div
@@ -78,9 +80,9 @@ export function BarreTendance({
           <span className={`dtag ${decision.classe}`}>{t(decision.cle)}</span>
         )}
         {trajet && <span className="tb-r">{td(trajet)}</span>}
-        {resume?.score != null && (
+        {score != null && (
           <span className="tb-s">
-            {t('score')} <b>{resume.score}</b>
+            {t('score')} <b>{score}</b>
             <small>/100</small>
           </span>
         )}

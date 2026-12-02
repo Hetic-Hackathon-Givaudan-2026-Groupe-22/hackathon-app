@@ -89,4 +89,21 @@ describe('Décision sur le verdict (e2e)', () => {
       decision: null,
     });
   });
+
+  it('l’équipe retrouve qui a tranché quoi et quand (US-58)', async () => {
+    const id = await lancer('pistache');
+    await decider(id, { decision: 'surveiller' }).expect(200);
+    await request(app.getHttpServer())
+      .get('/api/analyses/decisions')
+      .expect(401);
+    const { body } = await request(app.getHttpServer())
+      .get('/api/analyses/decisions')
+      .set('Cookie', cookie)
+      .expect(200);
+    expect(body[0]).toMatchObject({
+      analyseId: id,
+      decision: 'surveiller',
+      decidePar: 'Camille Testeuse',
+    });
+  });
 });

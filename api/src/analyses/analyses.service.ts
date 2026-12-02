@@ -6,7 +6,7 @@ import {
   Logger,
   NotFoundException,
 } from '@nestjs/common';
-import { asc, desc, eq, inArray } from 'drizzle-orm';
+import { asc, desc, eq, inArray, isNotNull } from 'drizzle-orm';
 import { DRIZZLE, type Database } from '../database/database.module.js';
 import {
   analyses,
@@ -403,7 +403,9 @@ export class AnalysesService {
             : choix.decision === 'ignorer'
               ? 'buzz'
               : null,
-        justification: choix.justification || null,
+        justification:
+          choix.justification ||
+          (passeASuivre ? 'Passée de « Surveiller » à « Suivre ».' : null),
         decidePar,
         decideParId,
         decideLe: new Date(),
@@ -452,8 +454,9 @@ export class AnalysesService {
       }));
   }
 
-  // US-30 : les décisions d'une personne, de la plus récente à la plus ancienne
-  async decisions(decideParId: number) {
+  // US-30 : les décisions d'une personne, de la plus récente à la plus ancienne ;
+  // sans personne, celles de toute l'équipe (US-58)
+  async decisions(decideParId?: number) {
     const lignes = await this.db
       .select({
         analyseId: analyses.id,
@@ -471,7 +474,11 @@ export class AnalysesService {
       .from(verdicts)
       .innerJoin(analyses, eq(verdicts.analyseId, analyses.id))
       .innerJoin(tendances, eq(analyses.tendanceId, tendances.id))
-      .where(eq(verdicts.decideParId, decideParId))
+      .where(
+        decideParId === undefined
+          ? isNotNull(verdicts.decideLe)
+          : eq(verdicts.decideParId, decideParId),
+      )
       .orderBy(desc(verdicts.decideLe), desc(verdicts.id));
     return lignes.map((l) => ({
       analyseId: l.analyseId,

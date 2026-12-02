@@ -75,6 +75,14 @@ export class AnalysesController {
     return this.analyses.courbes(q.tendances, q.mois);
   }
 
+  // GET /api/analyses/decisions : les décisions de toute l'équipe, la plus
+  // récente d'abord (US-58, « Mémoire de l'équipe » du Verdict)
+  @Get('decisions')
+  @UseGuards(SessionGuard)
+  decisionsEquipe() {
+    return this.analyses.decisions();
+  }
+
   // GET /api/analyses/:id : interrogé chaque seconde par le front (ADR 0007)
   @Get(':id')
   obtenir(@Param('id', { schema: idSchema }) id: number) {

@@ -14,7 +14,9 @@ export function decisionProposee(v: Pick<Verdict, 'propose'>): Decision {
 
 // Décision prise sur un verdict ; les décisions d'avant la maquette finale ne
 // portaient que buzz ou durable : durable valait Suivre, buzz Ne pas suivre
-export function decisionPrise(v: Verdict | undefined): Decision | null {
+export function decisionPrise(
+  v: Pick<Verdict, 'statut' | 'final' | 'propose' | 'decision'> | undefined,
+): Decision | null {
   if (!v || v.statut === 'propose') return null;
   if (v.decision) return v.decision;
   const retenu = v.statut === 'modifie' && v.final ? v.final : v.propose;
