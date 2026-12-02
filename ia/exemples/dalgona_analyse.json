@@ -1,0 +1,215 @@
+{
+  "mode": "reel",
+  "marche": "FR, US, JP, KR, AE",
+  "periode": "2019-01 → 2026-10",
+  "messages": [
+    {
+      "tour": 1,
+      "agent": "Veilleur",
+      "repondA": null,
+      "relation": null,
+      "contenu": "Je cherche un signal de hausse, mais il n'y en a pas : en octobre 2026, l'indice vaut 1 sur 100 aux États-Unis et il est nul ou inférieur à 1 dans les 4 autres pays.",
+      "statut": "etabli",
+      "position": 15,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 2,
+      "agent": "Sceptique",
+      "repondA": 1,
+      "relation": "objecte",
+      "contenu": "Dans les 5 pays, l'intérêt s'est effondré depuis le pic d'avril 2020 : au mieux 1 % du pic en octobre 2026. C'est le profil d'un buzz.",
+      "statut": "conteste",
+      "position": 0,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 3,
+      "agent": "Historien",
+      "repondA": 2,
+      "relation": "nuance",
+      "contenu": "Les 5 pays ont décollé le même mois (avril 2020), sans ordre entre eux : une diffusion simultanée, typique d'un phénomène viral.",
+      "statut": "etabli",
+      "position": 0,
+      "sources": [
+        {
+          "titre": "Chronologie des premiers signaux par pays (M4 v0.1, cross_market_lags.csv)",
+          "editeur": "Équipe G22 — sillage-ml",
+          "date": "12/11/2026",
+          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+          "verifiee": true
+        },
+        {
+          "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 4,
+      "agent": "Acheteur",
+      "repondA": 3,
+      "relation": "repond",
+      "contenu": "Aucune série de prix publique n'existe pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+      "statut": "ouvert",
+      "position": 5,
+      "sources": [
+        {
+          "titre": "Inventaire des séries de prix publiques (spike #14)",
+          "editeur": "Équipe G22",
+          "date": "12/11/2026",
+          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/hackathon-app/issues/14",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 5,
+      "agent": "Sceptique",
+      "repondA": 4,
+      "relation": "objecte",
+      "contenu": "Rappel de méthode : les indices Google Trends sont relatifs à chaque pays (0 à 100). On compare des formes de courbes, pas des volumes.",
+      "statut": "conteste",
+      "position": 0,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 6,
+      "agent": "Veilleur",
+      "repondA": 5,
+      "relation": "repond",
+      "contenu": "Je me range à l'avis du Sceptique : aucun pays ne montre de reprise.",
+      "statut": "etabli",
+      "position": 8,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 7,
+      "agent": "Stratège",
+      "repondA": 6,
+      "relation": "repond",
+      "contenu": "Verdict : buzz. Le modèle M2 V4.3 classe la trajectoire en « buzz » (profil : pic suivi d'un repli probable ; score d'orientation 14/100, non calibré, ce n'est pas une probabilité). Statut du modèle : exploitable sous réserve de validation métier. Limite : modèle expérimental, sans précision mesurable sur de vrais concepts.",
+      "statut": "etabli",
+      "position": 14,
+      "sources": [
+        {
+          "titre": "M2 V4.3 – accord avec les 30 cas historiques (non indépendant)",
+          "editeur": "Équipe G22 — sillage-ia",
+          "date": "12/11/2026",
+          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv",
+          "verifiee": true
+        },
+        {
+          "titre": "Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?date=2014-01-01%202026-10-31&q=dalgona%20coffee",
+          "verifiee": true
+        }
+      ]
+    }
+  ],
+  "chaine": {
+    "notes": [],
+    "matieres": [],
+    "prix": [
+      {
+        "nom": "Dalgona",
+        "detail": "Pas de série de prix publique identifiée",
+        "source": "Spike #14",
+        "id": "prix-dalgona-1",
+        "liens": [],
+        "origine": null,
+        "valeurDebut": null,
+        "valeurFin": null,
+        "unite": null,
+        "variationPct": null,
+        "periode": null,
+        "demo": false
+      }
+    ],
+    "manquants": [
+      {
+        "champ": "notes",
+        "raison": "À fournir par Product."
+      },
+      {
+        "champ": "matieres",
+        "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+      },
+      {
+        "champ": "substituts",
+        "raison": "Aucun substitut sourcé : non fourni plutôt qu'inventé."
+      }
+    ]
+  },
+  "verdict": {
+    "propose": "buzz",
+    "score": 14,
+    "fiabilite": "moyenne",
+    "explicationFiabilite": "Profil « pic suivi d'un repli probable », statut « exploitable sous réserve de validation métier ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas synthétiques, précision non mesurable sur de vrais concepts).",
+    "raisons": [
+      {
+        "texte": "Modèle M2 V4.3 : « buzz », profil pic suivi d'un repli probable, score d'orientation 14/100 (non calibré).",
+        "messageTour": 7
+      },
+      {
+        "texte": "Pic d'avril 2020 dans les 5 pays ; au mieux 1 % du pic en octobre 2026.",
+        "messageTour": 2
+      },
+      {
+        "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+        "messageTour": 4
+      }
+    ],
+    "reserve": "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts. Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+  },
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": ["m5_non_utilise_textes_par_gabarits"],
+    "tendance": "dalgona"
+  }
+}

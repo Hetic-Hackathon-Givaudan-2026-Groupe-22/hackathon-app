@@ -32,7 +32,8 @@ COPY --from=construction /app/api/drizzle api/drizzle
 COPY --from=construction /app/api/scripts api/scripts
 COPY --from=construction /app/api/src/db api/src/db
 COPY --from=construction /app/api/src/auth/mot-de-passe.ts api/src/auth/
-COPY --from=construction /app/api/test/fixtures api/test/fixtures
+# Réponses de la Data livrées avec le contrat : le seed en remplit le cache
+COPY --from=construction /app/ia/exemples ia/exemples
 # Front : le build Next.js, ses fichiers publics, ses traductions et sa configuration
 COPY --from=construction /app/web/.next web/.next
 COPY --from=construction /app/web/public web/public

@@ -143,36 +143,49 @@ export const TENDANCES = [
   },
 ];
 
-// Caches des réponses du service Data (ADR 0017, ADR 0019) : catalogue,
-// analyses précalculées, courbes, prévisions et santé, tirés des exemples du
-// contrat. Ce ne sont que des copies : les rafraîchir n'efface aucune décision.
+// Réponses du service Data livrées avec le contrat (ia/exemples, v0.3.2) :
+// catalogue, fiches, analyses, courbes, prévisions et santé des 30 tendances
+const EXEMPLES = join(import.meta.dirname, '../../ia/exemples');
+const lire = (f: string): unknown =>
+  JSON.parse(readFileSync(join(EXEMPLES, f), 'utf8'));
+const fichiers = () => readdirSync(EXEMPLES).filter((f) => f.endsWith('.json'));
+
+type Resume = {
+  slug: string;
+  disponible: boolean;
+  nom: string;
+  famille: string | null;
+  statut: string | null;
+  origine: { nomPays: string; ville: string | null } | null;
+  destinations: { nomPays: string; ville: string | null }[];
+  dureeMois: number | null;
+  miseAJour: string | null;
+};
+const catalogue = () =>
+  (lire('tendances.json') as { tendances: Resume[] }).tendances;
+
+// Caches des réponses du service Data (ADR 0017, ADR 0019) : ce ne sont que
+// des copies, les rafraîchir n'efface aucune décision.
 async function rafraichirCaches(db: ReturnType<typeof drizzle>) {
   // Première copie du catalogue : le service la remplace dès qu'il répond
-  const dossier = join(import.meta.dirname, '../test/fixtures/contrat-v0.3');
-  const lire = (f: string) =>
-    JSON.parse(readFileSync(join(dossier, f), 'utf8'));
-  const { tendances: catalogue } = lire('catalogue.json') as {
-    tendances: { slug: string }[];
-  };
-  const fiches = new Set(readdirSync(dossier));
+  const liste = catalogue();
+  const presents = new Set(fichiers());
   await db.execute(sql`TRUNCATE catalogue_sillage`);
   await db.insert(catalogueSillage).values(
-    catalogue.map((resume) => ({
+    liste.map((resume) => ({
       slug: resume.slug,
       resume,
-      fiche: fiches.has(`fiche-${resume.slug}.json`)
-        ? lire(`fiche-${resume.slug}.json`)
+      fiche: presents.has(`${resume.slug}_fiche.json`)
+        ? lire(`${resume.slug}_fiche.json`)
         : null,
     })) as (typeof catalogueSillage.$inferInsert)[],
   );
-  console.log(
-    `Catalogue du contrat Data copié (${catalogue.length} tendances)`,
-  );
+  console.log(`Catalogue du contrat Data copié (${liste.length} tendances)`);
 
   // Courbes, prévisions et santé : mêmes clés que DonneesSillageService
   type Courbe = { slug: string; periodeMois: number; dateFigee: string | null };
-  const copies = [...fiches].flatMap((f) => {
-    if (f.startsWith('courbe-')) {
+  const copies = [...presents].flatMap((f) => {
+    if (f.endsWith('_courbe.json')) {
       const c = lire(f) as Courbe;
       return [
         {
@@ -181,21 +194,21 @@ async function rafraichirCaches(db: ReturnType<typeof drizzle>) {
         },
       ];
     }
-    if (f.startsWith('prevision-')) {
+    if (f.endsWith('_prevision.json')) {
       const p = lire(f) as { slug: string };
       return [{ cle: `prevision:${p.slug}`, valeur: p }];
     }
-    return f === 'sante.json' ? [{ cle: 'sante', valeur: lire(f) }] : [];
+    return f === 'health.json' ? [{ cle: 'sante', valeur: lire(f) }] : [];
   });
-  // Cache des analyses (ADR 0019) : les 5 analyses précalculées par le service
+  // Cache des analyses (ADR 0019) : les analyses précalculées par le service
   // Data, servies quand il ne répond pas et que ANALYSE_CACHE=actif
-  const analyses = [...fiches]
-    .filter((f) => f.startsWith('analyse-'))
+  const analyses = [...presents]
+    .filter((f) => f.endsWith('_analyse.json'))
     .map((f) => {
       const { meta, ...resultat } = lire(f) as Record<string, unknown> & {
         meta?: { tendance?: string };
       };
-      return { slug: meta?.tendance ?? f.slice(8, -5), resultat };
+      return { slug: meta?.tendance ?? f.split('_')[0], resultat };
     });
   await db.execute(sql`TRUNCATE copies_sillage`);
   await db
@@ -209,6 +222,51 @@ async function rafraichirCaches(db: ReturnType<typeof drizzle>) {
   );
 }
 
+// Statut de notre table (courbe simulée) d'après le statut du contrat
+const STATUT_LOCAL: Record<string, string> = {
+  signal_fort: 'en_hausse',
+  signal_faible: 'emergente',
+  a_trancher: 'stable',
+  eteint: 'en_baisse',
+};
+
+// Début de la tendance : date des données moins sa durée en mois (M4)
+function dateDebut(r: Resume): string {
+  const d = new Date(`${r.miseAJour ?? '2026-10-31'}T00:00:00Z`);
+  d.setUTCDate(1);
+  d.setUTCMonth(d.getUTCMonth() - (r.dureeMois ?? 0));
+  return d.toISOString().slice(0, 10);
+}
+
+// Les tendances du contrat absentes de la base y sont ajoutées, sans toucher
+// aux tendances, analyses ni décisions déjà enregistrées (ADR 0019)
+async function ajouterTendancesDuContrat(db: ReturnType<typeof drizzle>) {
+  const lieu = (l: { nomPays: string; ville: string | null }) =>
+    l.ville ?? l.nomPays;
+  const lignes = catalogue()
+    .filter((r) => r.disponible)
+    .map((r) => {
+      const fiche = lire(`${r.slug}_fiche.json`) as { description?: string };
+      return {
+        slug: r.slug,
+        nom: r.nom,
+        famille: r.famille ?? '',
+        statut: STATUT_LOCAL[r.statut ?? ''] ?? 'stable',
+        dateDebut: dateDebut(r),
+        description: fiche.description ?? '',
+        signaux: [],
+        origine: r.origine ? lieu(r.origine) : '',
+        pays: r.destinations.map(lieu),
+      };
+    });
+  const ajoutees = await db
+    .insert(tendances)
+    .values(lignes)
+    .onConflictDoNothing({ target: tendances.slug })
+    .returning({ slug: tendances.slug });
+  console.log(`Tendances du contrat ajoutées à la base (${ajoutees.length})`);
+}
+
 async function main() {
   const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
   const db = drizzle(pool);
@@ -220,6 +278,7 @@ async function main() {
     if ((rows[0] as { n: number }).n > 0) {
       // Nouvelle version du contrat : les caches suivent, le reste est gardé
       await rafraichirCaches(db);
+      await ajouterTendancesDuContrat(db);
       console.log('Base déjà semée : caches rafraîchis, données conservées');
       await pool.end();
       return;
@@ -230,6 +289,7 @@ async function main() {
   console.log(`${TENDANCES.length} tendances de démonstration insérées`);
 
   await rafraichirCaches(db);
+  await ajouterTendancesDuContrat(db);
 
   // Compte de démonstration (ADR 0012) : valeurs de test, jamais un vrai compte
   await db

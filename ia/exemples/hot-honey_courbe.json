@@ -1,0 +1,1454 @@
+{
+  "slug": "hot-honey",
+  "periodeMois": 24,
+  "dateFigee": null,
+  "pays": [
+    {
+      "code": "AE",
+      "nomPays": "Émirats arabes unis",
+      "requete": "hot honey",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 24.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 26.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 27.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 23.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 23.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 30.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 20.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 21.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 17.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 25.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 19.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 21.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 28.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 28.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 28.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 22.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 30.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 29.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 25.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 26.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 38.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 46.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 44.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 27.0
+        }
+      ]
+    },
+    {
+      "code": "FR",
+      "nomPays": "France",
+      "requete": "hot honey",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 16.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 23.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 34.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 28.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 32.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 31.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 25.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 31.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 37.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 41.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 37.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 38.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 42.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 75.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 70.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 100.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 78.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 53.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 72.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 39.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 88.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 35.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 43.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 50.0
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "nomPays": "Japon",
+      "requete": "hot honey",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 29.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 38.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 31.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 23.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 24.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 35.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 25.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 30.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 21.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 57.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 87.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 80.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 81.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 76.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 100.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 83.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 64.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 67.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 41.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 35.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 32.0
+        }
+      ]
+    },
+    {
+      "code": "KR",
+      "nomPays": "Corée du Sud",
+      "requete": "hot honey",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 20.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 20.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 33.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 25.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 21.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 23.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 43.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 79.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 64.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 100.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 38.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 55.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 35.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 39.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 35.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 24.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 37.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "nomPays": "États-Unis",
+      "requete": "hot honey",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 56.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 60.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 58.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 62.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 78.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 74.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 69.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 68.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 77.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 72.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 66.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 63.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 74.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 82.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 91.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 100.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 85.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 98.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 93.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 94.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 84.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 78.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 77.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 74.0
+        }
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "pays": "AE",
+      "debut": "2024-11",
+      "fin": "2024-12",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "AE",
+      "debut": "2025-01",
+      "fin": "2025-01",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "AE",
+      "debut": "2025-02",
+      "fin": "2025-06",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "AE",
+      "debut": "2025-07",
+      "fin": "2025-07",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "AE",
+      "debut": "2025-08",
+      "fin": "2025-11",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "AE",
+      "debut": "2025-12",
+      "fin": "2026-01",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "AE",
+      "debut": "2026-02",
+      "fin": "2026-07",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "AE",
+      "debut": "2026-08",
+      "fin": "2026-10",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "FR",
+      "debut": "2024-11",
+      "fin": "2024-12",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-01",
+      "fin": "2025-01",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-02",
+      "fin": "2025-02",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-03",
+      "fin": "2025-04",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-05",
+      "fin": "2025-07",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-08",
+      "fin": "2025-10",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-11",
+      "fin": "2025-11",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "FR",
+      "debut": "2025-12",
+      "fin": "2026-01",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-02",
+      "fin": "2026-02",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-03",
+      "fin": "2026-04",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-05",
+      "fin": "2026-06",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-07",
+      "fin": "2026-07",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-08",
+      "fin": "2026-08",
+      "phase": "repli",
+      "phaseM3": "repli_persistant"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-09",
+      "fin": "2026-09",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "FR",
+      "debut": "2026-10",
+      "fin": "2026-10",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "JP",
+      "debut": "2024-11",
+      "fin": "2024-11",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "JP",
+      "debut": "2024-12",
+      "fin": "2025-01",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-02",
+      "fin": "2025-02",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-03",
+      "fin": "2025-03",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-04",
+      "fin": "2025-04",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-05",
+      "fin": "2025-07",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-08",
+      "fin": "2025-10",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-11",
+      "fin": "2025-11",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "JP",
+      "debut": "2025-12",
+      "fin": "2026-02",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "JP",
+      "debut": "2026-03",
+      "fin": "2026-03",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "JP",
+      "debut": "2026-04",
+      "fin": "2026-06",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "JP",
+      "debut": "2026-07",
+      "fin": "2026-09",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "JP",
+      "debut": "2026-10",
+      "fin": "2026-10",
+      "phase": "repli",
+      "phaseM3": "repli_persistant"
+    },
+    {
+      "pays": "KR",
+      "debut": "2024-11",
+      "fin": "2024-11",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "KR",
+      "debut": "2024-12",
+      "fin": "2025-01",
+      "phase": "repli",
+      "phaseM3": "repli_persistant"
+    },
+    {
+      "pays": "KR",
+      "debut": "2025-02",
+      "fin": "2025-04",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "KR",
+      "debut": "2025-05",
+      "fin": "2025-06",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "KR",
+      "debut": "2025-07",
+      "fin": "2025-09",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "KR",
+      "debut": "2025-10",
+      "fin": "2025-10",
+      "phase": "repli",
+      "phaseM3": "repli_persistant"
+    },
+    {
+      "pays": "KR",
+      "debut": "2025-11",
+      "fin": "2026-01",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "KR",
+      "debut": "2026-02",
+      "fin": "2026-03",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "KR",
+      "debut": "2026-04",
+      "fin": "2026-04",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "KR",
+      "debut": "2026-05",
+      "fin": "2026-07",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    },
+    {
+      "pays": "KR",
+      "debut": "2026-08",
+      "fin": "2026-10",
+      "phase": "repli",
+      "phaseM3": "repli_persistant"
+    },
+    {
+      "pays": "US",
+      "debut": "2024-11",
+      "fin": "2024-12",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "US",
+      "debut": "2025-01",
+      "fin": "2025-03",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "US",
+      "debut": "2025-04",
+      "fin": "2025-05",
+      "phase": "croissance",
+      "phaseM3": "hausse_persistante"
+    },
+    {
+      "pays": "US",
+      "debut": "2025-06",
+      "fin": "2025-12",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "US",
+      "debut": "2026-01",
+      "fin": "2026-03",
+      "phase": "emergence",
+      "phaseM3": "hausse_a_confirmer"
+    },
+    {
+      "pays": "US",
+      "debut": "2026-04",
+      "fin": "2026-08",
+      "phase": "plateau",
+      "phaseM3": "stable_niveau_eleve"
+    },
+    {
+      "pays": "US",
+      "debut": "2026-09",
+      "fin": "2026-10",
+      "phase": "repli",
+      "phaseM3": "repli_a_confirmer"
+    }
+  ],
+  "comparaison": {
+    "slug": "dalgona",
+    "nom": "Dalgona",
+    "raison": "Tendance éteinte de référence (buzz 2020)",
+    "pays": [
+      {
+        "code": "AE",
+        "nomPays": "Émirats arabes unis",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.0
+          }
+        ]
+      },
+      {
+        "code": "FR",
+        "nomPays": "France",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 5.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.5
+          }
+        ]
+      },
+      {
+        "code": "JP",
+        "nomPays": "Japon",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 5.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.0
+          }
+        ]
+      },
+      {
+        "code": "KR",
+        "nomPays": "Corée du Sud",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 6.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.0
+          }
+        ]
+      },
+      {
+        "code": "US",
+        "nomPays": "États-Unis",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 1.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "avertissement": "Indices Google Trends relatifs à chaque pays (0-100), non sommables. Phases M3 : dynamique observée (règles exploratoires), pas un verdict buzz/durable.",
+  "sources": [
+    {
+      "titre": "Intérêt de recherche « hot honey », 5 pays",
+      "editeur": "Google Trends",
+      "date": "12/11/2026",
+      "url": "https://trends.google.com/trends/explore?q=hot honey",
+      "verifiee": true
+    },
+    {
+      "titre": "États mensuels M3 v0.3 (fenêtres glissantes)",
+      "editeur": "Équipe G22 — sillage-ml",
+      "date": "12/11/2026",
+      "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv",
+      "verifiee": true
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": [],
+    "tendance": "hot-honey"
+  }
+}
