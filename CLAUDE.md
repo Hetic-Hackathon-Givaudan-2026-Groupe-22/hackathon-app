@@ -12,6 +12,7 @@ npm workspaces (`api`, `web`), run from the repo root, inside the dev container.
 
 - `npm run dev`: API (port 3000, `nest start --watch`) and front (port 5173) together.
 - `npm run lint`, `npm run format:check`, `npm run build`, `npm test`: the CI `qualite` checks. `npm test` runs api unit tests, api e2e tests, then web tests.
+- Security checks, also required (ADR 0018): `audit` (`npm audit --omit=dev --audit-level=high`), `secrets` (Gitleaks over the whole history; false positives go in `.gitleaksignore` with a reason), `codeql` (`.github/workflows/codeql.yml`). Dependabot opens weekly update PRs to `develop`.
 - API unit tests: `npm test -w api` (`**/*.spec.ts`, Vitest). One file: `npx vitest run src/analyses/courbe.spec.ts` from `api/`, or add `-t "<test name>"`.
 - API e2e tests: `npm run test:e2e -w api` (`**/*.e2e-spec.ts` in `api/test/`). They hit the real database (`api/.env` in dev) and run one file at a time.
 - Web tests: `npm test -w web`; one file: `npx vitest run lib/verdict.spec.ts` from `web/`.
@@ -25,4 +26,4 @@ npm workspaces (`api`, `web`), run from the repo root, inside the dev container.
 - Trends: `GET /api/tendances` and the trend sheet return the Data contract format (`TendanceResume`, `TendanceFiche`) plus `suivie`. `TendancesService` re-reads the Data catalogue at most once a minute and keeps a copy in `catalogue_sillage`; the seed writes a first copy from the contract examples (`api/test/fixtures/contrat-v0.3/`), so the demo works without the service.
 - Curves, forecast and Data health: `GET /api/tendances/:slug/courbe`, `/prevision` and `GET /api/donnees/sante` relay the Data service through `DonneesSillageService` (`donnees/`), keep each answer in `copies_donnees` (seeded from the contract examples), serve the copy when the service is down (no new call for 30 s), and answer 503 without either. `GET /api/analyses/courbes` is still the simulated replay curve, until the design views use the real one.
 - `web/`: Next.js App Router under `app/[locale]/` (next-intl, `fr`/`en`, `proxy.ts` handles the locale). Pure, tested logic in `web/lib/`; all API calls go through `web/lib/api.ts` to `/api/…`, which Next.js forwards to `API_URL`.
-- `docs/adr/`: decision records 0000–0017; check before changing stack or adding a dependency.
+- `docs/adr/`: decision records 0000–0018; check before changing stack or adding a dependency.

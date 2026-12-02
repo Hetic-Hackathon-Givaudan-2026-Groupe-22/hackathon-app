@@ -7,7 +7,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 - Démo complète : `docker compose up` (base, API sur le port 3000, front sur le port 5173), ADR 0010.
 - Dans le dev container : `npm run db:migrate -w api`, `npm run db:seed -w api`, puis `npm run dev`.
 - `curl -s localhost:3000/api/health` doit répondre `"status":"ok"`.
-- Avant de dire « fini » : `npm run lint`, `npm run format:check`, `npm run build`, `npm test`. Ce sont les contrôles du job `qualite` (`.github/workflows/ci.yml`).
+- Avant de dire « fini » : `npm run lint`, `npm run format:check`, `npm run build`, `npm test`. Ce sont les contrôles du job `qualite` (`.github/workflows/ci.yml`). La CI exige aussi `audit` (`npm audit --omit=dev --audit-level=high`), `secrets` (Gitleaks) et `codeql` (ADR 0018).
 
 ## Règles
 
@@ -22,13 +22,13 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 
 ## Décisions
 
-- Lis `docs/adr/` avant d'ajouter une dépendance ou de changer de composant : dev container (0000), NestJS et Next.js (0001), PostgreSQL 17 (0002), service Data Sillage (0003, remplacé par 0017), analyse simulée (0005), Drizzle (0006), suivi par interrogation (0007), Zod (0008), daisyUI (0009, remplacé par 0011), docker compose (0010), design du prototype (0011), comptes (0012), globe (0014), alerte simulée (0015), next-intl (0016), branchement du contrat Data v0.3 (0017).
+- Lis `docs/adr/` avant d'ajouter une dépendance ou de changer de composant : dev container (0000), NestJS et Next.js (0001), PostgreSQL 17 (0002), service Data Sillage (0003, remplacé par 0017), analyse simulée (0005), Drizzle (0006), suivi par interrogation (0007), Zod (0008), daisyUI (0009, remplacé par 0011), docker compose (0010), design du prototype (0011), comptes (0012), globe (0014), alerte simulée (0015), next-intl (0016), branchement du contrat Data v0.3 (0017), contrôles de sécurité de la CI (0018).
 - Ne contredis pas un ADR au statut « acceptée ».
 - S'il faut en changer, propose un nouvel ADR, puis arrête-toi.
 
 ## À ne pas faire
 
 - Modifier `ia/openapi.yaml` sans l'accord de l'équipe Data.
-- Commiter une URL ngrok ou une clé : elles vont dans `api/.env`, jamais commité.
+- Commiter une URL ngrok ou une clé : elles vont dans `api/.env`, jamais commité. Gitleaks et la protection au push de GitHub la refusent ; un faux positif se justifie dans `.gitleaksignore`.
 - Passer `--no-verify` à `git commit`, ou ajouter `eslint-disable`, pour faire passer un contrôle.
 - Lancer `npm install` hors du conteneur : `package-lock.json` doit rester valable sous Linux.

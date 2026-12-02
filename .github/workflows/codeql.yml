@@ -1,0 +1,25 @@
+name: CodeQL
+
+# Analyse statique de sécurité du TypeScript (injections, XSS, chemins…) sur
+# chaque PR et chaque fusion, gratuite sur un dépôt public (ADR 0018)
+on:
+  pull_request:
+  push:
+    branches: [main, develop]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  codeql:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: github/codeql-action/init@v3
+        with:
+          languages: javascript-typescript
+          queries: security-extended
+      - uses: github/codeql-action/analyze@v3
+        with:
+          category: /language:javascript-typescript

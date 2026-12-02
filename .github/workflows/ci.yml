@@ -34,3 +34,25 @@ jobs:
       - run: npm run db:migrate -w api
       - run: npm run db:seed -w api
       - run: npm test
+
+  # Faille élevée ou critique dans une dépendance de production : la PR est bloquée.
+  # Les outils de développement sont suivis par Dependabot (ADR 0018).
+  audit:
+    runs-on: ubuntu-latest
+    container: node:24-trixie
+    steps:
+      - uses: actions/checkout@v7
+      - run: npm audit --omit=dev --audit-level=high
+
+  # Un secret commité (clé, jeton, mot de passe, URL ngrok) bloque la PR ; tout
+  # l'historique de la branche est relu. Faux positifs : .gitleaksignore (ADR 0018)
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - run: >-
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0
+          git /repo --redact --no-banner --exit-code 1
+          --gitleaks-ignore-path /repo/.gitleaksignore
