@@ -13,8 +13,16 @@ import {
 } from '@/lib/constellation';
 import { couleurFamille, ETEINT, libelleFamille } from '@/lib/famille';
 import { ajusterCanvas } from '@/lib/poudre';
-import { etatAu, libelleMois, mois, type Courbe } from '@/lib/rejeu';
+import {
+  etatAu,
+  libelleMois,
+  mois,
+  type Courbe,
+  type Serie,
+} from '@/lib/rejeu';
+import { lienSource, lignesPrix } from '@/lib/prix';
 import { useTd } from '@/lib/traduction';
+import { Rejouer } from './rejouer';
 
 // Étape 3 · Constellation, comme dans le design. La galaxie est une
 // illustration : seul le chemin fourni par le service Data s'allume (ADR 0017)
@@ -36,6 +44,12 @@ export function VueConstellation({
   const [etape, setEtape] = useState(0);
   const [courbe, setCourbe] = useState<Courbe | null>(null);
   const [curseur, setCurseur] = useState(-1);
+  const [replie, setReplie] = useState(false);
+  const [rejeuOuvert, setRejeuOuvert] = useState(false);
+  const [rejeuAnalyse, setRejeuAnalyse] = useState(false);
+  const [sourceOuverte, setSourceOuverte] = useState(false);
+  const refPrix = useRef<HTMLDivElement>(null);
+  const refRejeu = useRef<HTMLDivElement>(null);
 
   const slug = analyse.perimetre.tendance.slug;
   const prix = analyse.chaine?.prix[0] ?? null;
@@ -190,16 +204,104 @@ export function VueConstellation({
     [t('colonne_prix'), !prix],
   ] as const;
 
+  const lignes = lignesPrix(analyse.chaine);
+  const ref = lignes.find((l) => l.reference) ?? null;
+  const notes = analyse.chaine?.notes.map((n) => n.nom) ?? [];
+  const matieres = analyse.chaine?.matieres.map((m) => m.nom) ?? [];
+  const substitut = analyse.chaine?.substituts?.[0]?.substitut ?? null;
+  const aVenir = td('À venir');
+  const nombre = (n: number) =>
+    n.toLocaleString(locale, { maximumFractionDigits: 2 });
+  const pourcent = (v: number) =>
+    `${v > 0 ? '+' : ''}${v.toLocaleString(locale, { maximumFractionDigits: 1 })} %`;
+  const allerAuPrix = () => {
+    const el = refPrix.current;
+    if (!el) return;
+    el.scrollIntoView({
+      block: 'center',
+      behavior: mouvementReduit() ? 'auto' : 'smooth',
+    });
+    el.classList.add('flash');
+    setTimeout(() => el.classList.remove('flash'), 1600);
+  };
+  const ouvrirRejeu = () => {
+    setRejeuOuvert(true);
+    requestAnimationFrame(() =>
+      refRejeu.current?.scrollIntoView({
+        block: 'start',
+        behavior: mouvementReduit() ? 'auto' : 'smooth',
+      }),
+    );
+  };
+
   return (
     <>
       <div className="head">
         <div>
-          <div className="eyebrow">
-            {t('traduction_olfactive')} ·{' '}
-            {analyse.perimetre.tendance.nom.toLowerCase()}
+          <div className="eyebrow" id="cEye">
+            {t('traduction_olfactive')} · {analyse.perimetre.tendance.nom}
           </div>
-          <h2 className="t">{t('la_constellation_des_saveurs')}</h2>
-          <p className="lede">{t('lede_constellation')}</p>
+          <h2 className="t">{t('tr_titre')}</h2>
+          <p className="lede">{t('tr_lede')}</p>
+          {/* Ce qu'on goûte, ce qu'on achète, ce que ça coûte (maquette finale) */}
+          <div className="cread" id="cRead">
+            <div>
+              <b className="k">1 · {t('tr_gouter')}</b>
+              <span>
+                {notes.length ? (
+                  <>
+                    {t('tr_gouter_texte', { n: notes.length })}{' '}
+                    <em>{notes.join(', ')}</em>.
+                  </>
+                ) : (
+                  t('tr_gouter_a_venir')
+                )}
+              </span>
+            </div>
+            <div>
+              <b className="k">2 · {t('tr_acheter')}</b>
+              <span>
+                {matieres.length ? (
+                  <>
+                    {t('tr_acheter_texte')} <em>{matieres.join(', ')}</em>.
+                  </>
+                ) : (
+                  t('tr_acheter_a_venir')
+                )}
+                {substitut && ` ${t('tr_si_manque', { substitut })}`}
+              </span>
+            </div>
+            <div
+              role="button"
+              tabIndex={0}
+              style={{ cursor: 'pointer' }}
+              onClick={allerAuPrix}
+              onKeyDown={(e) =>
+                (e.key === 'Enter' || e.key === ' ') && allerAuPrix()
+              }
+            >
+              <b className="k">3 · {t('tr_couter')}</b>
+              <span>
+                {ref && ref.debut !== null && ref.fin !== null ? (
+                  <>
+                    {t('tr_couter_texte', {
+                      matiere: ref.matiere,
+                      debut: nombre(ref.debut),
+                      fin: nombre(ref.fin),
+                      unite: ref.unite ?? '',
+                    })}{' '}
+                    {ref.variation !== null && (
+                      <span className="hi">{pourcent(ref.variation)}</span>
+                    )}{' '}
+                    {ref.risque && t(`tr_risque_${ref.risque}` as const)}.{' '}
+                    {t('tr_detail_plus_bas')}
+                  </>
+                ) : (
+                  t('tr_couter_a_venir')
+                )}
+              </span>
+            </div>
+          </div>
         </div>
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <div className="seg" role="group" aria-label={t('vue')}>
@@ -221,6 +323,7 @@ export function VueConstellation({
           <button
             type="button"
             className="btn ghost"
+            id="replayConst"
             onClick={() => scene.current?.rejouer()}
           >
             {t('rejouer_le_sillage')}
@@ -228,54 +331,323 @@ export function VueConstellation({
         </div>
       </div>
 
-      <div className="prog">
-        {colonnes.map(([nom, aVenir], i) => (
-          <span
-            key={nom}
-            className={i === 0 || (i === 3 && etape >= 3) ? 'on' : ''}
-          >
-            {nom}
-            {aVenir && ` · ${td('À venir')}`}
-          </span>
-        ))}
-      </div>
-
-      <div className="constwrap">
+      {/* US-56 : le volet Rejouer se replie pour laisser la place à la lecture */}
+      <div
+        className={`split${replie ? ' one' : ''}`}
+        style={{
+          gridTemplateColumns: replie
+            ? 'minmax(0,1fr) 52px'
+            : 'minmax(0,1fr) 300px',
+        }}
+      >
+        <div className="pane" id="pnRead">
+          <div className="pane-body">
+            <div className="prog" id="prog">
+              {colonnes.map(([nom, manque], i) => (
+                <span
+                  key={nom}
+                  className={i === 0 || (i === 3 && etape >= 3) ? 'on' : ''}
+                >
+                  {nom}
+                  {manque && ` · ${aVenir}`}
+                </span>
+              ))}
+            </div>
+            <div className="constwrap">
+              <div
+                className="box constbox"
+                ref={refBoite}
+                style={{ cursor: 'grab', touchAction: 'none' }}
+              >
+                <canvas id="c-const-p" ref={refP} aria-hidden="true" />
+                <canvas
+                  id="c-const"
+                  ref={refC}
+                  aria-label={t('constellation_aria')}
+                />
+              </div>
+            </div>
+            <div className="readline">
+              <span>
+                {t('readline_constellation')}{' '}
+                <span className="ph">{t('illustration')}</span>
+              </span>
+              {prix && (
+                <button
+                  type="button"
+                  className="src"
+                  onClick={() => {
+                    setSourceOuverte(true);
+                    allerAuPrix();
+                  }}
+                >
+                  {prix.source}
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
         <div
-          className="box constbox"
-          ref={refBoite}
-          style={{ cursor: 'grab', touchAction: 'none' }}
+          className={`pane${replie ? ' collapsed' : ''}`}
+          id="pnRep"
+          data-side="right"
+          data-name={t('tr_rejouer')}
         >
-          <canvas id="c-const-p" ref={refP} aria-hidden="true" />
-          <canvas
-            id="c-const"
-            ref={refC}
-            aria-label={t('constellation_aria')}
-          />
+          <div className="pane-h">
+            <span className="pt eyebrow">{t('tr_rejouer')}</span>
+            <button
+              className="pane-t"
+              type="button"
+              aria-expanded={!replie}
+              title={t(replie ? 'tr_afficher_panneau' : 'tr_masquer_panneau')}
+              aria-label={t(
+                replie ? 'tr_afficher_panneau' : 'tr_masquer_panneau',
+              )}
+              onClick={() => setReplie((r) => !r)}
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="3" y="4" width="18" height="16" rx="3" />
+                <path d="M15 4v16" />
+              </svg>
+            </button>
+          </div>
+          <div className="pane-body">
+            <button
+              className="mini"
+              id="miniRep"
+              type="button"
+              aria-expanded={rejeuOuvert}
+              onClick={ouvrirRejeu}
+            >
+              <div className="h">
+                <b
+                  style={{
+                    display: 'inline-flex',
+                    gap: 7,
+                    alignItems: 'center',
+                  }}
+                >
+                  <i
+                    className="dot"
+                    style={{
+                      background: `rgb(${couleurFamille(famille || null)})`,
+                    }}
+                  />
+                  {analyse.perimetre.tendance.nom}
+                </b>
+                <span className="note">
+                  {courbe ? t('n_mois', { n: courbe.periodeMois }) : aVenir}
+                </span>
+              </div>
+              {courbe?.pays[0] && (
+                <MiniCourbe
+                  serie={courbe.pays[0]}
+                  teinte={couleurFamille(famille || null)}
+                />
+              )}
+              <span className="note">{t('tr_rejouer_note')}</span>
+              <span className="more2">
+                {t('tr_vue_detaillee')} <span aria-hidden="true">›</span>
+              </span>
+            </button>
+            <button
+              type="button"
+              className="btn ghost sm"
+              onClick={() => setRejeuAnalyse(true)}
+            >
+              {t('rejouer_lanalyse')}
+            </button>
+          </div>
         </div>
       </div>
 
-      <div className="readline">
-        <span>
-          {t('readline_constellation')}{' '}
-          <span className="ph">{t('illustration')}</span>
-        </span>
-        {prix && <span className="src">{prix.source}</span>}
-      </div>
+      {rejeuOuvert && (
+        <div ref={refRejeu}>
+          <Rejeu
+            courbe={courbe}
+            famille={famille}
+            curseur={curseur}
+            onCurseur={setCurseur}
+          />
+        </div>
+      )}
 
-      <Rejeu
-        courbe={courbe}
-        famille={famille}
-        curseur={curseur}
-        onCurseur={setCurseur}
-      />
+      {/* US-62, US-54 : le prix au kilo, matière par matière, et ses années */}
+      <div className="card prtab" id="priceTbl" ref={refPrix}>
+        <div className="ph">
+          <div>
+            <span className="eyebrow">{t('tr_couter')}</span>
+            <h3>
+              {t(
+                lignes.some((l) => l.unite && !/kg|kilo/i.test(l.unite))
+                  ? 'tr_prix_titre_matiere'
+                  : 'tr_prix_titre',
+              )}
+            </h3>
+          </div>
+          {ref?.source && (
+            <button
+              type="button"
+              className="src"
+              aria-expanded={sourceOuverte}
+              onClick={() => setSourceOuverte((o) => !o)}
+            >
+              {ref.source}
+            </button>
+          )}
+        </div>
+        {lignes.length === 0 ? (
+          <p className="note" style={{ margin: 0 }}>
+            {t('tr_prix_a_venir')}
+          </p>
+        ) : (
+          <>
+            <div className="tablewrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t('tr_matiere_origine')}</th>
+                    <th className="r">{ref?.du ?? t('tr_debut_periode')}</th>
+                    <th className="r">{ref?.au ?? t('tr_fin_periode')}</th>
+                    <th className="r">{t('tr_en_un_an')}</th>
+                    <th>{t('tr_risque')}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {lignes.map((l, k) => (
+                    <tr key={`${l.matiere}-${k}`}>
+                      <td>
+                        <b>{l.matiere}</b>
+                        {l.origine && ` · ${td(l.origine)}`}
+                        {l.reference && (
+                          <span className="ref">{t('tr_prix_reference')}</span>
+                        )}
+                        {l.substitut && (
+                          <span className="subs">{t('tr_substitut')}</span>
+                        )}
+                      </td>
+                      <td className="r">
+                        {l.debut === null ? (
+                          aVenir
+                        ) : (
+                          <span title={l.du ?? undefined}>
+                            {nombre(l.debut)}
+                            {l.du && l.du !== ref?.du && (
+                              <small className="note"> · {l.du}</small>
+                            )}
+                          </span>
+                        )}
+                      </td>
+                      <td className="r">
+                        {l.fin === null ? (
+                          aVenir
+                        ) : (
+                          <b title={l.au ?? undefined}>
+                            {nombre(l.fin)}
+                            {l.au && l.au !== ref?.au && (
+                              <small className="note"> · {l.au}</small>
+                            )}
+                          </b>
+                        )}
+                      </td>
+                      <td className="r">
+                        {l.variation === null ? aVenir : pourcent(l.variation)}
+                      </td>
+                      <td>
+                        {l.risque ? (
+                          <span
+                            className={`chip ${l.risque === 'eleve' ? 'risk' : l.risque === 'moyen' ? 'wait' : 'go'}`}
+                          >
+                            {t(`tr_niveau_${l.risque}` as const)}
+                          </span>
+                        ) : (
+                          <span className="note">{aVenir}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {sourceOuverte && ref?.source && (
+              <div className="kfig">
+                <span className="kl">{t('ag_source')}</span>
+                <b>{ref.source}</b>
+                {ref.detail && <p style={{ margin: 0 }}>{ref.detail}</p>}
+                {lienSource(ref.source) && (
+                  <a
+                    href={lienSource(ref.source) ?? undefined}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="lnk"
+                  >
+                    {t('ag_ouvrir_source')} ↗
+                  </a>
+                )}
+              </div>
+            )}
+            {ref && (
+              <p className="note" style={{ margin: 0 }}>
+                {t('tr_reference_note', {
+                  matiere: ref.matiere,
+                  unite: ref.unite ?? '',
+                })}
+              </p>
+            )}
+          </>
+        )}
+      </div>
 
       <div className="foot">
         <Link href={`/analyses/${analyse.id}/verdict`} className="btn">
           {t('voir_le_verdict')}
         </Link>
       </div>
+      {rejeuAnalyse && (
+        <Rejouer analyse={analyse} onFermer={() => setRejeuAnalyse(false)} />
+      )}
     </>
+  );
+}
+
+// La courbe du pays de départ, en aperçu : une seule série, jamais moyennée
+function MiniCourbe({ serie, teinte }: { serie: Serie; teinte: string }) {
+  const pts = serie.points;
+  if (pts.length < 2) return null;
+  const max = Math.max(...pts.map((p) => p.indice), 1);
+  const xy = pts.map(
+    (p, i) =>
+      `${((i / (pts.length - 1)) * 300).toFixed(1)},${(120 - (p.indice / max) * 110).toFixed(1)}`,
+  );
+  return (
+    <svg
+      className="spark"
+      viewBox="0 0 300 130"
+      preserveAspectRatio="none"
+      role="img"
+      aria-label={serie.nomPays}
+    >
+      <polygon
+        points={`0,130 ${xy.join(' ')} 300,130`}
+        fill={`rgba(${teinte},.18)`}
+      />
+      <polyline
+        points={xy.join(' ')}
+        fill="none"
+        stroke={`rgb(${teinte})`}
+        strokeWidth="2"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   );
 }
 

@@ -35,6 +35,8 @@ export type Maillon = {
   unite?: string | null;
   variationPct?: number | null;
   periode?: string | null;
+  // Pays d'origine du prix relevé (contrat v0.3)
+  origine?: string | null;
   demo?: boolean;
 };
 
