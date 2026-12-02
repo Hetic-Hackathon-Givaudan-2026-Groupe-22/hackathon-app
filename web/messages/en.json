@@ -127,6 +127,7 @@
   "chargement": "Loading…",
   "choisi": "Selected",
   "choisir_le_verdict": "Choose the verdict",
+  "choisir_une_tendance": "Choose a trend",
   "chronometre": "Timer",
   "cible": "target",
   "cinq_agents_travaillent_a_la_chaine": "Five agents work in a chain. Each does its step, then brings the file to the next. Their steps stay visible for a while: that is their trail.",

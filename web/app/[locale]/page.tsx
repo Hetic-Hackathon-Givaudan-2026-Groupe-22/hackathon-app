@@ -1,7 +1,6 @@
 import { useTranslations } from 'next-intl';
-import { Acces } from './acces';
 import { ChoixLangue } from './choix-langue';
-import { ApiStatus } from './api-status';
+import { IntroGo } from './intro-go';
 import { Comete } from './logo';
 import { PoudreOuverture } from './poudre-ouverture';
 
@@ -19,11 +18,7 @@ export default function Accueil() {
         </div>
         <h1>{t('avant_qu_une_tendance_arrive_elle_laisse_un_sill')}</h1>
         <p>{t('sillage_repere_les_tendances_suit_leur_trace_jus')}</p>
-        <Acces />
-        <p className="note">
-          {t('demonstration_les_analyses_sont_simulees_par_l_a')}
-        </p>
-        <ApiStatus />
+        <IntroGo />
       </div>
     </section>
   );
