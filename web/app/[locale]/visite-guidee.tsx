@@ -67,26 +67,33 @@ export function VisiteGuidee() {
     carte.style.top = `${y}px`;
   }, [etape]);
 
+  // Comme tourShow : on change d'écran au changement d'étape seulement ;
+  // pendant la visite, on peut cliquer partout sans être ramené
+  const montrerEtape = useCallback(
+    (k: number) => {
+      const j = Math.max(0, Math.min(n - 1, k));
+      setI(j);
+      const v = cheminVue(ETAPES[j].vue, analyse?.id ?? null);
+      if (v !== chemin) router.push(v);
+    },
+    [n, analyse, chemin, router],
+  );
+
   // Démarrage depuis « Visite guidée » ou « Revoir la visite guidée »
   useEffect(() => {
     const demarrer = () => {
       retour.current = chemin;
-      setI(0);
       setToc(false);
       setActif(true);
+      montrerEtape(0);
     };
     addEventListener(EVENEMENT_VISITE, demarrer);
     return () => removeEventListener(EVENEMENT_VISITE, demarrer);
-  }, [chemin]);
+  }, [chemin, montrerEtape]);
 
-  // Chaque étape : l'écran de l'étape, puis l'élément centré et entouré
-  const voulu = cheminVue(etape.vue, analyse?.id ?? null);
+  // Chaque étape : l'élément centré et entouré, dès qu'il est à l'écran
   useEffect(() => {
     if (!actif) return;
-    if (chemin !== voulu) {
-      router.push(voulu);
-      return;
-    }
     let essais = 0;
     let minuteur = 0;
     const montrer = () => {
@@ -101,7 +108,7 @@ export function VisiteGuidee() {
     };
     montrer();
     return () => clearTimeout(minuteur);
-  }, [actif, chemin, voulu, etape, router, placer]);
+  }, [actif, chemin, etape, placer]);
 
   useEffect(() => {
     if (!actif) return;
@@ -130,10 +137,7 @@ export function VisiteGuidee() {
     router.push(r && r !== '/' ? r : '/tendances');
   }, [router]);
 
-  const aller = useCallback(
-    (k: number) => setI(Math.max(0, Math.min(n - 1, k))),
-    [n],
-  );
+  const aller = montrerEtape;
 
   useEffect(() => {
     if (!actif) return;

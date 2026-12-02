@@ -767,7 +767,7 @@
   "ag_flux": "Son travail",
   "ag_messages": "Ses messages, un par un",
   "ag_recu_depart": "Reçu au départ",
-  "ag_recu_de": "Reçu {voyelle, select, oui {de l'{nom}} other {du {nom}}}",
+  "ag_recu_de": "Reçu {voyelle, select, oui {de l’{nom}} other {du {nom}}}",
   "ag_ce_quil_fait": "Ce qu'il fait",
   "agt_veilleur_recu": "Le nom de la tendance et les marchés à suivre.",
   "agt_veilleur_fait": "Il compare les recherches Google Trends pays par pays et repère où l'intérêt monte.",
