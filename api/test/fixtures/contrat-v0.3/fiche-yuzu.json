@@ -3,8 +3,8 @@
   "disponible": true,
   "nom": "Yuzu",
   "famille": "fruite",
-  "statut": "signal_faible",
-  "pourquoi": "L'intérêt recule dans 4 pays sur 5 depuis 12 mois.",
+  "statut": "a_trancher",
+  "pourquoi": "Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 68/100).",
   "origine": {
     "pays": "KR",
     "nomPays": "Corée du Sud",
@@ -37,7 +37,7 @@
   "nbPays": 5,
   "notes": null,
   "matieres": null,
-  "score": 96,
+  "score": 68,
   "miseAJour": "2026-10-31",
   "demo": false,
   "manquants": [
@@ -58,7 +58,7 @@
       "raison": "Google Trends est collecté par pays, pas par ville."
     }
   ],
-  "description": "Recherchée dans 5 pays sur 5 depuis 2020-03 ; le modèle M2 la classe « durable » (96 %). Données au 2026-10-31.",
+  "description": "Recherchée dans 5 pays sur 5 depuis 2020-03 ; le modèle M2 V4.3 (expérimental) la classe « tendance », profil « profil incertain ». Données au 2026-10-31.",
   "signaux": [
     {
       "libelle": "Indice de recherche (octobre 2026)",
@@ -271,27 +271,41 @@
       "demo": false
     },
     {
-      "libelle": "Probabilité « durable » (M2)",
-      "valeur": 96,
-      "unite": "%",
+      "libelle": "Score d'orientation M2 V4.3 (non calibré, pas une probabilité)",
+      "valeur": 68,
+      "unite": "/100",
       "pays": null,
       "source": {
-        "titre": "Prédictions hors échantillon M2 (30 cas)",
-        "editeur": "Équipe G22 — sillage-ml",
+        "titre": "M2 V4.3 – accord avec les 30 cas historiques (non indépendant)",
+        "editeur": "Équipe G22 — sillage-ia",
         "date": "12/11/2026",
-        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv",
         "verifiee": true
       },
-      "demo": false
+      "demo": true
+    },
+    {
+      "libelle": "Profil temporel M2 V4.3",
+      "valeur": "profil incertain",
+      "unite": "profil",
+      "pays": null,
+      "source": {
+        "titre": "M2 V4.3 – accord avec les 30 cas historiques (non indépendant)",
+        "editeur": "Équipe G22 — sillage-ia",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv",
+        "verifiee": true
+      },
+      "demo": true
     }
   ],
   "meta": {
-    "versionContrat": "0.3.0",
-    "genereLe": "2026-12-01T18:00:00+01:00",
+    "versionContrat": "0.3.1",
+    "genereLe": "2026-12-02T10:00:00+01:00",
     "dureeMs": 0,
     "source": "precalculee",
     "modeles": {
-      "m2": "random_forest 2.1.0-comparison-experimental",
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
       "m3": "m3_v0.3_rolling (last_value)",
       "m4": "m4_crossmarket v0.1"
     },

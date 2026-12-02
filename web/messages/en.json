@@ -60,7 +60,7 @@
   "bienvenue_sur_sillage": "Welcome to Sillage",
   "buzz": "Buzz",
   "cafe": "Coffee",
-  "calcule_par_le_modele_m2": "\"Lasting\" probability computed by the Data team's M2 model, not by the LLM.",
+  "calcule_par_le_modele_m2": "Orientation score from the Data team's M2 V4.3 model (0 = buzz profile, 100 = trend profile), not calibrated: it is not a probability. Computed by the model, not the LLM.",
   "camille_martin": "Camille Martin",
   "canal": "Channel",
   "canaux_separes_par_des_virgules": "Channels, comma-separated",

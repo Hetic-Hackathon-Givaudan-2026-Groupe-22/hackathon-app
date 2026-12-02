@@ -117,7 +117,7 @@ describe('AnalyseSillage', () => {
     const { s, ecrites } = source(f);
     const r = await s.analyser(demande());
     expect(provenance(r)).toBe('precalculee');
-    expect(r.etat === 'recue' && r.resultat.verdict.score).toBe(80);
+    expect(r.etat === 'recue' && r.resultat.verdict.score).toBe(66);
     expect(appels).toEqual(['POST http://data/sillage/analyses']);
     expect(ecrites).toHaveLength(1);
   });

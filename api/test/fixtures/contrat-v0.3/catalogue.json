@@ -5,8 +5,8 @@
       "disponible": true,
       "nom": "Pistache",
       "famille": "gourmand",
-      "statut": "signal_faible",
-      "pourquoi": "L'intérêt est installé mais ne progresse que dans 1 pays sur 5 depuis 12 mois.",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 66/100).",
       "origine": {
         "pays": "JP",
         "nomPays": "Japon",
@@ -39,7 +39,7 @@
       "nbPays": 5,
       "notes": null,
       "matieres": null,
-      "score": 80,
+      "score": 66,
       "miseAJour": "2026-10-31",
       "demo": true,
       "manquants": [
@@ -104,7 +104,7 @@
       "nbPays": 5,
       "notes": null,
       "matieres": null,
-      "score": 100,
+      "score": 76,
       "miseAJour": "2026-10-31",
       "demo": false,
       "manquants": [
@@ -165,7 +165,7 @@
       "nbPays": 5,
       "notes": null,
       "matieres": null,
-      "score": 0,
+      "score": 14,
       "miseAJour": "2026-10-31",
       "demo": false,
       "manquants": [
@@ -192,8 +192,8 @@
       "disponible": true,
       "nom": "Yuzu",
       "famille": "fruite",
-      "statut": "signal_faible",
-      "pourquoi": "L'intérêt recule dans 4 pays sur 5 depuis 12 mois.",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 68/100).",
       "origine": {
         "pays": "KR",
         "nomPays": "Corée du Sud",
@@ -226,7 +226,7 @@
       "nbPays": 5,
       "notes": null,
       "matieres": null,
-      "score": 96,
+      "score": 68,
       "miseAJour": "2026-10-31",
       "demo": false,
       "manquants": [
@@ -253,8 +253,8 @@
       "disponible": true,
       "nom": "Ube",
       "famille": "gourmand",
-      "statut": "signal_fort",
-      "pourquoi": "L'intérêt progresse dans 5 pays sur 5 depuis 12 mois.",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
       "origine": {
         "pays": "AE",
         "nomPays": "Émirats arabes unis",
@@ -287,7 +287,7 @@
       "nbPays": 5,
       "notes": null,
       "matieres": null,
-      "score": 100,
+      "score": 73,
       "miseAJour": "2026-10-31",
       "demo": false,
       "manquants": [
@@ -335,12 +335,12 @@
     }
   ],
   "meta": {
-    "versionContrat": "0.3.0",
-    "genereLe": "2026-12-01T18:00:00+01:00",
+    "versionContrat": "0.3.1",
+    "genereLe": "2026-12-02T10:00:00+01:00",
     "dureeMs": 0,
     "source": "precalculee",
     "modeles": {
-      "m2": "random_forest 2.1.0-comparison-experimental",
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
       "m3": "m3_v0.3_rolling (last_value)",
       "m4": "m4_crossmarket v0.1"
     },

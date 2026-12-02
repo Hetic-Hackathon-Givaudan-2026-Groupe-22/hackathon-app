@@ -123,15 +123,15 @@
       "agent": "Stratège",
       "repondA": 6,
       "relation": "repond",
-      "contenu": "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 80 %. Limite : il a été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic.",
+      "contenu": "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : profil incertain ; score d'orientation 66/100, non calibré, ce n'est pas une probabilité). Statut du modèle : exploitable sous réserve de validation métier. Limite : modèle expérimental, sans précision mesurable sur de vrais concepts.",
       "statut": "etabli",
-      "position": 80,
+      "position": 66,
       "sources": [
         {
-          "titre": "Prédictions hors échantillon du modèle M2 (validation 30 cas)",
-          "editeur": "Équipe G22 — sillage-ml",
+          "titre": "M2 V4.3 – accord avec les 30 cas historiques (non indépendant)",
+          "editeur": "Équipe G22 — sillage-ia",
           "date": "12/11/2026",
-          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv",
+          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv",
           "verifiee": true
         },
         {
@@ -180,12 +180,12 @@
   },
   "verdict": {
     "propose": "durable",
-    "score": 80,
-    "fiabilite": "moyenne",
-    "explicationFiabilite": "Probabilité du modèle à 80 %, à 30 points seulement du seuil de 50 %.",
+    "score": 66,
+    "fiabilite": "faible",
+    "explicationFiabilite": "Profil « profil incertain », statut « exploitable sous réserve de validation métier ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas synthétiques, précision non mesurable sur de vrais concepts).",
     "raisons": [
       {
-        "texte": "Modèle M2 : probabilité « durable » de 80 % (validation hors échantillon sur 30 cas).",
+        "texte": "Modèle M2 V4.3 : « tendance », profil profil incertain, score d'orientation 66/100 (non calibré).",
         "messageTour": 7
       },
       {
@@ -197,15 +197,15 @@
         "messageTour": 4
       }
     ],
-    "reserve": "Cas pistache provisoire : série normalisée sur une autre fenêtre (2019–2026) et label de référence à valider. Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Prix : série peu réactive : la valeur reste parfois identique plusieurs mois."
+    "reserve": "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts. Cas pistache provisoire : série normalisée sur une autre fenêtre (2019–2026) et label de référence à valider. Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Prix : série peu réactive : la valeur reste parfois identique plusieurs mois."
   },
   "meta": {
-    "versionContrat": "0.3.0",
-    "genereLe": "2026-12-01T18:00:00+01:00",
+    "versionContrat": "0.3.1",
+    "genereLe": "2026-12-02T10:00:00+01:00",
     "dureeMs": 0,
     "source": "precalculee",
     "modeles": {
-      "m2": "random_forest 2.1.0-comparison-experimental",
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
       "m3": "m3_v0.3_rolling (last_value)",
       "m4": "m4_crossmarket v0.1"
     },
