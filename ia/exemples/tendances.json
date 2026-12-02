@@ -1,0 +1,1751 @@
+{
+  "tendances": [
+    {
+      "slug": "pistache",
+      "disponible": true,
+      "nom": "Pistache",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 66/100).",
+      "origine": {
+        "pays": "JP",
+        "nomPays": "Japon",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 66,
+      "miseAJour": "2026-10-31",
+      "demo": true,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        },
+        {
+          "champ": "score",
+          "raison": "Cas provisoire : série normalisée sur 2019-2026 et label de référence à valider."
+        }
+      ]
+    },
+    {
+      "slug": "matcha",
+      "disponible": true,
+      "nom": "Matcha",
+      "famille": "vert",
+      "statut": "signal_fort",
+      "pourquoi": "L'intérêt progresse dans 3 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 77,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 76,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "dalgona",
+      "disponible": true,
+      "nom": "Dalgona",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 1 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 78,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 14,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "yuzu",
+      "disponible": true,
+      "nom": "Yuzu",
+      "famille": "fruite",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 68/100).",
+      "origine": {
+        "pays": "KR",
+        "nomPays": "Corée du Sud",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 68,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "ube",
+      "disponible": true,
+      "nom": "Ube",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 77,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 73,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "acai-bowl",
+      "disponible": true,
+      "nom": "Açaí bowl",
+      "famille": "fruite",
+      "statut": "signal_faible",
+      "pourquoi": "L'intérêt est installé mais ne progresse que dans 1 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "FR",
+        "nomPays": "France",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 76,
+      "nbPays": 3,
+      "notes": null,
+      "matieres": null,
+      "score": 73,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "baked-feta-pasta",
+      "disponible": true,
+      "nom": "Pâtes à la feta au four",
+      "famille": null,
+      "statut": "eteint",
+      "pourquoi": "Au mieux 7 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 67,
+      "nbPays": 3,
+      "notes": null,
+      "matieres": null,
+      "score": 12,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : JP."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "birria",
+      "disponible": true,
+      "nom": "Birria",
+      "famille": null,
+      "statut": "signal_fort",
+      "pourquoi": "L'intérêt progresse dans 3 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 77,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 64,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "butter-board",
+      "disponible": true,
+      "nom": "Butter board",
+      "famille": null,
+      "statut": "eteint",
+      "pourquoi": "Au mieux 9 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 48,
+      "nbPays": 4,
+      "notes": null,
+      "matieres": null,
+      "score": 31,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "chamoy-pickle",
+      "disponible": true,
+      "nom": "Pickle au chamoy",
+      "famille": "fruite",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 4 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 50,
+      "nbPays": 2,
+      "notes": null,
+      "matieres": null,
+      "score": 20,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : JP, KR."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "charcoal-ice-cream",
+      "disponible": true,
+      "nom": "Glace au charbon",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « buzz » mais signale : revue de qualité du signal nécessaire.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": 7,
+      "nbPays": 1,
+      "notes": null,
+      "matieres": null,
+      "score": 38,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : FR, JP, KR."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "cloud-bread",
+      "disponible": true,
+      "nom": "Cloud bread",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 5 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 74,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 35,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "cold-brew",
+      "disponible": true,
+      "nom": "Cold brew",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 74,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 66,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "chocolat-dubai",
+      "disponible": true,
+      "nom": "Chocolat de Dubaï",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « buzz » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 28,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 43,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "espresso-martini",
+      "disponible": true,
+      "nom": "Espresso martini",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 58/100).",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 78,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 58,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "freakshake",
+      "disponible": true,
+      "nom": "Freakshake",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 0 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": 60,
+      "nbPays": 1,
+      "notes": null,
+      "matieres": null,
+      "score": 19,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : JP, KR."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "gochujang",
+      "disponible": true,
+      "nom": "Gochujang",
+      "famille": null,
+      "statut": "signal_fort",
+      "pourquoi": "L'intérêt progresse dans 3 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 72,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "grimace-shake",
+      "disponible": true,
+      "nom": "Grimace shake",
+      "famille": "fruite",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 3 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 39,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 17,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "hot-honey",
+      "disponible": true,
+      "nom": "Miel pimenté (hot honey)",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "FR",
+        "nomPays": "France",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 64,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "kombucha",
+      "disponible": true,
+      "nom": "Kombucha",
+      "famille": "vert",
+      "statut": "signal_faible",
+      "pourquoi": "L'intérêt recule dans 3 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "KR",
+        "nomPays": "Corée du Sud",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 63,
+      "nbPays": 4,
+      "notes": null,
+      "matieres": null,
+      "score": 74,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "mochi",
+      "disponible": true,
+      "nom": "Mochi",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 67,
+      "nbPays": 4,
+      "notes": null,
+      "matieres": null,
+      "score": 76,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "natures-cereal",
+      "disponible": true,
+      "nom": "Nature's cereal",
+      "famille": "fruite",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « buzz » mais signale : revue de qualité du signal nécessaire.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": 66,
+      "nbPays": 1,
+      "notes": null,
+      "matieres": null,
+      "score": 40,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : FR, JP, KR."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "lait-avoine",
+      "disponible": true,
+      "nom": "Lait d'avoine",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 79,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 64,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "pancake-cereal",
+      "disponible": true,
+      "nom": "Pancake cereal",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 5 % du pic dans les pays où le sujet a été recherché.",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": 76,
+      "nbPays": 1,
+      "notes": null,
+      "matieres": null,
+      "score": 12,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : KR."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "pink-sauce",
+      "disponible": true,
+      "nom": "Pink sauce",
+      "famille": null,
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « buzz » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": {
+        "pays": "AE",
+        "nomPays": "Émirats arabes unis",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "FR",
+          "nomPays": "France",
+          "ville": null
+        },
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "US",
+          "nomPays": "États-Unis",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 78,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 36,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "poke-bowl",
+      "disponible": true,
+      "nom": "Poké bowl",
+      "famille": null,
+      "statut": "signal_fort",
+      "pourquoi": "L'intérêt progresse dans 2 pays sur 5 depuis 12 mois.",
+      "origine": {
+        "pays": "FR",
+        "nomPays": "France",
+        "ville": null
+      },
+      "destinations": [
+        {
+          "pays": "KR",
+          "nomPays": "Corée du Sud",
+          "ville": null
+        },
+        {
+          "pays": "JP",
+          "nomPays": "Japon",
+          "ville": null
+        },
+        {
+          "pays": "AE",
+          "nomPays": "Émirats arabes unis",
+          "ville": null
+        }
+      ],
+      "prochains": [],
+      "dureeMois": 76,
+      "nbPays": 4,
+      "notes": null,
+      "matieres": null,
+      "score": 71,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Hors des 4 familles du catalogue (gourmand, fruité, vert, floral) : à définir par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "rainbow-bagel",
+      "disponible": true,
+      "nom": "Rainbow bagel",
+      "famille": "gourmand",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « buzz » mais signale : ambiguïté détectée, revue nécessaire.",
+      "origine": null,
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": null,
+      "nbPays": 3,
+      "notes": null,
+      "matieres": null,
+      "score": 13,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : FR, JP."
+        },
+        {
+          "champ": "origine",
+          "raison": "Chronologie de diffusion M4 indisponible pour ce sujet (pas assez de pays avec un premier signal détecté)."
+        },
+        {
+          "champ": "dureeMois",
+          "raison": "Pas de premier signal M4 : durée non calculable."
+        }
+      ]
+    },
+    {
+      "slug": "raindrop-cake",
+      "disponible": true,
+      "nom": "Raindrop cake",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 6 % du pic dans les pays où le sujet a été recherché.",
+      "origine": null,
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": null,
+      "nbPays": 4,
+      "notes": null,
+      "matieres": null,
+      "score": 13,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : KR."
+        },
+        {
+          "champ": "origine",
+          "raison": "Chronologie de diffusion M4 indisponible pour ce sujet (pas assez de pays avec un premier signal détecté)."
+        },
+        {
+          "champ": "dureeMois",
+          "raison": "Pas de premier signal M4 : durée non calculable."
+        }
+      ]
+    },
+    {
+      "slug": "unicorn-frappuccino",
+      "disponible": true,
+      "nom": "Unicorn frappuccino",
+      "famille": "gourmand",
+      "statut": "eteint",
+      "pourquoi": "Au mieux 2 % du pic dans les pays où le sujet a été recherché.",
+      "origine": null,
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": null,
+      "nbPays": 5,
+      "notes": null,
+      "matieres": null,
+      "score": 22,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+        },
+        {
+          "champ": "origine",
+          "raison": "Chronologie de diffusion M4 indisponible pour ce sujet (pas assez de pays avec un premier signal détecté)."
+        },
+        {
+          "champ": "dureeMois",
+          "raison": "Pas de premier signal M4 : durée non calculable."
+        }
+      ]
+    },
+    {
+      "slug": "whipped-lemonade",
+      "disponible": true,
+      "nom": "Whipped lemonade",
+      "famille": "fruite",
+      "statut": "a_trancher",
+      "pourquoi": "Le modèle M2 V4.3 classe « buzz » mais signale : abstention (qualité insuffisante).",
+      "origine": {
+        "pays": "US",
+        "nomPays": "États-Unis",
+        "ville": null
+      },
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": 76,
+      "nbPays": 1,
+      "notes": null,
+      "matieres": null,
+      "score": 33,
+      "miseAJour": "2026-10-31",
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "famille",
+          "raison": "Famille proposée par la Data, à valider par Product."
+        },
+        {
+          "champ": "notes",
+          "raison": "À fournir par Product (catalogue olfactif)."
+        },
+        {
+          "champ": "matieres",
+          "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+        },
+        {
+          "champ": "prochains",
+          "raison": "Aucun modèle validé ne prévoit l'arrivée dans de nouveaux marchés ; marchés suivis sans signal à ce jour : AE, FR, JP, KR."
+        },
+        {
+          "champ": "origine.ville",
+          "raison": "Google Trends est collecté par pays, pas par ville."
+        }
+      ]
+    },
+    {
+      "slug": "fleur-oranger",
+      "disponible": false,
+      "nom": "Fleur d'oranger",
+      "famille": "floral",
+      "statut": null,
+      "pourquoi": null,
+      "origine": null,
+      "destinations": [],
+      "prochains": [],
+      "dureeMois": null,
+      "nbPays": null,
+      "notes": null,
+      "matieres": null,
+      "score": null,
+      "miseAJour": null,
+      "demo": false,
+      "manquants": [
+        {
+          "champ": "*",
+          "raison": "Aucune série Google Trends collectée ni prédiction M2 : à venir après la démo."
+        }
+      ]
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": []
+  }
+}

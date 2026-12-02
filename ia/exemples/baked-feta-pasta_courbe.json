@@ -1,0 +1,1111 @@
+{
+  "slug": "baked-feta-pasta",
+  "periodeMois": 24,
+  "dateFigee": null,
+  "pays": [
+    {
+      "code": "AE",
+      "nomPays": "Émirats arabes unis",
+      "requete": "baked feta pasta",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "code": "FR",
+      "nomPays": "France",
+      "requete": "baked feta pasta",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "code": "JP",
+      "nomPays": "Japon",
+      "requete": "baked feta pasta",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "code": "KR",
+      "nomPays": "Corée du Sud",
+      "requete": "baked feta pasta",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 0.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 0.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 0.0
+        }
+      ]
+    },
+    {
+      "code": "US",
+      "nomPays": "États-Unis",
+      "requete": "baked feta pasta",
+      "points": [
+        {
+          "date": "2024-11",
+          "indice": 8.0
+        },
+        {
+          "date": "2024-12",
+          "indice": 7.0
+        },
+        {
+          "date": "2025-01",
+          "indice": 9.0
+        },
+        {
+          "date": "2025-02",
+          "indice": 9.0
+        },
+        {
+          "date": "2025-03",
+          "indice": 8.0
+        },
+        {
+          "date": "2025-04",
+          "indice": 8.0
+        },
+        {
+          "date": "2025-05",
+          "indice": 7.0
+        },
+        {
+          "date": "2025-06",
+          "indice": 8.0
+        },
+        {
+          "date": "2025-07",
+          "indice": 8.0
+        },
+        {
+          "date": "2025-08",
+          "indice": 9.0
+        },
+        {
+          "date": "2025-09",
+          "indice": 8.0
+        },
+        {
+          "date": "2025-10",
+          "indice": 6.0
+        },
+        {
+          "date": "2025-11",
+          "indice": 6.0
+        },
+        {
+          "date": "2025-12",
+          "indice": 5.0
+        },
+        {
+          "date": "2026-01",
+          "indice": 7.0
+        },
+        {
+          "date": "2026-02",
+          "indice": 6.0
+        },
+        {
+          "date": "2026-03",
+          "indice": 8.0
+        },
+        {
+          "date": "2026-04",
+          "indice": 7.0
+        },
+        {
+          "date": "2026-05",
+          "indice": 8.0
+        },
+        {
+          "date": "2026-06",
+          "indice": 9.0
+        },
+        {
+          "date": "2026-07",
+          "indice": 7.0
+        },
+        {
+          "date": "2026-08",
+          "indice": 7.0
+        },
+        {
+          "date": "2026-09",
+          "indice": 7.0
+        },
+        {
+          "date": "2026-10",
+          "indice": 7.0
+        }
+      ]
+    }
+  ],
+  "phases": [
+    {
+      "pays": "AE",
+      "debut": "2024-11",
+      "fin": "2026-10",
+      "phase": "faible_attention",
+      "phaseM3": "faible_attention"
+    },
+    {
+      "pays": "FR",
+      "debut": "2024-11",
+      "fin": "2026-10",
+      "phase": "faible_attention",
+      "phaseM3": "faible_attention"
+    },
+    {
+      "pays": "JP",
+      "debut": "2024-11",
+      "fin": "2026-10",
+      "phase": "faible_attention",
+      "phaseM3": "faible_attention"
+    },
+    {
+      "pays": "KR",
+      "debut": "2024-11",
+      "fin": "2026-10",
+      "phase": "faible_attention",
+      "phaseM3": "faible_attention"
+    },
+    {
+      "pays": "US",
+      "debut": "2024-11",
+      "fin": "2026-10",
+      "phase": "plateau",
+      "phaseM3": "stable"
+    }
+  ],
+  "comparaison": {
+    "slug": "dalgona",
+    "nom": "Dalgona",
+    "raison": "Tendance éteinte de référence (buzz 2020)",
+    "pays": [
+      {
+        "code": "AE",
+        "nomPays": "Émirats arabes unis",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.0
+          }
+        ]
+      },
+      {
+        "code": "FR",
+        "nomPays": "France",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 5.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.5
+          }
+        ]
+      },
+      {
+        "code": "JP",
+        "nomPays": "Japon",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 5.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.0
+          }
+        ]
+      },
+      {
+        "code": "KR",
+        "nomPays": "Corée du Sud",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 6.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 0.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 0.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 0.0
+          }
+        ]
+      },
+      {
+        "code": "US",
+        "nomPays": "États-Unis",
+        "requete": "dalgona coffee",
+        "points": [
+          {
+            "date": "2024-11",
+            "indice": 1.0
+          },
+          {
+            "date": "2024-12",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-01",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-02",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-03",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-04",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-05",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-06",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-07",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-08",
+            "indice": 2.0
+          },
+          {
+            "date": "2025-09",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-10",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-11",
+            "indice": 1.0
+          },
+          {
+            "date": "2025-12",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-01",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-02",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-03",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-04",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-05",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-06",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-07",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-08",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-09",
+            "indice": 1.0
+          },
+          {
+            "date": "2026-10",
+            "indice": 1.0
+          }
+        ]
+      }
+    ]
+  },
+  "avertissement": "Indices Google Trends relatifs à chaque pays (0-100), non sommables. Phases M3 : dynamique observée (règles exploratoires), pas un verdict buzz/durable.",
+  "sources": [
+    {
+      "titre": "Intérêt de recherche « baked feta pasta », 5 pays",
+      "editeur": "Google Trends",
+      "date": "12/11/2026",
+      "url": "https://trends.google.com/trends/explore?q=baked feta pasta",
+      "verifiee": true
+    },
+    {
+      "titre": "États mensuels M3 v0.3 (fenêtres glissantes)",
+      "editeur": "Équipe G22 — sillage-ml",
+      "date": "12/11/2026",
+      "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv",
+      "verifiee": true
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": [],
+    "tendance": "baked-feta-pasta"
+  }
+}

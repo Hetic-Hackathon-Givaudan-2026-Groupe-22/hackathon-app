@@ -1,0 +1,65 @@
+{
+  "status": "degrade",
+  "versionContrat": "0.3.2",
+  "modules": {
+    "m1": "ok",
+    "m2": "ok",
+    "m3": "ok",
+    "m4": "ok",
+    "m5": "indisponible"
+  },
+  "sources": [
+    {
+      "cle": "google_trends",
+      "nom": "Google Trends",
+      "statut": "connecte",
+      "miseAJour": "2026-10-31"
+    },
+    {
+      "cle": "fred",
+      "nom": "Prix des matières (FRED)",
+      "statut": "connecte",
+      "miseAJour": "2026-09-30"
+    },
+    {
+      "cle": "wikipedia",
+      "nom": "Pages vues Wikipédia (par langue)",
+      "statut": "a_connecter",
+      "miseAJour": null,
+      "raison": "Collectée (attention documentaire par édition linguistique), pas encore utilisée par les modèles."
+    },
+    {
+      "cle": "open_food_facts",
+      "nom": "Open Food Facts",
+      "statut": "a_connecter",
+      "miseAJour": null,
+      "raison": "Base locale de la Data (4,94 M fiches), publication soumise à la licence ODbL."
+    },
+    {
+      "cle": "japon_caa_mext",
+      "nom": "Japon CAA / MEXT",
+      "statut": "a_connecter",
+      "miseAJour": null,
+      "raison": "Base locale de la Data, droits de republication à vérifier."
+    },
+    {
+      "cle": "reseaux_sociaux",
+      "nom": "TikTok / Instagram",
+      "statut": "indisponible",
+      "miseAJour": null,
+      "raison": "Pas de données historiques réutilisables à 0 € (issue #133)."
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "calculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": []
+  }
+}

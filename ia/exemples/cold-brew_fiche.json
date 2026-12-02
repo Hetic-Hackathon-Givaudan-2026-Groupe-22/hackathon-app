@@ -1,0 +1,319 @@
+{
+  "slug": "cold-brew",
+  "disponible": true,
+  "nom": "Cold brew",
+  "famille": "gourmand",
+  "statut": "a_trancher",
+  "pourquoi": "Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.",
+  "origine": {
+    "pays": "AE",
+    "nomPays": "Émirats arabes unis",
+    "ville": null
+  },
+  "destinations": [
+    {
+      "pays": "US",
+      "nomPays": "États-Unis",
+      "ville": null
+    },
+    {
+      "pays": "JP",
+      "nomPays": "Japon",
+      "ville": null
+    },
+    {
+      "pays": "FR",
+      "nomPays": "France",
+      "ville": null
+    },
+    {
+      "pays": "KR",
+      "nomPays": "Corée du Sud",
+      "ville": null
+    }
+  ],
+  "prochains": [],
+  "dureeMois": 74,
+  "nbPays": 5,
+  "notes": null,
+  "matieres": null,
+  "score": 66,
+  "miseAJour": "2026-10-31",
+  "demo": false,
+  "manquants": [
+    {
+      "champ": "famille",
+      "raison": "Famille proposée par la Data, à valider par Product."
+    },
+    {
+      "champ": "notes",
+      "raison": "À fournir par Product (catalogue olfactif)."
+    },
+    {
+      "champ": "matieres",
+      "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+    },
+    {
+      "champ": "prochains",
+      "raison": "Les 5 marchés suivis (FR, US, JP, KR, AE) ont déjà un signal ; aucune donnée au-delà de ces 5 pays."
+    },
+    {
+      "champ": "origine.ville",
+      "raison": "Google Trends est collecté par pays, pas par ville."
+    }
+  ],
+  "description": "Recherchée dans 5 pays sur 5 depuis 2020-08 ; le modèle M2 V4.3 (expérimental) la classe « tendance », profil « intérêt récent soutenu ». Données au 2026-10-31.",
+  "signaux": [
+    {
+      "libelle": "Indice de recherche (octobre 2026)",
+      "valeur": 19.0,
+      "unite": "indice 0-100 (relatif au pays)",
+      "pays": "AE",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Évolution sur 12 mois",
+      "valeur": 1.0,
+      "unite": "points d'indice",
+      "pays": "AE",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Indice de recherche (octobre 2026)",
+      "valeur": 7.0,
+      "unite": "indice 0-100 (relatif au pays)",
+      "pays": "FR",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Évolution sur 12 mois",
+      "valeur": 0.0,
+      "unite": "points d'indice",
+      "pays": "FR",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Indice de recherche (octobre 2026)",
+      "valeur": 26.0,
+      "unite": "indice 0-100 (relatif au pays)",
+      "pays": "JP",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Évolution sur 12 mois",
+      "valeur": 5.0,
+      "unite": "points d'indice",
+      "pays": "JP",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Indice de recherche (octobre 2026)",
+      "valeur": 2.0,
+      "unite": "indice 0-100 (relatif au pays)",
+      "pays": "KR",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Évolution sur 12 mois",
+      "valeur": -1.0,
+      "unite": "points d'indice",
+      "pays": "KR",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Indice de recherche (octobre 2026)",
+      "valeur": 50.0,
+      "unite": "indice 0-100 (relatif au pays)",
+      "pays": "US",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Évolution sur 12 mois",
+      "valeur": 5.0,
+      "unite": "points d'indice",
+      "pays": "US",
+      "source": {
+        "titre": "Intérêt de recherche « cold brew », 5 pays, 2019-01 → 2026-10",
+        "editeur": "Google Trends",
+        "date": "12/11/2026",
+        "url": "https://trends.google.com/trends/explore?q=cold brew",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Premier signal de hausse (M4)",
+      "valeur": "2020-08",
+      "unite": "mois",
+      "pays": "AE",
+      "source": {
+        "titre": "Chronologie des premiers signaux (M4 v0.1)",
+        "editeur": "Équipe G22 — sillage-ml",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Premier signal de hausse (M4)",
+      "valeur": "2020-08",
+      "unite": "mois",
+      "pays": "US",
+      "source": {
+        "titre": "Chronologie des premiers signaux (M4 v0.1)",
+        "editeur": "Équipe G22 — sillage-ml",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Premier signal de hausse (M4)",
+      "valeur": "2021-05",
+      "unite": "mois",
+      "pays": "JP",
+      "source": {
+        "titre": "Chronologie des premiers signaux (M4 v0.1)",
+        "editeur": "Équipe G22 — sillage-ml",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Premier signal de hausse (M4)",
+      "valeur": "2022-07",
+      "unite": "mois",
+      "pays": "FR",
+      "source": {
+        "titre": "Chronologie des premiers signaux (M4 v0.1)",
+        "editeur": "Équipe G22 — sillage-ml",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Premier signal de hausse (M4)",
+      "valeur": "2026-01",
+      "unite": "mois",
+      "pays": "KR",
+      "source": {
+        "titre": "Chronologie des premiers signaux (M4 v0.1)",
+        "editeur": "Équipe G22 — sillage-ml",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+        "verifiee": true
+      },
+      "demo": false
+    },
+    {
+      "libelle": "Score d'orientation M2 V4.3 (non calibré, pas une probabilité)",
+      "valeur": 66,
+      "unite": "/100",
+      "pays": null,
+      "source": {
+        "titre": "M2 V4.3 – accord avec les 30 cas historiques (non indépendant)",
+        "editeur": "Équipe G22 — sillage-ia",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv",
+        "verifiee": true
+      },
+      "demo": true
+    },
+    {
+      "libelle": "Profil temporel M2 V4.3",
+      "valeur": "intérêt récent soutenu",
+      "unite": "profil",
+      "pays": null,
+      "source": {
+        "titre": "M2 V4.3 – accord avec les 30 cas historiques (non indépendant)",
+        "editeur": "Équipe G22 — sillage-ia",
+        "date": "12/11/2026",
+        "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv",
+        "verifiee": true
+      },
+      "demo": true
+    }
+  ],
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": [],
+    "tendance": "cold-brew"
+  }
+}
