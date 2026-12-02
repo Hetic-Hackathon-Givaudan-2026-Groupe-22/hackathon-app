@@ -92,6 +92,20 @@ describe('demandeParDefaut', () => {
 });
 
 describe('AnalyseSillage', () => {
+  it('sans service mais cache actif : la copie des réponses Data', async () => {
+    process.env.ANALYSE_CACHE = 'actif';
+    try {
+      const s = new AnalyseSillage(
+        base({ mode: 'reel' }).db,
+        null,
+        new AnalyseSimulee(),
+      );
+      expect(provenance(await s.analyser(demande()))).toBe('copie');
+    } finally {
+      delete process.env.ANALYSE_CACHE;
+    }
+  });
+
   it('sans service, rend une analyse simulée', async () => {
     const s = new AnalyseSillage(base().db, null, new AnalyseSimulee());
     const r = await s.analyser(demande());

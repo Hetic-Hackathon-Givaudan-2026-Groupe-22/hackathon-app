@@ -31,6 +31,10 @@ export function clientDepuisEnv(
   });
 }
 
+export function cacheActif(env: NodeJS.ProcessEnv = process.env): boolean {
+  return env.ANALYSE_CACHE === 'actif';
+}
+
 // Le précalcul et la copie ne valent que pour la demande par défaut :
 // un rejeu sur 6 mois citerait sinon des chiffres sur 24 mois
 export function demandeParDefaut(d: DemandeAnalyse): boolean {
@@ -60,7 +64,9 @@ export class AnalyseSillage implements AnalyseProvider {
   ) {}
 
   async analyser(d: DemandeAnalyse): Promise<Resolution> {
-    if (!this.client) return this.simulee(d);
+    // Sans service Data : le cache des réponses déjà reçues en production
+    // (ANALYSE_CACHE=actif, ADR 0019), sinon le simulateur
+    if (!this.client) return cacheActif() ? this.horsLigne(d) : this.simulee(d);
     const { tendance } = d;
     const parDefaut = demandeParDefaut(d);
 
