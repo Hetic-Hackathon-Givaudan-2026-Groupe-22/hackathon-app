@@ -1,0 +1,9 @@
+db/data/
+node_modules/
+api/.env
+dist/
+kit
+.env
+*.tsbuildinfo
+.next/
+next-env.d.ts

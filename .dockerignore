@@ -1,0 +1,13 @@
+# Rien de local ni de secret dans l'image de production (ADR 0019)
+.git
+**/.env
+**/.env.*
+**/node_modules
+**/dist
+**/.next
+db/data
+kit
+floorplan
+CLAUDE.local.md
+.devcontainer
+**/*.log

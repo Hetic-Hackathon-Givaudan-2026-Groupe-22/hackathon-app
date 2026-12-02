@@ -1,0 +1,27 @@
+# Service Render de Sillage (ADR 0019) : construit depuis le Dockerfile, à chaque
+# push sur main. Offre gratuite : 512 Mo, veille après 15 min sans visite.
+services:
+  - type: web
+    name: sillage
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Adresse de la base Neon, avec ?sslmode=require : à saisir dans la console
+      - key: DATABASE_URL
+        sync: false
+      # Analyses : cache des réponses précalculées du service Data
+      - key: ANALYSE_CACHE
+        value: actif
+      # Service Data en direct, facultatif (URL ngrok communiquée par la Data)
+      - key: DATA_URL
+        sync: false
+      # Le site est servi en HTTPS : cookie de session réservé à HTTPS
+      - key: COOKIE_SECURE
+        value: 'true'
+      - key: PORT
+        value: '8080'
