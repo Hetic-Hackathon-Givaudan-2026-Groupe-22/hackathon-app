@@ -42,6 +42,13 @@ export const modificationSchema = z.object({
   justification: z.string().trim().min(10).max(500),
 });
 
+// Corps de POST /api/analyses/:id/verdict/decision (US-70, US-75) : la raison
+// est facultative (puces « Qu'est-ce qui vous a convaincu »)
+export const decisionSchema = z.object({
+  decision: z.enum(['suivre', 'surveiller', 'ignorer']),
+  justification: z.string().trim().max(500).optional(),
+});
+
 @Controller('analyses')
 export class AnalysesController {
   constructor(private readonly analyses: AnalysesService) {}
@@ -96,5 +103,18 @@ export class AnalysesController {
     @Utilisateur() utilisateur: UtilisateurPublic,
   ) {
     return this.analyses.modifier(id, body, utilisateur.nom, utilisateur.id);
+  }
+
+  // POST /api/analyses/:id/verdict/decision : Suivre, Surveiller ou Ne pas
+  // suivre ; « Surveiller » peut ensuite passer à « Suivre » (US-70)
+  @Post(':id/verdict/decision')
+  @HttpCode(200)
+  @UseGuards(SessionGuard)
+  decider(
+    @Param('id', { schema: idSchema }) id: number,
+    @Body({ schema: decisionSchema }) body: z.infer<typeof decisionSchema>,
+    @Utilisateur() utilisateur: UtilisateurPublic,
+  ) {
+    return this.analyses.decider(id, body, utilisateur.nom, utilisateur.id);
   }
 }

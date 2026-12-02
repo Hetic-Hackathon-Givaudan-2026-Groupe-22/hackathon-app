@@ -177,6 +177,8 @@ export const verdicts = pgTable('verdicts', {
   // propose | valide | modifie (US-25, US-26)
   statut: text('statut').notNull().default('propose'),
   final: text('final'),
+  // suivre | surveiller | ignorer (maquette finale, US-70) ; null avant elle
+  decision: text('decision'),
   justification: text('justification'),
   decidePar: text('decide_par'),
   // Compte qui a décidé (historique, US-30)

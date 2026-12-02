@@ -302,6 +302,7 @@ export class AnalysesService {
         reserve: verdict.reserve,
         statut: verdict.statut,
         final: verdict.final,
+        decision: verdict.decision,
         justification: verdict.justification,
         decidePar: verdict.decidePar,
         decideLe: verdict.decideLe?.toISOString() ?? null,
@@ -366,6 +367,51 @@ export class AnalysesService {
     return this.obtenir(id);
   }
 
+  // US-70 : la décision de la maquette finale. Le contrat Data ne propose que
+  // buzz (Ne pas suivre) ou durable (Suivre) ; « Surveiller » n'est jamais
+  // proposé. Une tendance surveillée peut ensuite passer à « Suivre ».
+  async decider(
+    id: number,
+    choix: {
+      decision: 'suivre' | 'surveiller' | 'ignorer';
+      justification?: string;
+    },
+    decidePar: string,
+    decideParId?: number,
+  ) {
+    const analyse = await this.lire(id);
+    if (analyse.statut !== 'terminee' || !('verdict' in analyse)) {
+      throw new ConflictException(
+        'Analyse en cours : verdict pas encore proposé',
+      );
+    }
+    const v = analyse.verdict;
+    const passeASuivre =
+      v.decision === 'surveiller' && choix.decision === 'suivre';
+    if (v.statut !== 'propose' && !passeASuivre) {
+      throw new ConflictException('Verdict déjà décidé');
+    }
+    const proposee = v.propose === 'durable' ? 'suivre' : 'ignorer';
+    await this.db
+      .update(verdicts)
+      .set({
+        statut: choix.decision === proposee ? 'valide' : 'modifie',
+        decision: choix.decision,
+        final:
+          choix.decision === 'suivre'
+            ? 'durable'
+            : choix.decision === 'ignorer'
+              ? 'buzz'
+              : null,
+        justification: choix.justification || null,
+        decidePar,
+        decideParId,
+        decideLe: new Date(),
+      })
+      .where(eq(verdicts.analyseId, id));
+    return this.obtenir(id);
+  }
+
   // US-22 : toutes les analyses d'une tendance, la plus récente d'abord ;
   // rejouer en crée une nouvelle, l'ancienne n'est jamais écrasée
   async historique(slug: string) {
@@ -415,6 +461,7 @@ export class AnalysesService {
         nom: tendances.nom,
         propose: verdicts.propose,
         final: verdicts.final,
+        decision: verdicts.decision,
         statut: verdicts.statut,
         score: verdicts.score,
         justification: verdicts.justification,
@@ -431,6 +478,7 @@ export class AnalysesService {
       tendance: { slug: l.slug, nom: l.nom },
       propose: l.propose,
       retenu: l.statut === 'modifie' && l.final ? l.final : l.propose,
+      decision: l.decision,
       statut: l.statut,
       score: l.score,
       justification: l.justification,
