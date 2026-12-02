@@ -193,7 +193,11 @@ export const utilisateurs = pgTable('utilisateurs', {
   nom: text('nom').notNull(),
   // scrypt$<sel>$<empreinte>, jamais le mot de passe en clair
   motDePasse: text('mot_de_passe').notNull(),
+  // Poste, division et région du profil (US-05, US-51) : ils servent à
+  // prioriser les tendances
   metier: text('metier'),
+  division: text('division'),
+  region: text('region'),
   // fr | en (US-07)
   langue: text('langue').notNull().default('fr'),
   creeLe: timestamp('cree_le', { withTimezone: true }).notNull().defaultNow(),

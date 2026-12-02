@@ -55,6 +55,7 @@ export function BarreTendance({
   return (
     <div
       className="trendbar gutter"
+      id="trendBar"
       style={{ '--tc': tc } as React.CSSProperties}
       onClick={(e) => {
         if (!(e.target as HTMLElement).closest('a,button')) changer();

@@ -2,8 +2,11 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
-import { useEffect, useRef } from 'react';
-import { initiales, pagePublique, useSession } from '@/lib/session';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { presentation } from '@/lib/profil';
+import { pagePublique, useSession } from '@/lib/session';
+import { ClocheAlertes } from './cloche-alertes';
+import { ProfilModal } from './profil-modal';
 import { Comete } from './logo';
 import { ChoixLangue } from './choix-langue';
 import { NavEtapes } from './nav-etapes';
@@ -16,10 +19,12 @@ export const EVENEMENT_VISITE = 'sillage:visite';
 // personne non connectée (US-03).
 export function EnTete() {
   const t = useTranslations();
-  const { utilisateur, pret, deconnecter } = useSession();
+  const { utilisateur, pret } = useSession();
   const chemin = usePathname();
   const router = useRouter();
   const plus = useRef<HTMLDetailsElement>(null);
+  const [profil, setProfil] = useState(false);
+  const fermerProfil = useCallback(() => setProfil(false), []);
 
   useEffect(() => {
     if (pret && !utilisateur && !pagePublique(chemin)) router.replace('/');
@@ -59,7 +64,8 @@ export function EnTete() {
     };
   }, []);
 
-  if (!utilisateur) return null;
+  // Comme la maquette : pas de barre pendant l'onboarding
+  if (!utilisateur || chemin === '/onboarding') return null;
 
   return (
     <header className="top gutter">
@@ -104,32 +110,39 @@ export function EnTete() {
               </svg>
               {t('visite_guidee')}
             </button>
-            <Link href="/historique" className="srcnav">
-              {t('historique')}
-            </Link>
+            <ClocheAlertes
+              avantOuvrir={() => {
+                if (plus.current) plus.current.open = false;
+              }}
+            />
             <ChoixLangue />
-            <Link href="/profil" className="prof" title={t('mon_profil')}>
-              <span className="av" aria-hidden="true">
-                {initiales(utilisateur.nom)}
-              </span>
-              <span className="who">
-                {utilisateur.nom}
-                {utilisateur.metier ? ` · ${utilisateur.metier}` : ''}
-              </span>
-            </Link>
             <button
-              className="btn sm ghost"
+              className="prof"
+              id="profBtn"
               type="button"
-              onClick={async () => {
-                await deconnecter();
-                router.replace('/');
+              title={t('mon_profil')}
+              aria-label={t('mon_profil')}
+              onClick={() => {
+                if (plus.current) plus.current.open = false;
+                setProfil(true);
               }}
             >
-              {t('se_deconnecter')}
+              <span className="av" id="avI" aria-hidden="true">
+                {(utilisateur.nom.trim()[0] ?? 'C').toUpperCase()}
+              </span>
+              <span className="who" id="whoT">
+                {presentation(utilisateur)}
+              </span>
             </button>
           </div>
         </details>
       </div>
+      {profil && (
+        <ProfilModal
+          onFermer={fermerProfil}
+          onVisite={() => window.dispatchEvent(new Event(EVENEMENT_VISITE))}
+        />
+      )}
     </header>
   );
 }

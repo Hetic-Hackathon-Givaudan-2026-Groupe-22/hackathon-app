@@ -16,6 +16,8 @@ export type UtilisateurPublic = {
   email: string;
   nom: string;
   metier: string | null;
+  division: string | null;
+  region: string | null;
   langue: string;
 };
 
@@ -33,6 +35,8 @@ export function publier(
     email: u.email,
     nom: u.nom,
     metier: u.metier,
+    division: u.division,
+    region: u.region,
     langue: u.langue,
   };
 }

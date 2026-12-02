@@ -12,16 +12,20 @@ import { z } from 'zod';
 import type { UtilisateurPublic } from '../auth/auth.service.js';
 import { SessionGuard, Utilisateur } from '../auth/session.guard.js';
 import { AnalysesService } from '../analyses/analyses.service.js';
-import { CompteService, METIERS } from './compte.service.js';
+import { CompteService, DIVISIONS, REGIONS } from './compte.service.js';
 
-// Corps de PATCH /api/moi (US-05), validé par Zod (ADR 0008)
+// Corps de PATCH /api/moi (US-05, US-51), validé par Zod (ADR 0008)
 export const profilSchema = z
   .object({
-    metier: z.enum(METIERS).optional(),
+    nom: z.string().trim().min(1).max(80).optional(),
+    // Poste, saisi librement comme dans la maquette
+    metier: z.string().trim().min(1).max(60).optional(),
+    division: z.enum(DIVISIONS).optional(),
+    region: z.enum(REGIONS).optional(),
     // US-07 : langue de l'interface, gardée à la reconnexion
     langue: z.enum(['fr', 'en']).optional(),
   })
-  .refine((p) => p.metier !== undefined || p.langue !== undefined, {
+  .refine((p) => Object.values(p).some((v) => v !== undefined), {
     message: 'Rien à modifier',
   });
 

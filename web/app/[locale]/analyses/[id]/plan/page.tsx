@@ -1,8 +1,9 @@
+import { titreOnglet } from '@/lib/titre';
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 import { PlanAction } from './plan-action';
 
-export const metadata = { title: "Plan d'action · Sillage" };
+export const generateMetadata = titreOnglet('onglet_plan');
 
 async function Plan({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;

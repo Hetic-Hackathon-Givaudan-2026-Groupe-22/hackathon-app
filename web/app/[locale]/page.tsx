@@ -1,8 +1,11 @@
+import { titreOnglet } from '@/lib/titre';
 import { useTranslations } from 'next-intl';
 import { ChoixLangue } from './choix-langue';
 import { IntroGo } from './intro-go';
 import { Comete } from './logo';
 import { PoudreOuverture } from './poudre-ouverture';
+
+export const generateMetadata = titreOnglet('onglet_accueil');
 
 // Ouverture du design Sillage : plein écran, poudre animée, accès au compte
 export default function Accueil() {

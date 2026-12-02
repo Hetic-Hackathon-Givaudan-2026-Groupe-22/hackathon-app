@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from '@/i18n/navigation';
 import { useTd } from '@/lib/traduction';
 import { apiGet, apiPost, type TendanceResume } from '@/lib/api';
@@ -25,6 +25,23 @@ const couleur = (x: TendanceResume) =>
 // Page Tendances de la maquette finale : les 3 tendances à regarder d'abord
 // (US-40), les autres côte à côte dans un tableau triable (US-41), le globe
 // qui montre le trajet de la tendance survolée, sur le catalogue Data (ADR 0017)
+// Toast d'accueil après l'onboarding (maquette : « Bienvenue, Constance… »)
+function ToastBienvenue() {
+  const t = useTranslations();
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const prenom = sessionStorage.getItem('sillage-bienvenue');
+    const el = ref.current;
+    if (!prenom || !el) return;
+    sessionStorage.removeItem('sillage-bienvenue');
+    el.textContent = t('ob_bienvenue', { prenom });
+    el.classList.add('on');
+    const id = setTimeout(() => el.classList.remove('on'), 3400);
+    return () => clearTimeout(id);
+  }, [t]);
+  return <div className="toast" role="status" ref={ref} />;
+}
+
 export function VueSillages() {
   const t = useTranslations();
   const td = useTd();
@@ -189,6 +206,7 @@ export function VueSillages() {
             <h3>{t('tn_cote_a_cote', { n: toutes.length })}</h3>
             <form
               className="search"
+              id="searchForm"
               role="search"
               onSubmit={(e) => {
                 e.preventDefault();
@@ -336,6 +354,7 @@ export function VueSillages() {
           </GlobeSillages>
         </div>
       </div>
+      <ToastBienvenue />
     </section>
   );
 }
