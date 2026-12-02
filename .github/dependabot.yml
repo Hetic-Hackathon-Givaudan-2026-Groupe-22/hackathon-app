@@ -1,0 +1,22 @@
+# Mises à jour proposées chaque semaine, en PR vers develop (ADR 0018).
+# Elles passent par les mêmes contrôles que toute PR : qualite, audit, secrets, CodeQL.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      outils-de-dev:
+        dependency-type: development
+        update-types: [minor, patch]
+      production:
+        dependency-type: production
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly

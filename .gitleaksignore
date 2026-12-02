@@ -1,0 +1,4 @@
+# Faux positifs de Gitleaks, un par ligne (empreinte commit:fichier:règle:ligne).
+# Jeton d'exemple du badge CircleCI dans le README généré par la CLI NestJS (api/README.md, retiré depuis) : pas un secret.
+f4caaf6eb355893b18331f1c6a02c22a25d40d5f:api/README.md:generic-api-key:5
+fd54e28e550326251670c3299f11e2c1685a2a6f:api/README.md:generic-api-key:5
