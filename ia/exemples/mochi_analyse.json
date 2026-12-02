@@ -1,0 +1,202 @@
+{
+  "mode": "reel",
+  "marche": "FR, US, JP, KR, AE",
+  "periode": "2019-01 → 2026-10",
+  "messages": [
+    {
+      "tour": 1,
+      "agent": "Veilleur",
+      "repondA": null,
+      "relation": null,
+      "contenu": "Le sujet est recherché dans 5 pays sur 5. En octobre 2026, l'indice de chaque pays est entre 26 % (France) et 83 % (Japon) de son propre maximum.",
+      "statut": "etabli",
+      "position": 90,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « mochi », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=mochi",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 2,
+      "agent": "Sceptique",
+      "repondA": 1,
+      "relation": "nuance",
+      "contenu": "Sur 12 mois, l'indice progresse dans 2 pays : France (22 → 26), Corée du Sud (21 → 29) ; il recule au Japon (87 → 83) ; il stagne dans 2 pays : Émirats arabes unis (66 → 67), États-Unis (60 → 59).",
+      "statut": "ouvert",
+      "position": 70,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « mochi », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=mochi",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 3,
+      "agent": "Historien",
+      "repondA": 2,
+      "relation": "nuance",
+      "contenu": "La diffusion a été progressive : États-Unis (mars 2021), France (avril 2021), Japon (décembre 2022) puis Corée du Sud (décembre 2025), soit 57 mois d'étalement. C'est le profil des tendances qui s'installent pays après pays.",
+      "statut": "etabli",
+      "position": 80,
+      "sources": [
+        {
+          "titre": "Chronologie des premiers signaux par pays (M4 v0.1, cross_market_lags.csv)",
+          "editeur": "Équipe G22 — sillage-ml",
+          "date": "12/11/2026",
+          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+          "verifiee": true
+        },
+        {
+          "titre": "Intérêt de recherche « mochi », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=mochi",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 4,
+      "agent": "Acheteur",
+      "repondA": 3,
+      "relation": "repond",
+      "contenu": "Aucune série de prix publique n'a été identifiée pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+      "statut": "ouvert",
+      "position": 50,
+      "sources": []
+    },
+    {
+      "tour": 5,
+      "agent": "Sceptique",
+      "repondA": 4,
+      "relation": "objecte",
+      "contenu": "Le maximum est très récent aux Émirats arabes unis (février 2026) ; au Japon (mai 2026) ; en Corée du Sud (février 2026) : il faudra vérifier dans les prochains mois que l'intérêt se maintient après ce pic.",
+      "statut": "conteste",
+      "position": 60,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « mochi », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=mochi",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 6,
+      "agent": "Veilleur",
+      "repondA": 5,
+      "relation": "repond",
+      "contenu": "L'intérêt reste mesurable dans 5 pays sur 5 depuis mars 2021 : c'est la durée qui distingue une tendance d'un buzz.",
+      "statut": "etabli",
+      "position": 80,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « mochi », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=mochi",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 7,
+      "agent": "Stratège",
+      "repondA": 6,
+      "relation": "repond",
+      "contenu": "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : persistance observée ; score d'orientation 76/100, non calibré, ce n'est pas une probabilité). Statut du modèle : ambiguïté détectée, revue nécessaire. Limite : modèle expérimental, sans précision mesurable sur de vrais concepts.",
+      "statut": "etabli",
+      "position": 76,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « mochi », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=mochi",
+          "verifiee": true
+        }
+      ]
+    }
+  ],
+  "chaine": {
+    "notes": [],
+    "matieres": [],
+    "prix": [
+      {
+        "nom": "Mochi",
+        "detail": "Pas de série de prix publique identifiée",
+        "source": "Spike #14",
+        "id": "prix-mochi-1",
+        "liens": [],
+        "origine": null,
+        "valeurDebut": null,
+        "valeurFin": null,
+        "unite": null,
+        "variationPct": null,
+        "periode": null,
+        "demo": false
+      }
+    ],
+    "manquants": [
+      {
+        "champ": "notes",
+        "raison": "À fournir par Product."
+      },
+      {
+        "champ": "matieres",
+        "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+      },
+      {
+        "champ": "substituts",
+        "raison": "Aucun substitut sourcé : non fourni plutôt qu'inventé."
+      }
+    ]
+  },
+  "verdict": {
+    "propose": "durable",
+    "score": 76,
+    "fiabilite": "faible",
+    "explicationFiabilite": "Profil « persistance observée », statut « ambiguïté détectée, revue nécessaire ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas synthétiques, précision non mesurable sur de vrais concepts).",
+    "raisons": [
+      {
+        "texte": "Modèle M2 V4.3 : « tendance », profil persistance observée, score d'orientation 76/100 (non calibré).",
+        "messageTour": 7
+      },
+      {
+        "texte": "Diffusion sur 57 mois : premier signal aux États-Unis (2021-03), dernier en Corée du Sud (2025-12) (M4).",
+        "messageTour": 3
+      },
+      {
+        "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+        "messageTour": 4
+      }
+    ],
+    "reserve": "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts. Le modèle signale une ambiguïté : revue humaine nécessaire. Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+  },
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": [
+      "m5_non_utilise_textes_par_gabarits"
+    ],
+    "tendance": "mochi"
+  }
+}
