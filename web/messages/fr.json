@@ -123,7 +123,7 @@
   "decisions": "décisions",
   "demo": "démo",
   "demo_donnees_fictives": "Démo · réponses IA pré-calculées",
-  "demonstration_les_analyses_sont_simulees_par_l_a": "Démonstration : les analyses sont simulées par l'API, le service Data n'est pas encore branché.",
+  "demonstration_les_analyses_sont_simulees_par_l_a": "Démonstration : les analyses sont les réponses pré-calculées par les modèles de la Data ; une tendance hors démo est simulée, et l'écran le dit.",
   "depart": "Départ",
   "depuis": "Depuis",
   "depuis_2": "· depuis",

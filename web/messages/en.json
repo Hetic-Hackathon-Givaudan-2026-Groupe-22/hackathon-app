@@ -123,7 +123,7 @@
   "decisions": "decisions",
   "demo": "demo",
   "demo_donnees_fictives": "Demo · pre-computed AI answers",
-  "demonstration_les_analyses_sont_simulees_par_l_a": "Demo: analyses are simulated by the API, the Data service is not connected yet.",
+  "demonstration_les_analyses_sont_simulees_par_l_a": "Demo: analyses are answers pre-computed by the Data team's models; a trend outside the demo is simulated, and the screen says so.",
   "depart": "Departure",
   "depuis": "Since",
   "depuis_2": "· since",
