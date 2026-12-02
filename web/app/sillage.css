@@ -7026,3 +7026,17 @@ a.prof {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Plan d'action : destinataires de l'alerte et canal choisi (API US-29) */
+#pdest {
+  width: 100%;
+  font: inherit;
+  border: 1px solid #4c4f57;
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #2b2d31;
+  color: var(--ink);
+}
+.chx[aria-checked='true'] {
+  border-color: var(--gold);
+}

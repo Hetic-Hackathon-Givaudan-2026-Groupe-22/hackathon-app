@@ -14,10 +14,8 @@ export default function PagePlan({
 }: PageProps<'/[locale]/analyses/[id]/plan'>) {
   const t = useTranslations();
   return (
-    <section className="view narrow" style={{ maxWidth: 1260 }}>
-      <Suspense fallback={<p className="note">{t('chargement')}</p>}>
-        <Plan params={params} />
-      </Suspense>
-    </section>
+    <Suspense fallback={<p className="note">{t('chargement')}</p>}>
+      <Plan params={params} />
+    </Suspense>
   );
 }
