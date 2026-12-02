@@ -5,6 +5,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { SessionProvider } from '@/lib/session';
 import { EnTete, Garde } from './en-tete';
+import { TiroirSource } from './tiroir-source';
 import '../globals.css';
 
 const figtree = Figtree({
@@ -36,10 +37,12 @@ export default async function RootLayout({
       <body>
         <NextIntlClientProvider>
           <SessionProvider>
-            <EnTete />
-            <main className="gutter">
-              <Garde>{children}</Garde>
-            </main>
+            <TiroirSource>
+              <EnTete />
+              <main className="gutter">
+                <Garde>{children}</Garde>
+              </main>
+            </TiroirSource>
           </SessionProvider>
         </NextIntlClientProvider>
       </body>

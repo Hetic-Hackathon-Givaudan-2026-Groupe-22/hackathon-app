@@ -140,7 +140,13 @@ export function GlobeSillages({
       R = Math.min(W, H) * 0.41;
       cx = W / 2;
       cy = H / 2 + 4;
-      P = new Poudre(xp, tp.w, tp.h, { clear: true, max: 3800 });
+      P = new Poudre(xp, tp.w, tp.h, {
+        clear: true,
+        max: 900,
+        rmax: 1.1,
+        rmin: 0.4,
+        decay: 0.95,
+      });
     };
 
     // Trace le grand cercle de A vers B jusqu'à la fraction fin, en arc
