@@ -11,7 +11,7 @@ import { formatChrono, formatDateHeure } from '@/lib/format';
 import { premierePhrase, sourcesIndependantes } from '@/lib/regle';
 import { useTd } from '@/lib/traduction';
 import { FIABILITE } from '@/lib/verdict';
-import { Flacon } from './flacon';
+import { RobotAgent } from './robot-agent';
 import {
   OUVRE_DETAIL,
   PanneauDetail,
@@ -193,13 +193,7 @@ export function VueAgents({
               }}
             >
               <div className="h">
-                <span className="agbot">
-                  <Flacon
-                    teinte={c.teinte}
-                    id={`c-${i}`}
-                    chef={c.nom === 'Stratège'}
-                  />
-                </span>
+                <RobotAgent nom={c.nom} teinte={c.teinte} />
                 <div className="nm">
                   <b>
                     {i + 1}. {c.nom}

@@ -7,7 +7,7 @@ import type { CarteAgent, Chiffre } from '@/lib/cartes-agents';
 import { formatDate } from '@/lib/format';
 import { STATUT_MESSAGE } from '@/lib/message';
 import { useTd } from '@/lib/traduction';
-import { Flacon } from './flacon';
+import { RobotAgent } from './robot-agent';
 
 // Ce que le panneau montre : un agent, placé sur un chiffre ou un message
 export type CibleDetail = {
@@ -123,6 +123,15 @@ export function PanneauDetail({
     );
 
   const aller = (k: number) => onCible({ agent: cartes[k].nom });
+  // Clé des textes de l'agent (« Son travail » de la maquette)
+  const cle = carte.nom
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const texte = (k: 'recu' | 'fait' | 'passe') => {
+    const id = `agt_${cle}_${k}` as 'agt_veilleur_recu';
+    return t.has(id) ? t(id) : null;
+  };
 
   return (
     <div className="modal" id="agModal">
@@ -166,13 +175,12 @@ export function PanneauDetail({
               <b>{carte.nom}</b>
               <span>{td(carte.role)}</span>
             </div>
-            <span id="c-solo">
-              <Flacon
-                teinte={carte.teinte}
-                id={`p-${i}`}
-                chef={carte.nom === 'Stratège'}
-              />
-            </span>
+            <RobotAgent nom={carte.nom} teinte={carte.teinte} solo />
+            <div className="notes" style={{ display: 'block' }}>
+              <span>♪</span>
+              <span>✦</span>
+              <span>♫</span>
+            </div>
             <div className="mood">{t('ag_passe_dossier')}</div>
           </div>
           <div className="agp-body" ref={corps}>
@@ -217,6 +225,26 @@ export function PanneauDetail({
               </div>
             ) : (
               <>
+                {texte('fait') && (
+                  <div className="agp-sec">
+                    <span className="eyebrow">{t('ag_flux')}</span>
+                    <div className="agp-flow">
+                      <div>
+                        <b>
+                          {i > 0
+                            ? t('ag_recu_de', { nom: cartes[i - 1].nom })
+                            : t('ag_recu_depart')}
+                        </b>
+                        {texte('recu')}
+                      </div>
+                      <i aria-hidden="true">→</i>
+                      <div>
+                        <b>{t('ag_ce_quil_fait')}</b>
+                        {texte('fait')}
+                      </div>
+                    </div>
+                  </div>
+                )}
                 <div className="agp-sec">
                   <span className="eyebrow">{t('ag_ses_chiffres')}</span>
                   {[carte.principal, ...carte.secondaires].map((c, k) => {
@@ -238,7 +266,7 @@ export function PanneauDetail({
                   })}
                 </div>
                 <div className="agp-sec">
-                  <span className="eyebrow">{t('ag_son_travail')}</span>
+                  <span className="eyebrow">{t('ag_messages')}</span>
                   {carte.messages.length === 0 && (
                     <p className="note">{td('À venir')}</p>
                   )}
@@ -285,6 +313,9 @@ export function PanneauDetail({
                   <div className="agp-sec">
                     <span className="eyebrow">{t('ag_sa_conclusion')}</span>
                     <div className="agp-concl">{carte.conclusion}</div>
+                    {texte('passe') && (
+                      <span className="agp-hand">{texte('passe')}</span>
+                    )}
                   </div>
                 )}
                 <span className="note">{t('genere_par_ia')}</span>
