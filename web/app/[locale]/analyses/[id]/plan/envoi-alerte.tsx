@@ -39,7 +39,7 @@ export function EnvoiAlerte({
 }) {
   const td = useTd();
   const t = useTranslations();
-  const [canal, setCanal] = useState<Canal>('email');
+  const [canal, setCanal] = useState<Canal>('teams');
   const [saisie, setSaisie] = useState('');
   const a0 = equipe.actions[0];
   const [message, setMessage] = useState(() =>
@@ -53,7 +53,9 @@ export function EnvoiAlerte({
   );
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const destinataires = listeDestinataires(saisie);
+  // Teams et Slack : le destinataire du pôle ; l'e-mail demande des adresses
+  const destinataires =
+    canal === 'email' ? listeDestinataires(saisie) : [equipe.destinataire];
   const nomCanal = td(CANAUX.find((c) => c.cle === canal)!.nom);
 
   async function envoyer() {
@@ -98,15 +100,19 @@ export function EnvoiAlerte({
           </button>
         ))}
       </div>
-      <label className="eyebrow" htmlFor="pdest">
-        {t('destinataires')}
-      </label>
-      <input
-        id="pdest"
-        value={saisie}
-        onChange={(e) => setSaisie(e.target.value)}
-        placeholder={td(CANAUX.find((c) => c.cle === canal)!.aide)}
-      />
+      {canal === 'email' && (
+        <>
+          <label className="eyebrow" htmlFor="pdest">
+            {t('destinataires')}
+          </label>
+          <input
+            id="pdest"
+            value={saisie}
+            onChange={(e) => setSaisie(e.target.value)}
+            placeholder={td(CANAUX.find((c) => c.cle === canal)!.aide)}
+          />
+        </>
+      )}
       <label className="eyebrow" htmlFor="pmsg">
         {t('plan_message')}
       </label>

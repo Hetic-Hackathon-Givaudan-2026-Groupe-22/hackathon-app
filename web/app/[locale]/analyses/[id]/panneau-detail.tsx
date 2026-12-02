@@ -232,7 +232,12 @@ export function PanneauDetail({
                       <div>
                         <b>
                           {i > 0
-                            ? t('ag_recu_de', { nom: cartes[i - 1].nom })
+                            ? t('ag_recu_de', {
+                                nom: cartes[i - 1].nom,
+                                voyelle: /^[AEIOUHÉ]/.test(cartes[i - 1].nom)
+                                  ? 'oui'
+                                  : 'non',
+                              })
                             : t('ag_recu_depart')}
                         </b>
                         {texte('recu')}

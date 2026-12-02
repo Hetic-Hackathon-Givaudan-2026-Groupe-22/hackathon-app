@@ -565,12 +565,14 @@ export function VueVerdict({
 
       {!prise && (
         <div id="whyBox" className="whyb">
-          <label htmlFor="why">{t(`vd_why_${choix}` as const)}</label>
-          <span className="note">
+          <label htmlFor="why" id="whyL">
+            {t(`vd_why_${choix}` as const)}
+          </label>
+          <span className="note" id="whyN">
             {t(`vd_why_${choix}_note` as const)}
             {choix !== proposee ? ` ${t('vd_why_desaccord')}` : ''}
           </span>
-          <div className="wchips">
+          <div className="wchips" id="wChips">
             {PUCES[choix].map((p) => (
               <button
                 key={p}

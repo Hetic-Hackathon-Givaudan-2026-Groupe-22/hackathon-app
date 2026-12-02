@@ -56,6 +56,7 @@ export function RobotAgent({
         h * 0.9,
         Math.min(w, h) / 40,
         survol && !reduit,
+        'none',
       );
     };
     ajuster();

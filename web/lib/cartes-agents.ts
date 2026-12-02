@@ -32,7 +32,7 @@ export const TEINTES: Record<string, string> = {
   Sceptique: '244,166,183',
   Historien: '120,170,220',
   Acheteur: '246,195,94',
-  Stratège: '150,156,172',
+  Stratège: '120,126,142',
 };
 
 const signe = (n: number) => `${n > 0 ? '+' : ''}${n}`;

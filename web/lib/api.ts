@@ -114,3 +114,5 @@ export const apiPatch = <T>(chemin: string, corps?: unknown) =>
 
 export const apiPut = <T>(chemin: string, corps?: unknown) =>
   envoyer<T>('PUT', chemin, corps);
+
+export const apiDelete = <T>(chemin: string) => envoyer<T>('DELETE', chemin);

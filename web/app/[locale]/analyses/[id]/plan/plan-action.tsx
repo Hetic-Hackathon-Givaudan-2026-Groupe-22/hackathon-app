@@ -4,7 +4,7 @@ import { useTd } from '@/lib/traduction';
 import { useLocale, useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { useEffect, useState } from 'react';
-import { ApiError, apiGet, apiPost } from '@/lib/api';
+import { ApiError, apiDelete, apiGet, apiPost } from '@/lib/api';
 import { formatDateHeure } from '@/lib/format';
 import {
   CHIP_PRIORITE,
@@ -35,8 +35,9 @@ export function PlanAction({ id }: { id: string }) {
   const [choisie, setChoisie] = useState<string | null>(null);
   const [ajout, setAjout] = useState(false);
   const [erreurAjout, setErreurAjout] = useState<string | null>(null);
-  // Pôles retirés de l'écran (« Retirer ce pôle ») ; « Ajouter un pôle » les rend
-  const [retires, setRetires] = useState<Set<string>>(new Set());
+  // « Créez votre propre pôle » : son nom et son destinataire (US-72)
+  const [nouveauNom, setNouveauNom] = useState('');
+  const [nouveauQui, setNouveauQui] = useState('');
   // Envoi à tous les pôles, simulé (ADR 0015) : rien ne part, c'est dit
   const [envoyes, setEnvoyes] = useState<Set<string>>(new Set());
   const [envoiTous, setEnvoiTous] = useState<'' | 'fait'>('');
@@ -97,12 +98,9 @@ export function PlanAction({ id }: { id: string }) {
   if (erreur) return cadre(<div className="empty">{erreur}</div>);
   if (!plan) return cadre(<p className="note">{t('chargement')}</p>);
 
-  const equipes = plan.equipes.filter((e) => !retires.has(e.cle));
+  const equipes = plan.equipes;
   const equipe = equipes.find((e) => e.cle === choisie) ?? equipes[0];
-  const aAjouter = [
-    ...plan.equipes.filter((e) => retires.has(e.cle)),
-    ...plan.disponibles,
-  ];
+  const chemin = `/analyses/${encodeURIComponent(id)}/plan/equipes`;
 
   // Comme la maquette : les cartes des pôles passent à « Envoyé ✓ »
   function envoyerATous() {
@@ -115,39 +113,34 @@ export function PlanAction({ id }: { id: string }) {
     annoncer(t('plan_envoye_a_n_poles', { n: equipes.length }));
   }
 
-  function retirer(cle: string, nom: string) {
-    setRetires((r) => new Set(r).add(cle));
-    if (choisie === cle)
-      setChoisie(equipes.find((e) => e.cle !== cle)?.cle ?? null);
-    annoncer(t('plan_retire', { nom }));
+  // US-72 : la croix retire le pôle ; il redevient proposé dans « Ajouter »
+  async function retirer(cle: string, nom: string) {
+    try {
+      const p = await apiDelete<Plan>(`${chemin}/${encodeURIComponent(cle)}`);
+      setPlan(p);
+      if (choisie === cle) setChoisie(p.equipes[0]?.cle ?? null);
+      annoncer(t('plan_retire', { nom }));
+    } catch (e) {
+      annoncer((e as Error).message);
+    }
   }
 
-  // US-28 : ajouter un pôle au plan ; un pôle retiré revient sans appel
-  async function ajouter(cle: string) {
+  // US-28, US-72 : ajouter un pôle prédéfini, en reprendre un, ou en créer un
+  async function ajouter(
+    corps: { equipe: string } | { nom: string; destinataire?: string },
+  ) {
     setErreurAjout(null);
-    if (retires.has(cle)) {
-      setRetires((r) => {
-        const n = new Set(r);
-        n.delete(cle);
-        return n;
-      });
-      setChoisie(cle);
-      setAjout(false);
-      return;
-    }
     try {
-      const p = await apiPost<Plan>(
-        `/analyses/${encodeURIComponent(id)}/plan/equipes`,
-        { equipe: cle },
-      );
+      const p = await apiPost<Plan>(chemin, corps);
+      const cle =
+        'equipe' in corps ? corps.equipe : (p.equipes.at(-1)?.cle ?? null);
       setPlan(p);
       setChoisie(cle);
       setAjout(false);
-      annoncer(
-        t('plan_ajoute', {
-          nom: p.equipes.find((e) => e.cle === cle)?.nom ?? cle,
-        }),
-      );
+      setNouveauNom('');
+      setNouveauQui('');
+      const nom = p.equipes.find((e) => e.cle === cle)?.nom ?? '';
+      annoncer(t('equipe' in corps ? 'plan_ajoute' : 'plan_cree', { nom }));
     } catch (e) {
       setErreurAjout((e as Error).message);
     }
@@ -304,10 +297,13 @@ export function PlanAction({ id }: { id: string }) {
                   <p className="note" style={{ margin: 0 }}>
                     {t('plan_ajout_note')}
                   </p>
-                  {aAjouter.length > 0 ? (
+                  {plan.disponibles.length > 0 && (
                     <div className="cat">
-                      {aAjouter.map((d) => (
-                        <button key={d.cle} onClick={() => ajouter(d.cle)}>
+                      {plan.disponibles.map((d) => (
+                        <button
+                          key={d.cle}
+                          onClick={() => ajouter({ equipe: d.cle })}
+                        >
                           <span
                             className="ico"
                             style={{ background: '#34373C' }}
@@ -316,18 +312,47 @@ export function PlanAction({ id }: { id: string }) {
                           </span>
                           <span className="t">
                             <b>{d.nom}</b>
-                            {'destinataire' in d && (
-                              <span>
-                                {(d as { destinataire: string }).destinataire}
-                              </span>
-                            )}
+                            <span>{d.destinataire}</span>
                           </span>
                         </button>
                       ))}
                     </div>
-                  ) : (
-                    <p className="note">{t('plan_tous_les_poles')}</p>
                   )}
+                  <form
+                    className="newpole"
+                    id="newPole"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      const nom = nouveauNom.trim();
+                      if (nom)
+                        ajouter({
+                          nom,
+                          destinataire: nouveauQui.trim() || undefined,
+                        });
+                    }}
+                  >
+                    <b style={{ fontSize: 14 }}>{t('plan_creer_pole')}</b>
+                    <div className="r">
+                      <input
+                        id="npName"
+                        value={nouveauNom}
+                        onChange={(e) => setNouveauNom(e.target.value)}
+                        placeholder={t('plan_nom_pole')}
+                        aria-label={t('plan_nom_pole_aria')}
+                        required
+                      />
+                      <input
+                        id="npWho"
+                        value={nouveauQui}
+                        onChange={(e) => setNouveauQui(e.target.value)}
+                        placeholder={t('plan_qui_pole')}
+                        aria-label={t('plan_qui_pole_aria')}
+                      />
+                      <button className="btn sm" type="submit">
+                        {t('plan_creer_ok')}
+                      </button>
+                    </div>
+                  </form>
                   {erreurAjout && (
                     <p className="hint" role="alert">
                       {erreurAjout}

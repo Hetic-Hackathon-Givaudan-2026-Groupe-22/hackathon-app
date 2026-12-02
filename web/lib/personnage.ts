@@ -2,21 +2,20 @@
 // kit/prototype-html/sillage.html) : un flacon animé par agent, sa forme, sa
 // teinte, ses bras, son visage, son liquide qui ondule et scintille.
 
-// Forme et teinte de chaque agent du contrat Data, reprises de l'agent de la
+// Forme de chaque agent du contrat Data, reprises de l'agent de la
 // maquette qui fait le même travail
-export const FORMES: Record<string, { forme: number; teinte: string }> = {
-  Veilleur: { forme: 0, teinte: '169,184,245' },
-  Extracteur: { forme: 1, teinte: '142,214,184' },
-  Sceptique: { forme: 2, teinte: '244,166,183' },
-  Acheteur: { forme: 3, teinte: '246,195,94' },
-  'Traducteur olfactif': { forme: 3, teinte: '246,195,94' },
-  Historien: { forme: 4, teinte: '120,170,220' },
-  Cartographe: { forme: 4, teinte: '120,170,220' },
-  Stratège: { forme: 5, teinte: '120,126,142' },
+export const FORMES: Record<string, { forme: number }> = {
+  Veilleur: { forme: 0 },
+  Extracteur: { forme: 1 },
+  Sceptique: { forme: 2 },
+  Acheteur: { forme: 3 },
+  'Traducteur olfactif': { forme: 3 },
+  Historien: { forme: 4 },
+  Cartographe: { forme: 4 },
+  Stratège: { forme: 5 },
 };
 
-export const formeDe = (nom: string) =>
-  FORMES[nom] ?? { forme: 1, teinte: '150,156,172' };
+export const formeDe = (nom: string) => FORMES[nom] ?? { forme: 1 };
 
 type Humeur = 'none' | 'stretch';
 
@@ -283,6 +282,8 @@ export function dessinerSolo(
   cy: number,
   s: number,
   danse: boolean,
+  // Pose imposée : la carte passe « none », le panneau laisse étirer les bras
+  md?: Humeur,
 ): void {
   const by = danse ? (-Math.abs(Math.sin(now * 0.006 + i)) * 9 * s) / 2.4 : 0;
   const rot = danse ? Math.sin(now * 0.003 + i) * 0.1 : 0;
@@ -295,7 +296,17 @@ export function dessinerSolo(
   x.translate(cx, cy + by);
   x.rotate(rot);
   x.translate(-cx, -cy);
-  dessinerCorps(x, i, col, now, cx, cy, s, sw, danse ? 'stretch' : 'none');
+  dessinerCorps(
+    x,
+    i,
+    col,
+    now,
+    cx,
+    cy,
+    s,
+    sw,
+    md ?? (danse ? 'stretch' : 'none'),
+  );
   x.restore();
 }
 

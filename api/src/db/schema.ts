@@ -222,7 +222,7 @@ export const suivis = pgTable(
   (t) => [primaryKey({ columns: [t.utilisateurId, t.tendanceId] })],
 );
 
-// Équipes retenues dans le plan d'action d'une analyse (US-27, US-28)
+// Équipes du plan d'action d'une analyse (US-27, US-28, US-72)
 export const planEquipes = pgTable(
   'plan_equipes',
   {
@@ -230,7 +230,11 @@ export const planEquipes = pgTable(
       .notNull()
       .references(() => analyses.id, { onDelete: 'cascade' }),
     equipe: text('equipe').notNull(),
+    // Position dans le plan ; -1 = pôle retiré, de nouveau proposé (US-72)
     ordre: integer('ordre').notNull(),
+    // Pôle créé par l'utilisateur : son nom et son destinataire (US-72)
+    nom: text('nom'),
+    destinataire: text('destinataire'),
   },
   (t) => [primaryKey({ columns: [t.analyseId, t.equipe] })],
 );

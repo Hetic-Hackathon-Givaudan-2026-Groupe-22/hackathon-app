@@ -22,7 +22,7 @@ export type Plan = {
   score: number;
   decideLe: string;
   equipes: Equipe[];
-  disponibles: { cle: string; nom: string }[];
+  disponibles: { cle: string; nom: string; destinataire: string }[];
 };
 
 export const CHIP_PRIORITE: Record<Action['priorite'], string> = {
