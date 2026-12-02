@@ -1,4 +1,4 @@
-# Exemples du contrat Data v0.3.0
+# Exemples du contrat Data (v0.3.1)
 
 Réponses d'exemple de `ia/openapi.yaml`, extraites telles quelles : `POST /sillage/analyses` (200, 400, 404, 422, 503), `GET /sillage/tendances` (`catalogue.json`) `GET /sillage/tendances/{slug}` (`fiche-*.json`), `/courbe` (`courbe-*.json`), `/prevision` (`prevision-*.json`) et `GET /sillage/health` (`sante.json`). Elles servent aux tests (`src/analyses/contrat-sillage.spec.ts`, `analyse-sillage.spec.ts`, `test/service-data.e2e-spec.ts`) et au seed, qui en fait la première copie du catalogue (ADR 0017).
 

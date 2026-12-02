@@ -20,14 +20,14 @@ Render redéploie à chaque push sur `main` : fusionnez `develop` dans `main` pa
 
 ## 3. Vérifier : le test du jury
 
-| Essai                                                 | Attendu                                                                   |
-| ----------------------------------------------------- | ------------------------------------------------------------------------- |
-| `https://<service>.onrender.com/api/health`           | `"status":"ok"`                                                           |
-| Le lien, en navigation privée, sur un téléphone en 4G | L'ouverture s'affiche ; connexion avec le compte de démonstration du seed |
-| Sillages → Lancer l'analyse de la pistache            | Débat des 5 agents, « Réponse pré-calculée · service Data »               |
-| Fleur d'oranger                                       | « Analyse impossible pour cette tendance », message de la Data            |
-| Après une heure sans visite                           | Réveil en une minute environ                                              |
-| Les journaux de Render                                | « Migrations jouées », puis « Base déjà semée » aux démarrages suivants   |
+| Essai                                                 | Attendu                                                                                 |
+| ----------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `https://<service>.onrender.com/api/health`           | `"status":"ok"`                                                                         |
+| Le lien, en navigation privée, sur un téléphone en 4G | L'ouverture s'affiche ; connexion avec le compte de démonstration du seed               |
+| Sillages → Lancer l'analyse de la pistache            | Débat des 5 agents, « Réponse pré-calculée · service Data »                             |
+| Fleur d'oranger                                       | « Analyse impossible pour cette tendance », message de la Data                          |
+| Après une heure sans visite                           | Réveil en une minute environ                                                            |
+| Les journaux de Render                                | « Migrations jouées », puis « Base déjà semée : caches rafraîchis, données conservées » |
 
 Ensuite : le lien en tête du `README.md` et dans la feuille des groupes, en `https://`.
 

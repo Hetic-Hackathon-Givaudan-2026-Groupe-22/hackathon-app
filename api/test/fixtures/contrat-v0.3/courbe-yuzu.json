@@ -1292,12 +1292,12 @@
     }
   ],
   "meta": {
-    "versionContrat": "0.3.0",
-    "genereLe": "2026-12-01T18:00:00+01:00",
+    "versionContrat": "0.3.1",
+    "genereLe": "2026-12-02T10:00:00+01:00",
     "dureeMs": 0,
     "source": "precalculee",
     "modeles": {
-      "m2": "random_forest 2.1.0-comparison-experimental",
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
       "m3": "m3_v0.3_rolling (last_value)",
       "m4": "m4_crossmarket v0.1"
     },

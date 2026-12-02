@@ -60,7 +60,7 @@
   "bienvenue_sur_sillage": "Bienvenue sur Sillage",
   "buzz": "Buzz",
   "cafe": "Café",
-  "calcule_par_le_modele_m2": "Probabilité « durable » calculée par le modèle M2 de la Data, pas par le LLM.",
+  "calcule_par_le_modele_m2": "Score d'orientation du modèle M2 V4.3 de la Data (0 = profil buzz, 100 = profil tendance), non calibré : ce n'est pas une probabilité. Calculé par le modèle, pas par le LLM.",
   "camille_martin": "Camille Martin",
   "canal": "Canal",
   "canaux_separes_par_des_virgules": "Canaux, séparés par des virgules",

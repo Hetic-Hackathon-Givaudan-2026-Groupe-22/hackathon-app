@@ -109,7 +109,7 @@ describe('Service Data Sillage (e2e)', () => {
     expect(a.perimetre.marche).toBe('FR, US, JP, KR, AE');
     expect(a.messages).toHaveLength(7);
     expect(a.messages.at(-1).agent).toBe('Stratège');
-    expect(a.verdict).toMatchObject({ propose: 'durable', score: 80 });
+    expect(a.verdict).toMatchObject({ propose: 'durable', score: 66 });
     expect(a.chaine.prix[0]).toMatchObject({
       nom: 'Pistache',
       variationPct: 12.1,
@@ -157,7 +157,7 @@ describe('Service Data Sillage (e2e)', () => {
       `/api/analyses/${lance.id}`,
     );
     expect(apres.statut).toBe('terminee');
-    expect(apres.verdict.score).toBe(96);
+    expect(apres.verdict.score).toBe(68);
   });
 
   it('analyse restée en attente trop longtemps : résolue hors ligne', async () => {
@@ -189,7 +189,7 @@ describe('Service Data Sillage (e2e)', () => {
       liste.find((t: { slug: string }) => t.slug === 'matcha'),
     ).toMatchObject({
       statut: 'signal_fort',
-      score: 100,
+      score: 76,
     });
     const { body: fiche } = await request(app.getHttpServer())
       .get('/api/tendances/yuzu')

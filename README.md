@@ -6,7 +6,7 @@ Sillage aide une analyste Consumer Insights à distinguer un buzz passager d'une
 
 > **Ce qui est simulé, en ligne** : le service Data ne tourne pas en production (pas de GPU gratuit). Les analyses de la pistache, du matcha, du dalgona, du yuzu et de l'ube sont les **réponses pré-calculées par les modèles de la Data** (M1 à M5), servies depuis un cache et signalées « Réponse pré-calculée » ; le catalogue, les courbes Google Trends et les prix FRED sont réels. Une tendance hors de ce cache (fleur d'oranger) reçoit une analyse simulée, signalée « Analyse simulée ». Les envois d'alerte et l'envoi du plan aux pôles sont simulés. Les notes, matières et données internes de Givaudan sont « à venir » (ADR 0019).
 >
-> **En local** : l'API appelle le service Data de l'équipe Data (modèles M1 à M5, contrat `ia/openapi.yaml` v0.3.0) quand `DATA_URL` est renseignée (ADR 0017). Sans lui, ou s'il ne répond pas, elle reprend la dernière analyse reçue, puis simule l'analyse (ADR 0005) ; une analyse simulée est signalée à l'écran.
+> **En local** : l'API appelle le service Data de l'équipe Data (modèles M1 à M5, contrat `ia/openapi.yaml` v0.3.1) quand `DATA_URL` est renseignée (ADR 0017). Sans lui, ou s'il ne répond pas, elle reprend la dernière analyse reçue, puis simule l'analyse (ADR 0005) ; une analyse simulée est signalée à l'écran.
 >
 > Pour brancher le service : `DATA_URL=https://….ngrok-free.app docker compose up`, ou `DATA_URL=…` dans `api/.env` (jamais commitée).
 

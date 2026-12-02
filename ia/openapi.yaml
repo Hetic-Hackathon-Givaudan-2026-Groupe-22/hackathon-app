@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: Sillage – API IA (G22 Auralis)
-  version: 0.3.0
+  version: 0.3.1
   description:
     "Contrat entre l'équipe Data (service IA, FastAPI) et l'équipe Tech (API NestJS) pour Sillage, détecteur
     de tendances (Givaudan, thème 3).
@@ -20,7 +20,7 @@ info:
     qui implémente `AnalyseProvider`, sans conversion de champs.
 
 
-    **v0.3.0 (proposition, à valider Data + Tech) :** alignement sur le CR Data du 30/11 et sur les artefacts du dépôt `example-rag`
+    **v0.3.1 (proposition, à valider Data + Tech) :** alignement sur le CR Data du 30/11 et sur les artefacts du dépôt `example-rag`
     (branche `main`) — voir CHANGELOG.
 
 
@@ -47,11 +47,12 @@ info:
 
     - Acheteur : prix des matières (FRED) et substituts.
 
-    - Stratège : verdict de M2 (Random Forest).
+    - Stratège : verdict de M2 V4.3 (classification, profil temporel, statut opérationnel).
 
 
-    **Versions des modèles :** M2 Random Forest (comparison_v2) ; M3 v0.3 Last Value + phases (dépôt `main`) — l'hybride
-    60/40 Last Value / HistGradientBoosting (CR du 30/11) remplacera v0.3 une fois publié et validé sur l'horizon visé.
+    **Versions des modèles :** M2 V4.3 (dépôt `sillage-ia`, expérimental : score d'orientation non calibré, pas une probabilité)
+    ; M3 v0.3 Last Value + phases (dépôt `main`) — l'hybride 60/40 Last Value / HistGradientBoosting (CR du 30/11) remplacera
+    v0.3 une fois publié et validé sur l'horizon visé.
 
 
     **Règles de données (CR Data du 30/11)** : les indices Google Trends sont relatifs à chaque pays (0–100) : on ne les additionne
@@ -245,15 +246,17 @@ paths:
                         repondA: 6
                         relation: repond
                         contenu:
-                          "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 80 %. Limite : il a été
-                          validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic."
+                          "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : profil
+                          incertain ; score d'orientation 66/100, non calibré, ce n'est pas une probabilité). Statut du modèle
+                          : exploitable sous réserve de validation métier. Limite : modèle expérimental, sans précision mesurable
+                          sur de vrais concepts."
                         statut: etabli
-                        position: 80
+                        position: 66
                         sources:
-                          - titre: Prédictions hors échantillon du modèle M2 (validation 30 cas)
-                            editeur: Équipe G22 — sillage-ml
+                          - titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                            editeur: Équipe G22 — sillage-ia
                             date: 12/11/2026
-                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                             verifiee: true
                           - titre: Intérêt de recherche « pistachio », 5 pays, 2019-01 → 2026-10
                             editeur: Google Trends
@@ -287,28 +290,32 @@ paths:
                           raison: "Aucun substitut sourcé : non fourni plutôt qu'inventé."
                     verdict:
                       propose: durable
-                      score: 80
-                      fiabilite: moyenne
-                      explicationFiabilite: Probabilité du modèle à 80 %, à 30 points seulement du seuil de 50 %.
+                      score: 66
+                      fiabilite: faible
+                      explicationFiabilite:
+                        'Profil « profil incertain », statut « exploitable sous réserve de validation
+                        métier ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas
+                        synthétiques, précision non mesurable sur de vrais concepts).'
                       raisons:
-                        - texte: 'Modèle M2 : probabilité « durable » de 80 % (validation hors échantillon sur 30 cas).'
+                        - texte: "Modèle M2 V4.3 : « tendance », profil profil incertain, score d'orientation 66/100 (non calibré)."
                           messageTour: 7
                         - texte: Diffusion progressive sur 53 mois, du Japon (2020-03) à la Corée du Sud (2024-08) (M4).
                           messageTour: 3
                         - texte: 'Prix : +12,1 % sur 12 mois (indice des prix à la production de la pistache (BLS, États-Unis)).'
                           messageTour: 4
                       reserve:
-                        "Cas pistache provisoire : série normalisée sur une autre fenêtre (2019–2026) et label de référence
+                        "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts.
+                        Cas pistache provisoire : série normalisée sur une autre fenêtre (2019–2026) et label de référence
                         à valider. Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant
                         le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Prix : série peu réactive
                         : la valeur reste parfois identique plusieurs mois."
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations:
@@ -419,15 +426,17 @@ paths:
                         repondA: 6
                         relation: repond
                         contenu:
-                          "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 100 %. Limite : il a
-                          été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic."
+                          "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : persistance
+                          observée ; score d'orientation 76/100, non calibré, ce n'est pas une probabilité). Statut du modèle
+                          : exploitable sous réserve de validation métier. Limite : modèle expérimental, sans précision mesurable
+                          sur de vrais concepts."
                         statut: etabli
-                        position: 100
+                        position: 76
                         sources:
-                          - titre: Prédictions hors échantillon du modèle M2 (validation 30 cas)
-                            editeur: Équipe G22 — sillage-ml
+                          - titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                            editeur: Équipe G22 — sillage-ia
                             date: 12/11/2026
-                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                             verifiee: true
                           - titre: Intérêt de recherche « matcha », 5 pays, 2019-01 → 2026-10
                             editeur: Google Trends
@@ -461,13 +470,16 @@ paths:
                           raison: "Aucun substitut sourcé : non fourni plutôt qu'inventé."
                     verdict:
                       propose: durable
-                      score: 100
-                      fiabilite: elevee
+                      score: 76
+                      fiabilite: moyenne
                       explicationFiabilite:
-                        Probabilité du modèle à 100 %, nettement éloignée du seuil de 50 %, et signal
-                        présent dans les 5 pays.
+                        'Profil « persistance observée », statut « exploitable sous réserve de validation
+                        métier ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas
+                        synthétiques, précision non mesurable sur de vrais concepts).'
                       raisons:
-                        - texte: 'Modèle M2 : probabilité « durable » de 100 % (validation hors échantillon sur 30 cas).'
+                        - texte:
+                            "Modèle M2 V4.3 : « tendance », profil persistance observée, score d'orientation 76/100 (non
+                            calibré)."
                           messageTour: 7
                         - texte:
                             'Diffusion progressive sur 38 mois : premier signal aux États-Unis (2020-05), dernier en Corée
@@ -476,15 +488,16 @@ paths:
                         - texte: "Pas de série de prix publique : l'enjeu matière reste à documenter."
                           messageTour: 4
                       reserve:
-                        "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant
-                        le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+                        "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts.
+                        Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic.
+                        Indices Google Trends relatifs (0-100) par pays, non sommables."
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations:
@@ -595,15 +608,17 @@ paths:
                         repondA: 6
                         relation: repond
                         contenu:
-                          "Verdict : buzz. Le modèle M2 donne une probabilité « durable » de 0 %. Limite : il a été validé
-                          a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic."
+                          "Verdict : buzz. Le modèle M2 V4.3 classe la trajectoire en « buzz » (profil : pic suivi d'un
+                          repli probable ; score d'orientation 14/100, non calibré, ce n'est pas une probabilité). Statut
+                          du modèle : exploitable sous réserve de validation métier. Limite : modèle expérimental, sans précision
+                          mesurable sur de vrais concepts."
                         statut: etabli
-                        position: 0
+                        position: 14
                         sources:
-                          - titre: Prédictions hors échantillon du modèle M2 (validation 30 cas)
-                            editeur: Équipe G22 — sillage-ml
+                          - titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                            editeur: Équipe G22 — sillage-ia
                             date: 12/11/2026
-                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                             verifiee: true
                           - titre: Intérêt de recherche « dalgona_coffee », 5 pays, 2019-01 → 2026-10
                             editeur: Google Trends
@@ -637,28 +652,32 @@ paths:
                           raison: "Aucun substitut sourcé : non fourni plutôt qu'inventé."
                     verdict:
                       propose: buzz
-                      score: 0
+                      score: 14
                       fiabilite: moyenne
                       explicationFiabilite:
-                        Probabilité du modèle très nette (0 %), mais l'intérêt récent est trop faible
-                        (au plus 1 sur 100) pour confirmer le profil sur les derniers mois.
+                        "Profil « pic suivi d'un repli probable », statut « exploitable sous réserve
+                        de validation métier ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré
+                        sur 120 cas synthétiques, précision non mesurable sur de vrais concepts)."
                       raisons:
-                        - texte: 'Modèle M2 : probabilité « durable » de 0 % (validation hors échantillon sur 30 cas).'
+                        - texte:
+                            "Modèle M2 V4.3 : « buzz », profil pic suivi d'un repli probable, score d'orientation 14/100
+                            (non calibré)."
                           messageTour: 7
                         - texte: Pic d'avril 2020 dans les 5 pays ; au mieux 1 % du pic en octobre 2026.
                           messageTour: 2
                         - texte: "Pas de série de prix publique : l'enjeu matière reste à documenter."
                           messageTour: 4
                       reserve:
-                        "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant
-                        le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+                        "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts.
+                        Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic.
+                        Indices Google Trends relatifs (0-100) par pays, non sommables."
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations:
@@ -768,15 +787,17 @@ paths:
                         repondA: 6
                         relation: repond
                         contenu:
-                          "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 96 %. Limite : il a été
-                          validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic."
+                          "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : profil
+                          incertain ; score d'orientation 68/100, non calibré, ce n'est pas une probabilité). Statut du modèle
+                          : exploitable sous réserve de validation métier. Limite : modèle expérimental, sans précision mesurable
+                          sur de vrais concepts."
                         statut: etabli
-                        position: 96
+                        position: 68
                         sources:
-                          - titre: Prédictions hors échantillon du modèle M2 (validation 30 cas)
-                            editeur: Équipe G22 — sillage-ml
+                          - titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                            editeur: Équipe G22 — sillage-ia
                             date: 12/11/2026
-                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                             verifiee: true
                           - titre: Intérêt de recherche « yuzu », 5 pays, 2019-01 → 2026-10
                             editeur: Google Trends
@@ -810,13 +831,14 @@ paths:
                           raison: "Aucun substitut sourcé : non fourni plutôt qu'inventé."
                     verdict:
                       propose: durable
-                      score: 96
-                      fiabilite: elevee
+                      score: 68
+                      fiabilite: faible
                       explicationFiabilite:
-                        Probabilité du modèle à 96 %, nettement éloignée du seuil de 50 %, et signal présent
-                        dans les 5 pays.
+                        'Profil « profil incertain », statut « exploitable sous réserve de validation
+                        métier ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas
+                        synthétiques, précision non mesurable sur de vrais concepts).'
                       raisons:
-                        - texte: 'Modèle M2 : probabilité « durable » de 96 % (validation hors échantillon sur 30 cas).'
+                        - texte: "Modèle M2 V4.3 : « tendance », profil profil incertain, score d'orientation 68/100 (non calibré)."
                           messageTour: 7
                         - texte:
                             'Diffusion progressive sur 39 mois : premier signal en Corée du Sud (2020-03), dernier au Japon
@@ -825,15 +847,16 @@ paths:
                         - texte: "Pas de série de prix publique : l'enjeu matière reste à documenter."
                           messageTour: 4
                       reserve:
-                        "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant
-                        le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+                        "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts.
+                        Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic.
+                        Indices Google Trends relatifs (0-100) par pays, non sommables."
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations:
@@ -944,15 +967,17 @@ paths:
                         repondA: 6
                         relation: repond
                         contenu:
-                          "Verdict : durable. Le modèle M2 donne une probabilité « durable » de 100 %. Limite : il a
-                          été validé a posteriori sur 30 courbes complètes, ce n'est pas une prédiction avant le pic."
+                          "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : persistance
+                          observée ; score d'orientation 73/100, non calibré, ce n'est pas une probabilité). Statut du modèle
+                          : ambiguïté détectée, revue nécessaire. Limite : modèle expérimental, sans précision mesurable sur
+                          de vrais concepts."
                         statut: etabli
-                        position: 100
+                        position: 73
                         sources:
-                          - titre: Prédictions hors échantillon du modèle M2 (validation 30 cas)
-                            editeur: Équipe G22 — sillage-ml
+                          - titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                            editeur: Équipe G22 — sillage-ia
                             date: 12/11/2026
-                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                            url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                             verifiee: true
                           - titre: Intérêt de recherche « ube », 5 pays, 2019-01 → 2026-10
                             editeur: Google Trends
@@ -986,13 +1011,16 @@ paths:
                           raison: "Aucun substitut sourcé : non fourni plutôt qu'inventé."
                     verdict:
                       propose: durable
-                      score: 100
-                      fiabilite: elevee
+                      score: 73
+                      fiabilite: faible
                       explicationFiabilite:
-                        Probabilité du modèle à 100 %, nettement éloignée du seuil de 50 %, et signal
-                        présent dans les 5 pays.
+                        'Profil « persistance observée », statut « ambiguïté détectée, revue nécessaire
+                        ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas synthétiques,
+                        précision non mesurable sur de vrais concepts).'
                       raisons:
-                        - texte: 'Modèle M2 : probabilité « durable » de 100 % (validation hors échantillon sur 30 cas).'
+                        - texte:
+                            "Modèle M2 V4.3 : « tendance », profil persistance observée, score d'orientation 73/100 (non
+                            calibré)."
                           messageTour: 7
                         - texte:
                             'Diffusion progressive sur 67 mois : premier signal aux Émirats arabes unis (2020-05), dernier
@@ -1001,16 +1029,18 @@ paths:
                         - texte: "Pas de série de prix publique : l'enjeu matière reste à documenter."
                           messageTour: 4
                       reserve:
-                        "Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant
-                        le pic. Indices Google Trends relatifs (0-100) par pays, non sommables. Requête « ube » ambiguë hors
-                        des pays anglophones (ex. ville et entreprise Ube au Japon) : l'indice japonais est à lire avec prudence."
+                        "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts.
+                        Le modèle signale une ambiguïté : revue humaine nécessaire. Évaluation a posteriori sur des trajectoires
+                        complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par
+                        pays, non sommables. Requête « ube » ambiguë hors des pays anglophones (ex. ville et entreprise Ube
+                        au Japon) : l'indice japonais est à lire avec prudence."
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations:
@@ -1170,8 +1200,8 @@ paths:
                     disponible: true
                     nom: Pistache
                     famille: gourmand
-                    statut: signal_faible
-                    pourquoi: L'intérêt est installé mais ne progresse que dans 1 pays sur 5 depuis 12 mois.
+                    statut: a_trancher
+                    pourquoi: Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 66/100).
                     origine:
                       pays: JP
                       nomPays: Japon
@@ -1194,7 +1224,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 80
+                    score: 66
                     miseAJour: '2026-10-31'
                     demo: true
                     manquants:
@@ -1240,7 +1270,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 100
+                    score: 76
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -1284,7 +1314,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 0
+                    score: 14
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -1304,8 +1334,8 @@ paths:
                     disponible: true
                     nom: Yuzu
                     famille: fruite
-                    statut: signal_faible
-                    pourquoi: L'intérêt recule dans 4 pays sur 5 depuis 12 mois.
+                    statut: a_trancher
+                    pourquoi: Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 68/100).
                     origine:
                       pays: KR
                       nomPays: Corée du Sud
@@ -1328,7 +1358,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 96
+                    score: 68
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -1348,8 +1378,8 @@ paths:
                     disponible: true
                     nom: Ube
                     famille: gourmand
-                    statut: signal_fort
-                    pourquoi: L'intérêt progresse dans 5 pays sur 5 depuis 12 mois.
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.'
                     origine:
                       pays: AE
                       nomPays: Émirats arabes unis
@@ -1372,7 +1402,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 100
+                    score: 73
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -1408,12 +1438,12 @@ paths:
                       - champ: '*'
                         raison: 'Aucune série Google Trends collectée ni prédiction M2 : à venir après la démo.'
                 meta:
-                  versionContrat: 0.3.0
-                  genereLe: '2026-12-01T18:00:00+01:00'
+                  versionContrat: 0.3.1
+                  genereLe: '2026-12-02T10:00:00+01:00'
                   dureeMs: 0
                   source: precalculee
                   modeles:
-                    m2: random_forest 2.1.0-comparison-experimental
+                    m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                     m3: m3_v0.3_rolling (last_value)
                     m4: m4_crossmarket v0.1
                   degradations: []
@@ -1440,8 +1470,8 @@ paths:
                     disponible: true
                     nom: Pistache
                     famille: gourmand
-                    statut: signal_faible
-                    pourquoi: L'intérêt est installé mais ne progresse que dans 1 pays sur 5 depuis 12 mois.
+                    statut: a_trancher
+                    pourquoi: Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 66/100).
                     origine:
                       pays: JP
                       nomPays: Japon
@@ -1464,7 +1494,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 80
+                    score: 66
                     miseAJour: '2026-10-31'
                     demo: true
                     manquants:
@@ -1483,8 +1513,8 @@ paths:
                       - champ: score
                         raison: 'Cas provisoire : série normalisée sur 2019-2026 et label de référence à valider.'
                     description:
-                      Recherchée dans 5 pays sur 5 depuis 2020-03 ; le modèle M2 la classe « durable » (80 %).
-                      Données au 2026-10-31.
+                      Recherchée dans 5 pays sur 5 depuis 2020-03 ; le modèle M2 V4.3 (expérimental) la classe
+                      « tendance », profil « profil incertain ». Données au 2026-10-31.
                     signaux:
                       - libelle: Indice de recherche (octobre 2026)
                         valeur: 48.0
@@ -1606,15 +1636,26 @@ paths:
                           url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv
                           verifiee: true
                         demo: false
-                      - libelle: Probabilité « durable » (M2)
-                        valeur: 80
-                        unite: '%'
+                      - libelle: Score d'orientation M2 V4.3 (non calibré, pas une probabilité)
+                        valeur: 66
+                        unite: /100
                         pays: null
                         source:
-                          titre: Prédictions hors échantillon M2 (30 cas)
-                          editeur: Équipe G22 — sillage-ml
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
                           date: 12/11/2026
-                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
+                          verifiee: true
+                        demo: true
+                      - libelle: Profil temporel M2 V4.3
+                        valeur: profil incertain
+                        unite: profil
+                        pays: null
+                        source:
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
+                          date: 12/11/2026
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                           verifiee: true
                         demo: true
                       - libelle: Prix à la production de la pistache, 12 mois
@@ -1629,12 +1670,12 @@ paths:
                           verifiee: true
                         demo: false
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -1670,7 +1711,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 100
+                    score: 76
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -1687,8 +1728,8 @@ paths:
                       - champ: origine.ville
                         raison: Google Trends est collecté par pays, pas par ville.
                     description:
-                      Recherchée dans 5 pays sur 5 depuis 2020-05 ; le modèle M2 la classe « durable » (100 %).
-                      Données au 2026-10-31.
+                      Recherchée dans 5 pays sur 5 depuis 2020-05 ; le modèle M2 V4.3 (expérimental) la classe
+                      « tendance », profil « persistance observée ». Données au 2026-10-31.
                     signaux:
                       - libelle: Indice de recherche (octobre 2026)
                         valeur: 61.0
@@ -1810,24 +1851,35 @@ paths:
                           url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv
                           verifiee: true
                         demo: false
-                      - libelle: Probabilité « durable » (M2)
-                        valeur: 100
-                        unite: '%'
+                      - libelle: Score d'orientation M2 V4.3 (non calibré, pas une probabilité)
+                        valeur: 76
+                        unite: /100
                         pays: null
                         source:
-                          titre: Prédictions hors échantillon M2 (30 cas)
-                          editeur: Équipe G22 — sillage-ml
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
                           date: 12/11/2026
-                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                           verifiee: true
-                        demo: false
+                        demo: true
+                      - libelle: Profil temporel M2 V4.3
+                        valeur: persistance observée
+                        unite: profil
+                        pays: null
+                        source:
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
+                          date: 12/11/2026
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
+                          verifiee: true
+                        demo: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -1863,7 +1915,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 0
+                    score: 14
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -1880,8 +1932,8 @@ paths:
                       - champ: origine.ville
                         raison: Google Trends est collecté par pays, pas par ville.
                     description:
-                      Recherchée dans 5 pays sur 5 depuis 2020-04 ; le modèle M2 la classe « buzz » (0 %). Données
-                      au 2026-10-31.
+                      Recherchée dans 5 pays sur 5 depuis 2020-04 ; le modèle M2 V4.3 (expérimental) la classe
+                      « buzz », profil « pic suivi d'un repli probable ». Données au 2026-10-31.
                     signaux:
                       - libelle: Indice de recherche (octobre 2026)
                         valeur: 0.0
@@ -2003,24 +2055,35 @@ paths:
                           url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv
                           verifiee: true
                         demo: false
-                      - libelle: Probabilité « durable » (M2)
-                        valeur: 0
-                        unite: '%'
+                      - libelle: Score d'orientation M2 V4.3 (non calibré, pas une probabilité)
+                        valeur: 14
+                        unite: /100
                         pays: null
                         source:
-                          titre: Prédictions hors échantillon M2 (30 cas)
-                          editeur: Équipe G22 — sillage-ml
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
                           date: 12/11/2026
-                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                           verifiee: true
-                        demo: false
+                        demo: true
+                      - libelle: Profil temporel M2 V4.3
+                        valeur: pic suivi d'un repli probable
+                        unite: profil
+                        pays: null
+                        source:
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
+                          date: 12/11/2026
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
+                          verifiee: true
+                        demo: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -2032,8 +2095,8 @@ paths:
                     disponible: true
                     nom: Yuzu
                     famille: fruite
-                    statut: signal_faible
-                    pourquoi: L'intérêt recule dans 4 pays sur 5 depuis 12 mois.
+                    statut: a_trancher
+                    pourquoi: Le modèle M2 V4.3 classe « tendance » avec un profil incertain (score d'orientation 68/100).
                     origine:
                       pays: KR
                       nomPays: Corée du Sud
@@ -2056,7 +2119,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 96
+                    score: 68
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -2073,8 +2136,8 @@ paths:
                       - champ: origine.ville
                         raison: Google Trends est collecté par pays, pas par ville.
                     description:
-                      Recherchée dans 5 pays sur 5 depuis 2020-03 ; le modèle M2 la classe « durable » (96 %).
-                      Données au 2026-10-31.
+                      Recherchée dans 5 pays sur 5 depuis 2020-03 ; le modèle M2 V4.3 (expérimental) la classe
+                      « tendance », profil « profil incertain ». Données au 2026-10-31.
                     signaux:
                       - libelle: Indice de recherche (octobre 2026)
                         valeur: 62.0
@@ -2196,24 +2259,35 @@ paths:
                           url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv
                           verifiee: true
                         demo: false
-                      - libelle: Probabilité « durable » (M2)
-                        valeur: 96
-                        unite: '%'
+                      - libelle: Score d'orientation M2 V4.3 (non calibré, pas une probabilité)
+                        valeur: 68
+                        unite: /100
                         pays: null
                         source:
-                          titre: Prédictions hors échantillon M2 (30 cas)
-                          editeur: Équipe G22 — sillage-ml
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
                           date: 12/11/2026
-                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                           verifiee: true
-                        demo: false
+                        demo: true
+                      - libelle: Profil temporel M2 V4.3
+                        valeur: profil incertain
+                        unite: profil
+                        pays: null
+                        source:
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
+                          date: 12/11/2026
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
+                          verifiee: true
+                        demo: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -2225,8 +2299,8 @@ paths:
                     disponible: true
                     nom: Ube
                     famille: gourmand
-                    statut: signal_fort
-                    pourquoi: L'intérêt progresse dans 5 pays sur 5 depuis 12 mois.
+                    statut: a_trancher
+                    pourquoi: 'Le modèle M2 V4.3 classe « tendance » mais signale : ambiguïté détectée, revue nécessaire.'
                     origine:
                       pays: AE
                       nomPays: Émirats arabes unis
@@ -2249,7 +2323,7 @@ paths:
                     nbPays: 5
                     notes: null
                     matieres: null
-                    score: 100
+                    score: 73
                     miseAJour: '2026-10-31'
                     demo: false
                     manquants:
@@ -2266,8 +2340,8 @@ paths:
                       - champ: origine.ville
                         raison: Google Trends est collecté par pays, pas par ville.
                     description:
-                      Recherchée dans 5 pays sur 5 depuis 2020-05 ; le modèle M2 la classe « durable » (100 %).
-                      Données au 2026-10-31.
+                      Recherchée dans 5 pays sur 5 depuis 2020-05 ; le modèle M2 V4.3 (expérimental) la classe
+                      « tendance », profil « persistance observée ». Données au 2026-10-31.
                     signaux:
                       - libelle: Indice de recherche (octobre 2026)
                         valeur: 54.0
@@ -2389,24 +2463,35 @@ paths:
                           url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv
                           verifiee: true
                         demo: false
-                      - libelle: Probabilité « durable » (M2)
-                        valeur: 100
-                        unite: '%'
+                      - libelle: Score d'orientation M2 V4.3 (non calibré, pas une probabilité)
+                        valeur: 73
+                        unite: /100
                         pays: null
                         source:
-                          titre: Prédictions hors échantillon M2 (30 cas)
-                          editeur: Équipe G22 — sillage-ml
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
                           date: 12/11/2026
-                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m2_classifier_v2/artifacts/comparison_v2/predictions_30_oof.csv
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
                           verifiee: true
-                        demo: false
+                        demo: true
+                      - libelle: Profil temporel M2 V4.3
+                        valeur: persistance observée
+                        unite: profil
+                        pays: null
+                        source:
+                          titre: M2 V4.3 – accord avec les 30 cas historiques (non indépendant)
+                          editeur: Équipe G22 — sillage-ia
+                          date: 12/11/2026
+                          url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/sillage-ia/blob/main/M2/SILLAGE_M2_V4/v43/runs/v43_dev_001/04_audit_reel_23_et_historique_30/historique_30_accord_non_independant.csv
+                          verifiee: true
+                        demo: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -3277,12 +3362,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -4095,12 +4180,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -4414,12 +4499,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -5137,12 +5222,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -5895,12 +5980,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6205,12 +6290,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/rolling_states_monthly.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6305,12 +6390,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6381,12 +6466,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6457,12 +6542,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6533,12 +6618,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6609,12 +6694,12 @@ paths:
                         url: https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m3_forecasting/artifacts/m3_fenetres_v03/forecast_last_value_with_state.csv
                         verifiee: true
                     meta:
-                      versionContrat: 0.3.0
-                      genereLe: '2026-12-01T18:00:00+01:00'
+                      versionContrat: 0.3.1
+                      genereLe: '2026-12-02T10:00:00+01:00'
                       dureeMs: 0
                       source: precalculee
                       modeles:
-                        m2: random_forest 2.1.0-comparison-experimental
+                        m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                         m3: m3_v0.3_rolling (last_value)
                         m4: m4_crossmarket v0.1
                       degradations: []
@@ -6635,7 +6720,7 @@ paths:
                 $ref: '#/components/schemas/Sante'
               example:
                 status: degrade
-                versionContrat: 0.3.0
+                versionContrat: 0.3.1
                 modules:
                   m1: ok
                   m2: ok
@@ -6672,12 +6757,12 @@ paths:
                     miseAJour: null
                     raison: 'Pas de données historiques réutilisables à 0 € (issue #133).'
                 meta:
-                  versionContrat: 0.3.0
-                  genereLe: '2026-12-01T18:00:00+01:00'
+                  versionContrat: 0.3.1
+                  genereLe: '2026-12-02T10:00:00+01:00'
                   dureeMs: 0
                   source: calculee
                   modeles:
-                    m2: random_forest 2.1.0-comparison-experimental
+                    m2: M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)
                     m3: m3_v0.3_rolling (last_value)
                     m4: m4_crossmarket v0.1
                   degradations: []
@@ -6916,14 +7001,18 @@ components:
           type: integer
           minimum: 0
           maximum: 100
-          description: Probabilité « durable » de M2 × 100, arrondie. Score non calibré.
+          description:
+            "Score d'orientation M2 V4.3 × 100 (0 = profil buzz, 100 = profil tendance). Non calibré : ce n'est
+            pas une probabilité."
         fiabilite:
           type: string
           enum:
             - faible
             - moyenne
             - elevee
-          description: elevee si |p − 0,5| ≥ 0,4 et au moins 4 pays ; moyenne si |p − 0,5| ≥ 0,2 ; sinon faible
+          description:
+            faible si M2 V4.3 demande une revue ou si le profil est incertain ; moyenne si la classification est
+            exploitable avec un profil clair. Jamais « elevee » tant que M2 n'est pas validé sur de vrais concepts.
         explicationFiabilite:
           type: string
         raisons:
@@ -7232,8 +7321,8 @@ components:
             - eteint
             - null
           description:
-            'eteint : M2 < 35 % et ≤ 5 % du pic partout ; a_trancher : M2 entre 35 et 65 % ; signal_fort : M2 >
-            65 % et hausse > 2 points sur 12 mois dans ≥ 2 pays ; sinon signal_faible'
+            'eteint : M2 V4.3 « buzz », score < 35 et ≤ 5 % du pic partout ; a_trancher : M2 V4.3 demande une revue
+            (ambiguïté, qualité) ou profil incertain ; signal_fort : hausse > 2 points sur 12 mois dans ≥ 2 pays ; sinon signal_faible'
         pourquoi:
           type:
             - string
@@ -7279,7 +7368,9 @@ components:
             - 'null'
           minimum: 0
           maximum: 100
-          description: Probabilité « durable » M2 × 100
+          description:
+            "Score d'orientation M2 V4.3 × 100 (0 = profil buzz, 100 = profil tendance), non calibré : pas une
+            probabilité"
         miseAJour:
           type:
             - string
