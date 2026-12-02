@@ -143,26 +143,11 @@ export const TENDANCES = [
   },
 ];
 
-async function main() {
-  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
-  const db = drizzle(pool);
-  // En production (ADR 0019) : une base déjà semée garde ses analyses et décisions
-  if (process.argv.includes('--si-vide')) {
-    const { rows } = await pool.query(
-      'select count(*)::int as n from tendances',
-    );
-    if ((rows[0] as { n: number }).n > 0) {
-      console.log('Base déjà semée : rien à faire');
-      await pool.end();
-      return;
-    }
-  }
-  await db.execute(sql`TRUNCATE tendances RESTART IDENTITY CASCADE`);
-  await db.insert(tendances).values(TENDANCES);
-  console.log(`${TENDANCES.length} tendances de démonstration insérées`);
-
-  // Première copie du catalogue (ADR 0017) : les exemples du contrat Data
-  // v0.3.0, pour que la démo marche sans le service ; il la remplace dès qu'il répond
+// Caches des réponses du service Data (ADR 0017, ADR 0019) : catalogue,
+// analyses précalculées, courbes, prévisions et santé, tirés des exemples du
+// contrat. Ce ne sont que des copies : les rafraîchir n'efface aucune décision.
+async function rafraichirCaches(db: ReturnType<typeof drizzle>) {
+  // Première copie du catalogue : le service la remplace dès qu'il répond
   const dossier = join(import.meta.dirname, '../test/fixtures/contrat-v0.3');
   const lire = (f: string) =>
     JSON.parse(readFileSync(join(dossier, f), 'utf8'));
@@ -222,6 +207,29 @@ async function main() {
   console.log(
     `Courbes, prévisions et santé du contrat copiées (${copies.length})`,
   );
+}
+
+async function main() {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const db = drizzle(pool);
+  // En production (ADR 0019) : une base déjà semée garde ses analyses et décisions
+  if (process.argv.includes('--si-vide')) {
+    const { rows } = await pool.query(
+      'select count(*)::int as n from tendances',
+    );
+    if ((rows[0] as { n: number }).n > 0) {
+      // Nouvelle version du contrat : les caches suivent, le reste est gardé
+      await rafraichirCaches(db);
+      console.log('Base déjà semée : caches rafraîchis, données conservées');
+      await pool.end();
+      return;
+    }
+  }
+  await db.execute(sql`TRUNCATE tendances RESTART IDENTITY CASCADE`);
+  await db.insert(tendances).values(TENDANCES);
+  console.log(`${TENDANCES.length} tendances de démonstration insérées`);
+
+  await rafraichirCaches(db);
 
   // Compte de démonstration (ADR 0012) : valeurs de test, jamais un vrai compte
   await db

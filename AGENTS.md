@@ -7,7 +7,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 - Démo complète : `docker compose up` (base, API sur le port 3000, front sur le port 5173), ADR 0010.
 - Dans le dev container : `npm run db:migrate -w api`, `npm run db:seed -w api`, puis `npm run dev`.
 - `curl -s localhost:3000/api/health` doit répondre `"status":"ok"`.
-- En ligne : une image (`Dockerfile`) sur Render, base chez Neon, guide dans `docs/deploiement.md` (ADR 0019). L'image joue `db:migrate:prod` et `db:seed:prod` (seed si la base est vide) ; `ANALYSE_CACHE=actif` sert les analyses précalculées de la Data.
+- En ligne : une image (`Dockerfile`) sur Render, base chez Neon, guide dans `docs/deploiement.md` (ADR 0019). L'image joue `db:migrate:prod` et `db:seed:prod` (tendances et compte de démo si la base est vide, caches des réponses Data rafraîchis à chaque démarrage) ; `ANALYSE_CACHE=actif` sert les analyses précalculées de la Data.
 - Avant de dire « fini » : `npm run lint`, `npm run format:check`, `npm run build`, `npm test`. Ce sont les contrôles du job `qualite` (`.github/workflows/ci.yml`). La CI exige aussi `audit` (`npm audit --omit=dev --audit-level=high`), `secrets` (Gitleaks) et `codeql` (ADR 0018).
 
 ## Règles
@@ -15,7 +15,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 - API NestJS dans `api/src/` : un module par domaine (`tendances/`, `analyses/`), préfixe `/api` posé par `configure-app.ts`.
 - Schéma dans `api/src/db/schema.ts` ; après une modification, `npm run db:generate -w api` crée la migration dans `api/drizzle/` (ADR 0006). `db/init/` ne crée que la base vide.
 - Toute entrée de l'API est validée par un schéma Zod, `@Body({ schema })` ou `@Param(..., { schema })` (ADR 0008).
-- L'analyse vient de l'interface `AnalyseProvider`, implémentée par `AnalyseSillage` (ADR 0017) : le service Data désigné par `DATA_URL` (`api/.env`), selon `ia/openapi.yaml` v0.3.0, puis ses replis (analyse précalculée, dernière copie en base, `AnalyseSimulee` en `mode: "dummy"`). Sans `DATA_URL`, l'API simule (ADR 0005).
+- L'analyse vient de l'interface `AnalyseProvider`, implémentée par `AnalyseSillage` (ADR 0017) : le service Data désigné par `DATA_URL` (`api/.env`), selon `ia/openapi.yaml` v0.3.1, puis ses replis (analyse précalculée, dernière copie en base, `AnalyseSimulee` en `mode: "dummy"`). Sans `DATA_URL`, l'API simule (ADR 0005).
 - Front Next.js dans `web/app/`, composants daisyUI (ADR 0009) ; la logique testable va dans `web/lib/` avec son `*.spec.ts`.
 - Front traduit avec next-intl (ADR 0016) : pages sous `web/app/[locale]/`, textes dans `web/messages/fr.json` et `en.json`, liens et navigation depuis `web/i18n/navigation.ts`.
 - Le front n'appelle que `/api/…` (`web/lib/api.ts`) ; Next.js relaie vers `API_URL`.

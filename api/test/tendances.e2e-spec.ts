@@ -26,10 +26,10 @@ describe('Tendances (e2e)', () => {
     expect(pistache).toMatchObject({
       nom: 'Pistache',
       famille: 'gourmand',
-      statut: 'signal_faible',
+      statut: 'a_trancher',
       pourquoi: expect.any(String),
       origine: { pays: 'JP', nomPays: 'Japon', ville: null },
-      score: 80,
+      score: 66,
       demo: true,
       suivie: expect.any(Boolean),
     });
