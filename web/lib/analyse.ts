@@ -55,6 +55,8 @@ export type Verdict = {
   reserve: string | null;
   statut: 'propose' | 'valide' | 'modifie';
   final: 'buzz' | 'durable' | null;
+  // Suivre, Surveiller ou Ne pas suivre (maquette finale) ; null avant elle
+  decision?: 'suivre' | 'surveiller' | 'ignorer' | null;
   justification: string | null;
   decidePar: string | null;
   decideLe: string | null;
