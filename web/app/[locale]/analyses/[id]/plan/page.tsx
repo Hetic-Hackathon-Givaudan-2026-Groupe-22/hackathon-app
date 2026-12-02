@@ -1,8 +1,9 @@
+import { titreOnglet } from '@/lib/titre';
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
 import { PlanAction } from './plan-action';
 
-export const metadata = { title: "Plan d'action · Sillage" };
+export const generateMetadata = titreOnglet('onglet_plan');
 
 async function Plan({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -14,10 +15,8 @@ export default function PagePlan({
 }: PageProps<'/[locale]/analyses/[id]/plan'>) {
   const t = useTranslations();
   return (
-    <section className="view narrow" style={{ maxWidth: 1260 }}>
-      <Suspense fallback={<p className="note">{t('chargement')}</p>}>
-        <Plan params={params} />
-      </Suspense>
-    </section>
+    <Suspense fallback={<p className="note">{t('chargement')}</p>}>
+      <Plan params={params} />
+    </Suspense>
   );
 }

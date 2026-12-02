@@ -22,7 +22,7 @@ export type Plan = {
   score: number;
   decideLe: string;
   equipes: Equipe[];
-  disponibles: { cle: string; nom: string }[];
+  disponibles: { cle: string; nom: string; destinataire: string }[];
 };
 
 export const CHIP_PRIORITE: Record<Action['priorite'], string> = {
@@ -37,20 +37,20 @@ export function chipUrgence(urgence: string): string {
   return 'off';
 }
 
-// Icône d'équipe du prototype : une lettre sur un fond pastel
+// Icône d'équipe de la maquette finale : une lettre sur un fond sombre teinté
 const ICONES: Record<string, [string, string]> = {
-  achats: ['A', '#FFF4D6'],
-  commerciaux: ['C', '#E3EEFF'],
-  marketing: ['M', '#FDE3EA'],
-  labos: ['L', '#DDF3E8'],
-  qualite: ['Q', '#F1F2F6'],
-  finance: ['F', '#E8ECFB'],
-  supply: ['S', '#E2F1FB'],
-  region: ['D', '#F4E8FA'],
+  achats: ['A', '#433614'],
+  commerciaux: ['C', '#35373D'],
+  marketing: ['M', '#431420'],
+  labos: ['L', '#3D4147'],
+  qualite: ['Q', '#34373C'],
+  finance: ['F', '#35373D'],
+  supply: ['S', '#35373D'],
+  region: ['D', '#331443'],
 };
 
 export function iconeEquipe(cle: string): [string, string] {
-  return ICONES[cle] ?? ['·', '#F1F2F6'];
+  return ICONES[cle] ?? ['·', '#34373C'];
 }
 
 // « 2026-11-19 » -> « 19/11 »
@@ -65,19 +65,19 @@ export const CANAUX = [
     cle: 'email',
     nom: 'E-mail',
     aide: 'Adresses séparées par des virgules',
-    ico: ['@', '#E3EEFF'],
+    ico: ['@', '#433114'],
   },
   {
     cle: 'teams',
     nom: 'Teams',
     aide: 'Noms ou canaux, séparés par des virgules',
-    ico: ['T', '#E8ECFB'],
+    ico: ['T', '#35373D'],
   },
   {
     cle: 'slack',
     nom: 'Slack',
     aide: 'Canaux, séparés par des virgules',
-    ico: ['#', '#FDE3EA'],
+    ico: ['#', '#331443'],
   },
 ] as const;
 
@@ -93,4 +93,10 @@ export function listeDestinataires(saisie: string): string[] {
         .filter(Boolean),
     ),
   ];
+}
+
+// « 2026-11-19 » -> « 19/11/2026 »
+export function dateCourte(iso: string): string {
+  const [a, m, j] = iso.split('-');
+  return `${j}/${m}/${a}`;
 }

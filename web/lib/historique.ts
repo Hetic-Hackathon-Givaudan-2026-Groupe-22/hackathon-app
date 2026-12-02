@@ -5,6 +5,8 @@ export type Decision = {
   tendance: { slug: string; nom: string };
   propose: 'buzz' | 'durable';
   retenu: 'buzz' | 'durable';
+  // Suivre, Surveiller ou Ne pas suivre (maquette finale) ; null avant elle
+  decision?: 'suivre' | 'surveiller' | 'ignorer' | null;
   statut: 'valide' | 'modifie';
   score: number;
   justification: string | null;

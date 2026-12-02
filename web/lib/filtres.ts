@@ -10,6 +10,10 @@ export type Filtres = {
   duree: '' | 'courte' | 'longue';
   note: string;
   matiere: string;
+  // Code ISO2 d'un pays touché : départ, présence ou prochain marché (US-59)
+  pays: string;
+  // Année du premier signal (US-59)
+  debut: string;
 };
 
 export type CleFiltre = keyof Filtres;
@@ -22,6 +26,8 @@ export const SANS_FILTRE: Filtres = {
   duree: '',
   note: '',
   matiere: '',
+  pays: '',
+  debut: '',
 };
 
 // Les 5 marchés suivis par la Data, regroupés par région
@@ -64,8 +70,29 @@ export function correspond(t: TendanceResume, f: Filtres): boolean {
     if (courte !== (f.duree === 'courte')) return false;
   }
   if (f.note && !t.notes?.includes(f.note)) return false;
+  if (f.pays && !paysDe(t).includes(f.pays)) return false;
+  if (f.debut && anneeDebut(t) !== f.debut) return false;
   if (f.matiere && !t.matieres?.includes(f.matiere)) return false;
   return true;
+}
+
+// Les pays où la tendance part, est présente ou est attendue
+export function paysDe(t: TendanceResume): string[] {
+  return [
+    ...new Set(
+      [t.origine, ...t.destinations, ...t.prochains]
+        .filter((l): l is Lieu => l !== null)
+        .map((l) => l.pays),
+    ),
+  ];
+}
+
+// Année du premier signal : la date des données moins la durée, null si inconnue
+export function anneeDebut(t: TendanceResume): string | null {
+  if (!t.miseAJour || t.dureeMois === null) return null;
+  const d = new Date(`${t.miseAJour}T00:00:00Z`);
+  d.setUTCMonth(d.getUTCMonth() - t.dureeMois);
+  return String(d.getUTCFullYear());
 }
 
 export function filtrer(liste: TendanceResume[], f: Filtres) {
@@ -90,9 +117,14 @@ export function compter(
 // pas encore reçue de la Data (null) n'est pas proposée
 export function valeursDe(
   liste: TendanceResume[],
-  cle: 'famille' | 'statut' | 'note' | 'matiere',
+  cle: 'famille' | 'statut' | 'note' | 'matiere' | 'pays' | 'debut',
 ): string[] {
+  if (cle === 'debut') {
+    const annees = liste.map(anneeDebut).filter((a): a is string => !!a);
+    return [...new Set(annees)].sort().reverse();
+  }
   const vals = liste.flatMap((t) => {
+    if (cle === 'pays') return paysDe(t);
     if (cle === 'note') return t.notes ?? [];
     if (cle === 'matiere') return t.matieres ?? [];
     return t[cle] === null ? [] : [t[cle]];

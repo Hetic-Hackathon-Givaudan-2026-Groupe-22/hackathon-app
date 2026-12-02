@@ -96,7 +96,13 @@ export function PoudreOuverture() {
 
     return {
       preparer(x, w, h) {
-        P = new Poudre(x, w, h, { fade: 0.028, max: 4200, clean: 40 });
+        P = new Poudre(x, w, h, {
+          clear: true,
+          max: 3000,
+          rmax: 2.2,
+          rmin: 0.6,
+          decay: 0.988,
+        });
         // Sans animation : une trace figée, dessinée une fois
         if (mouvementReduit()) for (let i = 0; i < 160; i++) image();
       },

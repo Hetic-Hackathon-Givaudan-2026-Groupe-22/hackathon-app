@@ -5,16 +5,23 @@ import { hacher, verifier } from '../auth/mot-de-passe.js';
 import { DRIZZLE, type Database } from '../database/database.module.js';
 import { suivis, tendances, utilisateurs } from '../db/schema.js';
 
-// Les métiers proposés à l'onboarding et dans le profil (US-05)
-export const METIERS = [
-  'Consumer Insights',
-  'Marketing',
-  'Achats',
-  'Aromaticien',
-  'Parfumeur',
-  'Développement produit',
-  'Direction',
+// Divisions et régions du profil (US-51), comme dans la maquette finale
+export const DIVISIONS = ['Taste & Wellbeing', 'Fragrance & Beauty'] as const;
+export const REGIONS = [
+  'Europe',
+  'Afrique et Moyen-Orient',
+  'Asie-Pacifique',
+  'Amérique du Nord',
+  'Amérique latine',
 ] as const;
+
+export type ModifProfil = {
+  nom?: string;
+  metier?: string;
+  division?: string;
+  region?: string;
+  langue?: string;
+};
 
 @Injectable()
 export class CompteService {
@@ -22,14 +29,15 @@ export class CompteService {
 
   async modifierProfil(
     id: number,
-    modif: { metier?: string; langue?: string },
+    modif: ModifProfil,
   ): Promise<UtilisateurPublic> {
     const [u] = await this.db
       .update(utilisateurs)
-      .set({
-        ...(modif.metier !== undefined && { metier: modif.metier }),
-        ...(modif.langue !== undefined && { langue: modif.langue }),
-      })
+      .set(
+        Object.fromEntries(
+          Object.entries(modif).filter(([, v]) => v !== undefined),
+        ),
+      )
       .where(eq(utilisateurs.id, id))
       .returning();
     return publier(u);

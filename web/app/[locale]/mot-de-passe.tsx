@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { apiPut } from '@/lib/api';
 import { MOT_DE_PASSE_MIN } from '@/lib/session';
-import { ChampMotDePasse } from '../champ-mot-de-passe';
+import { ChampMotDePasse } from './champ-mot-de-passe';
 
 // US-04 : l'ancien mot de passe, puis le nouveau deux fois
 export function ChangerMotDePasse() {

@@ -43,12 +43,37 @@ describe('Métier (e2e)', () => {
     expect(moi.body.metier).toBe('Parfumeur');
   });
 
-  it('un métier hors de la liste est refusé (400)', async () => {
-    await request(app.getHttpServer())
+  it('poste vide, division ou région inconnue : refusés (400)', async () => {
+    for (const corps of [
+      { metier: '  ' },
+      { division: 'Spatial' },
+      { region: 'Lune' },
+      {},
+    ])
+      await request(app.getHttpServer())
+        .patch('/api/moi')
+        .set('Cookie', cookie)
+        .send(corps)
+        .expect(400);
+  });
+
+  it('nom, poste, division et région enregistrés ensemble (US-51)', async () => {
+    const res = await request(app.getHttpServer())
       .patch('/api/moi')
       .set('Cookie', cookie)
-      .send({ metier: 'Astronaute' })
-      .expect(400);
+      .send({
+        nom: 'Constance Martin',
+        metier: 'Consumer Insights',
+        division: 'Taste & Wellbeing',
+        region: 'Asie-Pacifique',
+      })
+      .expect(200);
+    expect(res.body).toMatchObject({
+      nom: 'Constance Martin',
+      metier: 'Consumer Insights',
+      division: 'Taste & Wellbeing',
+      region: 'Asie-Pacifique',
+    });
   });
 
   it('sans session : 401', async () => {

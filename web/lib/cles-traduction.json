@@ -316,5 +316,13 @@
   "Signal faible détecté": "signal_faible_detecte",
   "Sillage qui s’étend": "sillage_qui_s_etend",
   "Installée": "installee",
-  "En repli": "en_repli"
+  "En repli": "en_repli",
+  "Pays": "pays_filtre",
+  "Tous les pays": "tous_les_pays",
+  "Date de début": "date_de_debut",
+  "Japon": "pays_jp",
+  "Corée du Sud": "pays_kr",
+  "Émirats arabes unis": "pays_ae",
+  "États-Unis": "pays_us",
+  "France": "pays_fr"
 }
