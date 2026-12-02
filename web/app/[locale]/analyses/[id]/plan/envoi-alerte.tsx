@@ -1,11 +1,17 @@
 'use client';
 
 import { useTd } from '@/lib/traduction';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { apiPost } from '@/lib/api';
-import { formatDateHeure } from '@/lib/format';
-import { type Canal, CANAUX, listeDestinataires, type Plan } from '@/lib/plan';
+import {
+  type Canal,
+  CANAUX,
+  dateCourte,
+  type Equipe,
+  listeDestinataires,
+  type Plan,
+} from '@/lib/plan';
 import { libelleVerdict } from '@/lib/verdict';
 
 type Confirmation = {
@@ -15,35 +21,53 @@ type Confirmation = {
   simule: boolean;
 };
 
-// US-29 : choisir un canal et des destinataires, relire l'aperçu, envoyer.
-// L'envoi est simulé et le dit clairement (ADR 0015).
-export function EnvoiAlerte({ id, plan }: { id: string; plan: Plan }) {
+// « Message à l'équipe » de la maquette finale (sendCard) : le canal, le
+// message prérempli, « Envoyer à ce pôle ». L'alerte est enregistrée par
+// l'API ; l'envoi lui-même est simulé et le dit (US-29, ADR 0015).
+export function EnvoiAlerte({
+  id,
+  plan,
+  equipe,
+  envoye,
+  onEnvoye,
+}: {
+  id: string;
+  plan: Plan;
+  equipe: Equipe;
+  envoye: boolean;
+  onEnvoye: (canal: string) => void;
+}) {
   const td = useTd();
-  const locale = useLocale();
   const t = useTranslations();
-  const [canal, setCanal] = useState<Canal>('email');
+  const [canal, setCanal] = useState<Canal>('teams');
   const [saisie, setSaisie] = useState('');
+  const a0 = equipe.actions[0];
+  const [message, setMessage] = useState(() =>
+    t('plan_message_modele', {
+      tendance: plan.tendance,
+      verdict: td(libelleVerdict(plan.verdict)).toLowerCase(),
+      conclusion: equipe.conclusion,
+      action: (a0?.texte ?? '').toLowerCase(),
+      date: a0 ? dateCourte(a0.echeance) : '',
+    }),
+  );
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
-  const [ok, setOk] = useState<Confirmation | null>(null);
-  const destinataires = listeDestinataires(saisie);
-  const lien =
-    typeof window === 'undefined'
-      ? `/analyses/${id}`
-      : `${window.location.origin}/analyses/${id}`;
-  const nomCanal = CANAUX.find((c) => c.cle === canal)!.nom;
+  // Teams et Slack : le destinataire du pôle ; l'e-mail demande des adresses
+  const destinataires =
+    canal === 'email' ? listeDestinataires(saisie) : [equipe.destinataire];
+  const nomCanal = td(CANAUX.find((c) => c.cle === canal)!.nom);
 
   async function envoyer() {
     setEnvoi(true);
     setErreur(null);
-    setOk(null);
+    const lien = `${window.location.origin}/analyses/${id}`;
     try {
-      setOk(
-        await apiPost<Confirmation>(
-          `/analyses/${encodeURIComponent(id)}/plan/alertes`,
-          { canal, destinataires, lien },
-        ),
+      await apiPost<Confirmation>(
+        `/analyses/${encodeURIComponent(id)}/plan/alertes`,
+        { canal, destinataires, lien },
       );
+      onEnvoye(nomCanal);
     } catch (e) {
       setErreur((e as Error).message);
     } finally {
@@ -53,107 +77,72 @@ export function EnvoiAlerte({ id, plan }: { id: string; plan: Plan }) {
 
   return (
     <div className="card" id="sendCard">
-      <div className="phead">
-        <div>
-          <div className="eyebrow">{t('prevenir_les_equipes')}</div>
-          <h3>{t('envoyer_une_alerte')}</h3>
-        </div>
-        <span className="chip wait">{t('envoi_simule')}</span>
+      <h3>{t('plan_envoyer_a', { nom: equipe.nom })}</h3>
+      <div className="note">
+        {t('plan_destinataire')}{' '}
+        <b style={{ color: 'var(--ink)' }}>{equipe.destinataire}</b>
       </div>
-
-      <div className="channels" role="radiogroup" aria-label={t('canal')}>
+      <div className="chs" id="chs" role="radiogroup" aria-label={t('canal')}>
         {CANAUX.map((c) => (
           <button
             key={c.cle}
             type="button"
             role="radio"
             aria-checked={canal === c.cle}
-            className="ch"
-            onClick={() => {
-              setCanal(c.cle);
-              setOk(null);
-            }}
+            className={`chx${envoye && canal === c.cle ? ' sent' : ''}`}
+            data-c={c.nom}
+            onClick={() => setCanal(c.cle)}
           >
             <span className="ico" style={{ background: c.ico[1] }}>
               {c.ico[0]}
             </span>
-            <span className="t">
-              <b>{td(c.nom)}</b>
-              <span>{td(c.aide)}</span>
-            </span>
-            <span className="tick">{t('choisi')}</span>
+            {td(c.nom)}
           </button>
         ))}
       </div>
-
-      <div className="fld">
-        <label htmlFor="destinataires">{t('destinataires')}</label>
-        <textarea
-          id="destinataires"
-          rows={2}
-          value={saisie}
-          onChange={(e) => {
-            setSaisie(e.target.value);
-            setOk(null);
-          }}
-          placeholder={
-            canal === 'email'
-              ? 'achats@givaudan.com, kam@givaudan.com'
-              : 'Équipe achats, #tendances'
-          }
-        />
-      </div>
-
-      <div className="preview" aria-label={t('apercu_de_l_alerte')}>
-        <span className="eyebrow">
-          {t('apercu')} {nomCanal}
-        </span>
-        <div className="row">
-          <span>{t('tendance')}</span>
-          <b>{plan.tendance}</b>
-        </div>
-        <div className="row">
-          <span>{t('verdict')}</span>
-          <b>{td(libelleVerdict(plan.verdict))}</b>
-        </div>
-        <div className="row">
-          <span>{t('score')}</span>
-          <b>{plan.score}/100</b>
-        </div>
-        <div className="row">
-          <span>{t('lien_vers_l_analyse')}</span>
-          <a href={lien} className="lnk">
-            {lien}
-          </a>
-        </div>
-      </div>
-
+      {canal === 'email' && (
+        <>
+          <label className="eyebrow" htmlFor="pdest">
+            {t('destinataires')}
+          </label>
+          <input
+            id="pdest"
+            value={saisie}
+            onChange={(e) => setSaisie(e.target.value)}
+            placeholder={td(CANAUX.find((c) => c.cle === canal)!.aide)}
+          />
+        </>
+      )}
+      <label className="eyebrow" htmlFor="pmsg">
+        {t('plan_message')}
+      </label>
+      <textarea
+        id="pmsg"
+        rows={10}
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
+      />
+      <p className="note" style={{ margin: 0 }}>
+        {t('plan_joint_note')}
+      </p>
       {erreur && (
         <p className="hint" role="alert">
           {erreur}
         </p>
       )}
-      {ok && (
-        <p role="status" className="reserve" style={{ marginTop: 0 }}>
-          <b>{t('envoi_simule_2')}</b>{' '}
-          {t('rien_n_est_parti_alerte_enregistree_pour')}{' '}
-          {td(CANAUX.find((c) => c.cle === ok.canal)?.nom ?? '')}, {ok.nombre}{' '}
-          {t('destinataire')}
-          {ok.nombre > 1 ? 's' : ''}
-          {t('le')} {formatDateHeure(ok.envoyeeLe, locale)}.
-        </p>
-      )}
-      <div>
-        <button
-          className="btn"
-          onClick={envoyer}
-          disabled={envoi || destinataires.length === 0}
-        >
-          {envoi
-            ? td('Envoi…')
-            : `${td('Envoyer à')} ${destinataires.length} ${td(destinataires.length > 1 ? 'destinataires' : 'destinataire')}`}
-        </button>
-      </div>
+      <button
+        className={`btn${envoye ? ' ok' : ''}`}
+        id="sendOne"
+        type="button"
+        onClick={envoyer}
+        disabled={envoi || destinataires.length === 0}
+      >
+        {envoi
+          ? td('Envoi…')
+          : envoye
+            ? t('plan_renvoyer')
+            : t('plan_envoyer_pole')}
+      </button>
     </div>
   );
 }

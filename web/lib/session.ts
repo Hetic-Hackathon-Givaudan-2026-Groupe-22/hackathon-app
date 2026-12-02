@@ -16,6 +16,8 @@ export type Utilisateur = {
   email: string;
   nom: string;
   metier: string | null;
+  division: string | null;
+  region: string | null;
   langue: string;
 };
 

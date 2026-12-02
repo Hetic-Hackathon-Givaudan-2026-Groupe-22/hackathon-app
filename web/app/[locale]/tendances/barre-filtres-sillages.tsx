@@ -18,15 +18,18 @@ import {
 
 type Option = { valeur: string; libelle: string };
 
-// Les sept filtres du design, chacun en pastille qui ouvre sa liste (US-11)
+// Les filtres, chacun en pastille qui ouvre sa liste (US-11, US-41, US-59) ;
+// cles choisit lesquels montrer, dans quel ordre
 export function BarreFiltresSillages({
   toutes,
   filtres,
   onChange,
+  cles,
 }: {
   toutes: TendanceResume[];
   filtres: Filtres;
   onChange: (f: Filtres) => void;
+  cles?: CleFiltre[];
 }) {
   const t = useTranslations();
   const td = useTd();
@@ -96,6 +99,35 @@ export function BarreFiltresSillages({
         ],
       },
       {
+        cle: 'pays',
+        libelle: td('Pays'),
+        options: [
+          { valeur: '', libelle: td('Tous les pays') },
+          ...valeursDe(toutes, 'pays')
+            .map((code) => ({
+              valeur: code,
+              libelle: td(
+                toutes
+                  .flatMap((x) => [
+                    x.origine,
+                    ...x.destinations,
+                    ...x.prochains,
+                  ])
+                  .find((l) => l?.pays === code)?.nomPays ?? code,
+              ),
+            }))
+            .sort((a, b) => a.libelle.localeCompare(b.libelle)),
+        ],
+      },
+      {
+        cle: 'debut',
+        libelle: td('Date de début'),
+        options: [
+          { valeur: '', libelle: td('Toutes') },
+          ...valeursDe(toutes, 'debut').map((a) => ({ valeur: a, libelle: a })),
+        ],
+      },
+      {
         cle: 'duree',
         libelle: td('Durée'),
         options: [
@@ -125,6 +157,9 @@ export function BarreFiltresSillages({
       },
     ];
 
+  const montres = cles
+    ? cles.flatMap((c) => definitions.filter((d) => d.cle === c))
+    : definitions.filter((d) => d.cle !== 'pays' && d.cle !== 'debut');
   const n = filtrer(toutes, filtres).length;
   const actifs = nombreFiltresActifs(filtres);
   const def = ouvert && definitions.find((d) => d.cle === ouvert.cle);
@@ -136,7 +171,7 @@ export function BarreFiltresSillages({
         role="toolbar"
         aria-label={t('filtrer_les_tendances')}
       >
-        {definitions.map((d) => {
+        {montres.map((d) => {
           const actif = filtres[d.cle] !== '';
           const choisi = d.options.find((o) => o.valeur === filtres[d.cle]);
           return (

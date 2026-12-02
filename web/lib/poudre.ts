@@ -31,13 +31,18 @@ export type Grain = {
 };
 
 export type OptionsPoudre = {
-  // Opacité du voile blanc posé à chaque image : plus il est fort, plus la trace est courte
+  // Opacité du voile graphite posé à chaque image : plus il est fort, plus la trace est courte
   fade?: number;
   max?: number;
   // true : le canvas est effacé à chaque image au lieu d'être voilé
   clear?: boolean;
   // Toutes les n images, nettoie les gris résiduels du voile
   clean?: number;
+  // Rayon des grains, entre rmin et rmin + rmax
+  rmax?: number;
+  rmin?: number;
+  // Estompe de chaque grain par image (sinon 0,97 effacé, 0,985 voilé)
+  decay?: number;
 };
 
 // Taille du canvas calée sur sa taille affichée, en pixels physiques (×2 au plus)
@@ -54,6 +59,7 @@ export function ajusterCanvas(c: HTMLCanvasElement): {
   return { w: r.width, h: r.height };
 }
 
+// Moteur « Powder » de la maquette finale (kit/prototype-html/sillage.html)
 export class Poudre {
   grains: Grain[] = [];
   private frais = true;
@@ -62,6 +68,9 @@ export class Poudre {
   private readonly max: number;
   private readonly clear: boolean;
   private readonly clean: number;
+  private readonly rmax: number;
+  private readonly rmin: number;
+  private readonly decay: number | undefined;
 
   constructor(
     private readonly x: CanvasRenderingContext2D,
@@ -74,6 +83,9 @@ export class Poudre {
     this.max = o.max ?? 2200;
     this.clear = o.clear ?? false;
     this.clean = o.clean ?? 0;
+    this.rmax = o.rmax ?? 3;
+    this.rmin = o.rmin ?? 1;
+    this.decay = o.decay;
   }
 
   emettre(
@@ -92,26 +104,26 @@ export class Poudre {
         vx: (h() - 0.5) * 0.6,
         vy: chute * (h() * 0.8 + 0.2),
         a: 0.9,
-        r: h() * 3 + 1,
+        r: h() * this.rmax + this.rmin,
         c: rgb,
       });
     if (this.grains.length > this.max)
       this.grains.splice(0, this.grains.length - this.max);
   }
 
-  // Une image : voile, puis grains déplacés et dessinés en mélange multiply
+  // Une image : voile graphite (ou effacement), puis grains en mélange « lighter »
   pas(): void {
     const { x, w, h } = this;
     if (!w) return;
     if (this.clear) x.clearRect(0, 0, w, h);
     else {
       if (this.frais) {
-        x.fillStyle = '#fff';
+        x.fillStyle = '#2B2D31';
         x.fillRect(0, 0, w, h);
         this.frais = false;
       }
       x.globalCompositeOperation = 'source-over';
-      x.fillStyle = `rgba(255,255,255,${this.fade})`;
+      x.fillStyle = `rgba(43,45,49,${this.fade})`;
       x.fillRect(0, 0, w, h);
       if (this.clean) {
         this.k++;
@@ -122,10 +134,10 @@ export class Poudre {
         }
       }
     }
-    x.globalCompositeOperation = 'multiply';
+    x.globalCompositeOperation = this.clear ? 'source-over' : 'lighter';
     this.grains = grainsVivants(this.grains, h);
     for (const p of this.grains) {
-      deplacerGrain(p, this.clear);
+      deplacerGrain(p, this.clear, this.decay);
       x.fillStyle = `rgba(${p.c},${p.a})`;
       x.beginPath();
       x.arc(p.x, p.y, p.r, 0, 6.283);
@@ -140,11 +152,11 @@ export function grainsVivants(grains: Grain[], h: number): Grain[] {
   return grains.filter((p) => p.a > 0.03 && p.y < h + 6 && p.y > -20);
 }
 
-export function deplacerGrain(p: Grain, efface: boolean): void {
+export function deplacerGrain(p: Grain, efface: boolean, decay?: number): void {
   p.x += p.vx;
   p.y += p.vy;
   p.vy *= 0.985;
-  p.a *= efface ? 0.97 : 0.985;
+  p.a *= decay ?? (efface ? 0.97 : 0.985);
 }
 
 // Point d'où tombe la poudre à l'ouverture : une courbe de Lissajous qui

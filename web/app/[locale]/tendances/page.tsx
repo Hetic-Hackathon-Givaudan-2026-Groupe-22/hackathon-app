@@ -1,12 +1,9 @@
+import { titreOnglet } from '@/lib/titre';
 import { VueSillages } from './vue-sillages';
 
-export const metadata = { title: 'Sillages · Sillage' };
+export const generateMetadata = titreOnglet('onglet_tendances');
 
-// Étape 1 · Sillages, comme dans le design
+// Étape 1 · Tendances, comme dans la maquette finale
 export default function PageSillages() {
-  return (
-    <section className="view" id="v-sillages">
-      <VueSillages />
-    </section>
-  );
+  return <VueSillages />;
 }

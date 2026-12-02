@@ -264,6 +264,37 @@ export function apres(depart: Date, jours: number): string {
   return d.toISOString().slice(0, 10);
 }
 
+// Pôle créé par l'utilisateur (US-72) : un résumé de l'analyse et deux actions
+export function construirePerso(
+  cle: string,
+  nom: string,
+  destinataire: string,
+  c: Contexte,
+): Equipe {
+  const t = c.tendance.toLowerCase();
+  return {
+    cle,
+    nom,
+    destinataire,
+    urgence: 'À préparer',
+    conclusion: `Tendance « ${c.tendance} » : ${c.verdict === 'durable' ? 'durable' : 'buzz'}. Sillage a préparé un résumé de l'analyse pour ce pôle.`,
+    actions: [
+      {
+        texte: `Lire l'analyse « ${t} » et ses sources`,
+        qui: destinataire,
+        echeance: apres(c.decideLe, 8),
+        priorite: 'Moyenne',
+      },
+      {
+        texte: 'Dire au pôle Consumer Insights si une action est utile',
+        qui: `Pôle ${nom}`,
+        echeance: apres(c.decideLe, 13),
+        priorite: 'Basse',
+      },
+    ],
+  };
+}
+
 export function construireEquipe(cle: string, c: Contexte): Equipe | null {
   const m = MODELES.find((x) => x.cle === cle);
   if (!m) return null;

@@ -35,6 +35,8 @@ export type Maillon = {
   unite?: string | null;
   variationPct?: number | null;
   periode?: string | null;
+  // Pays d'origine du prix relevé (contrat v0.3)
+  origine?: string | null;
   demo?: boolean;
 };
 
@@ -55,6 +57,8 @@ export type Verdict = {
   reserve: string | null;
   statut: 'propose' | 'valide' | 'modifie';
   final: 'buzz' | 'durable' | null;
+  // Suivre, Surveiller ou Ne pas suivre (maquette finale) ; null avant elle
+  decision?: 'suivre' | 'surveiller' | 'ignorer' | null;
   justification: string | null;
   decidePar: string | null;
   decideLe: string | null;

@@ -1,7 +1,9 @@
 import { useTranslations } from 'next-intl';
 import { Suspense } from 'react';
-import type { VueAnalyse } from './resultat-analyse';
 import { SuiviAnalyse } from './suivi-analyse';
+
+// L'écran ouvert sur une analyse : Analyse, Traduction olfactive ou Verdict
+export type VueAnalyse = 'tour' | 'chaine' | 'verdict';
 
 async function Suivi({
   params,

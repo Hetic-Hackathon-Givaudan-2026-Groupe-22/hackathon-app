@@ -177,6 +177,8 @@ export const verdicts = pgTable('verdicts', {
   // propose | valide | modifie (US-25, US-26)
   statut: text('statut').notNull().default('propose'),
   final: text('final'),
+  // suivre | surveiller | ignorer (maquette finale, US-70) ; null avant elle
+  decision: text('decision'),
   justification: text('justification'),
   decidePar: text('decide_par'),
   // Compte qui a décidé (historique, US-30)
@@ -191,7 +193,11 @@ export const utilisateurs = pgTable('utilisateurs', {
   nom: text('nom').notNull(),
   // scrypt$<sel>$<empreinte>, jamais le mot de passe en clair
   motDePasse: text('mot_de_passe').notNull(),
+  // Poste, division et région du profil (US-05, US-51) : ils servent à
+  // prioriser les tendances
   metier: text('metier'),
+  division: text('division'),
+  region: text('region'),
   // fr | en (US-07)
   langue: text('langue').notNull().default('fr'),
   creeLe: timestamp('cree_le', { withTimezone: true }).notNull().defaultNow(),
@@ -220,7 +226,7 @@ export const suivis = pgTable(
   (t) => [primaryKey({ columns: [t.utilisateurId, t.tendanceId] })],
 );
 
-// Équipes retenues dans le plan d'action d'une analyse (US-27, US-28)
+// Équipes du plan d'action d'une analyse (US-27, US-28, US-72)
 export const planEquipes = pgTable(
   'plan_equipes',
   {
@@ -228,7 +234,11 @@ export const planEquipes = pgTable(
       .notNull()
       .references(() => analyses.id, { onDelete: 'cascade' }),
     equipe: text('equipe').notNull(),
+    // Position dans le plan ; -1 = pôle retiré, de nouveau proposé (US-72)
     ordre: integer('ordre').notNull(),
+    // Pôle créé par l'utilisateur : son nom et son destinataire (US-72)
+    nom: text('nom'),
+    destinataire: text('destinataire'),
   },
   (t) => [primaryKey({ columns: [t.analyseId, t.equipe] })],
 );

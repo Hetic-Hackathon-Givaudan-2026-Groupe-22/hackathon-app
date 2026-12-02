@@ -1,49 +1,51 @@
 'use client';
 
-import { useTd } from '@/lib/traduction';
 import { useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { useState } from 'react';
-import { apiPatch, apiPut } from '@/lib/api';
+import { apiPatch } from '@/lib/api';
+import { DIVISIONS, REGIONS } from '@/lib/profil';
 import { useSession, type Utilisateur } from '@/lib/session';
-import { ChoixMetier } from '../choix-metier';
-import { ChoixTendances } from '../choix-tendances';
+import { useTd } from '@/lib/traduction';
 import { Comete } from '../logo';
 
-// Onboarding repris du prototype, juste après la création du compte
-// Étape 1 : le métier (US-05) ; étape 2 : les tendances à suivre (US-06)
+// Onboarding de la maquette finale, juste après la création du compte :
+// nom, poste, division et région, puis les tendances (US-05, US-51)
 export default function Onboarding() {
-  const td = useTd();
   const t = useTranslations();
+  const td = useTd();
   const router = useRouter();
   const { utilisateur, setUtilisateur } = useSession();
-  const [etape, setEtape] = useState<1 | 2>(1);
-  const [metier, setMetier] = useState<string | null>(
-    utilisateur?.metier ?? null,
+  const [nom, setNom] = useState(utilisateur?.nom ?? '');
+  const [poste, setPoste] = useState(
+    utilisateur?.metier ?? 'Consumer Insights',
   );
-  const [choisies, setChoisies] = useState<string[]>([]);
+  const [division, setDivision] = useState(
+    utilisateur?.division ?? DIVISIONS[0],
+  );
+  const [region, setRegion] = useState(utilisateur?.region ?? REGIONS[0]);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
 
-  async function validerMetier() {
-    if (!metier) return;
-    setEnvoi(true);
-    setErreur(null);
-    try {
-      setUtilisateur(await apiPatch<Utilisateur>('/moi', { metier }));
-      setEtape(2);
-    } catch (e) {
-      setErreur((e as Error).message);
-    } finally {
-      setEnvoi(false);
+  async function valider() {
+    const n = nom.trim();
+    if (!n) {
+      document.getElementById('pName')?.focus();
+      return;
     }
-  }
-
-  async function validerTendances() {
     setEnvoi(true);
     setErreur(null);
     try {
-      await apiPut('/moi/suivis', { tendances: choisies });
+      setUtilisateur(
+        await apiPatch<Utilisateur>('/moi', {
+          nom: n,
+          metier: poste.trim() || 'Consumer Insights',
+          division,
+          region,
+        }),
+      );
+      // Le toast « Bienvenue » de la maquette s'affiche sur les tendances
+      sessionStorage.setItem('sillage-bienvenue', n.split(' ')[0]);
       router.push('/tendances');
     } catch (e) {
       setErreur((e as Error).message);
@@ -52,73 +54,84 @@ export default function Onboarding() {
   }
 
   return (
-    <section className="view narrow" style={{ maxWidth: 880 }}>
-      <div className="logo" style={{ marginBottom: 18 }}>
-        <Comete />
-        Sillage
-      </div>
-      <div className="obsteps">
-        <span className={etape === 1 ? 'on' : ''}>{t('1_votre_metier')}</span>
-        <span className={etape === 2 ? 'on' : ''}>{t('2_vos_tendances')}</span>
-      </div>
-
-      {etape === 1 && (
-        <>
+    <section id="v-onboarding" className="view">
+      <div className="narrow" style={{ maxWidth: 880 }}>
+        <div className="logo" style={{ marginBottom: 18 }}>
+          <Comete />
+          Sillage
+        </div>
+        <div id="ob1">
           <div className="eyebrow">{t('bienvenue_sur_sillage')}</div>
-          <h2 className="t">
-            {t('parlez_nous_de_vous')} {utilisateur?.nom.split(' ')[0]}
-          </h2>
-          <p className="lede">
-            {t('sillage_adapte_les_tendances_et_les_plans_d_acti')}
+          <h2 className="t">{t('parlez_nous_de_vous')}</h2>
+          <p className="lede">{t('ob_lede')}</p>
+          <div className="obgrid">
+            <div className="fld">
+              <label htmlFor="pName">{t('ob_nom')}</label>
+              <input
+                id="pName"
+                value={nom}
+                autoComplete="name"
+                onChange={(e) => setNom(e.target.value)}
+              />
+            </div>
+            <div className="fld">
+              <label htmlFor="pRole">{t('ob_poste')}</label>
+              <input
+                id="pRole"
+                value={poste}
+                onChange={(e) => setPoste(e.target.value)}
+              />
+            </div>
+            <div className="fld">
+              <label htmlFor="pDiv">{t('ob_division')}</label>
+              <select
+                id="pDiv"
+                value={division}
+                onChange={(e) => setDivision(e.target.value)}
+              >
+                {DIVISIONS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="fld">
+              <label htmlFor="pReg">{t('ob_region')}</label>
+              <select
+                id="pReg"
+                value={region}
+                onChange={(e) => setRegion(e.target.value)}
+              >
+                {REGIONS.map((r) => (
+                  <option key={r} value={r}>
+                    {td(r)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+          <p className="note" style={{ margin: '18px 0 0' }}>
+            {t('ob_note')}
           </p>
-          <ChoixMetier valeur={metier} onChange={setMetier} />
+          {erreur && (
+            <p className="hint" role="alert">
+              {erreur}
+            </p>
+          )}
           <div className="foot">
             <button
               className="btn"
-              onClick={validerMetier}
-              disabled={!metier || envoi}
+              id="obNext"
+              type="button"
+              disabled={envoi}
+              onClick={valider}
             >
-              {t('continuer')} <span aria-hidden="true">›</span>
+              {t('ob_voir_tendances')}
             </button>
           </div>
-        </>
-      )}
-
-      {etape === 2 && (
-        <>
-          <div className="eyebrow">{t('derniere_etape')}</div>
-          <h2 className="t">{t('quelles_tendances_voulez_vous_suivre')}</h2>
-          <p className="lede">
-            {t('elles_apparaitront_en_premier_dans_la_vue_tendan')}
-          </p>
-          <div style={{ marginTop: 18 }}>
-            <ChoixTendances choisies={choisies} onChange={setChoisies} />
-          </div>
-          <div className="foot">
-            <button
-              className="btn ghost"
-              onClick={() => router.push('/tendances')}
-            >
-              {t('passer_cette_etape')}
-            </button>
-            <button
-              className="btn"
-              onClick={validerTendances}
-              disabled={choisies.length === 0 || envoi}
-            >
-              {t('suivre')} {choisies.length || ''}{' '}
-              {td(choisies.length > 1 ? 'tendances' : 'tendance')}{' '}
-              <span aria-hidden="true">›</span>
-            </button>
-          </div>
-        </>
-      )}
-
-      {erreur && (
-        <p className="hint" role="alert">
-          {erreur}
-        </p>
-      )}
+        </div>
+      </div>
     </section>
   );
 }

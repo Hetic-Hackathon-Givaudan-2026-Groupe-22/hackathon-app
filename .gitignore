@@ -7,6 +7,6 @@ kit
 *.tsbuildinfo
 .next/
 next-env.d.ts
-
+.claude
 # Métadonnées ajoutées par Windows aux fichiers téléchargés
 *:Zone.Identifier

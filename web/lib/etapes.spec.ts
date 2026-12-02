@@ -10,18 +10,17 @@ describe('analyseOuverte', () => {
 });
 
 describe('etapes', () => {
-  it('donne les six étapes du design, dans l’ordre', () => {
+  it('donne les cinq étapes de la maquette, dans l’ordre (US-45)', () => {
     expect(etapes('/tendances').map((e) => e.cle)).toEqual([
-      'etape_sillages',
-      'etape_agents',
-      'etape_constellation',
+      'etape_tendances',
+      'etape_analyse',
+      'etape_traduction',
       'etape_verdict',
-      'etape_alerte',
-      'etape_donnees',
+      'etape_plan',
     ]);
   });
 
-  it('grise les étapes 2 à 5 hors d’une analyse', () => {
+  it('grise les étapes 2 à 5 sans aucune analyse ouverte', () => {
     const e = etapes('/tendances/pistache');
     expect(e.map((x) => x.href)).toEqual([
       '/tendances',
@@ -29,14 +28,24 @@ describe('etapes', () => {
       null,
       null,
       null,
-      '/donnees',
     ]);
     expect(e[0].courante).toBe(true);
   });
 
-  it("relie les étapes 2 à 5 aux sous-routes de l'analyse ouverte", () => {
-    const e = etapes('/analyses/a1/verdict');
-    expect(e.slice(1, 5).map((x) => x.href)).toEqual([
+  it('relie les étapes 2 à 5 à la dernière analyse ouverte (US-46)', () => {
+    const e = etapes('/tendances', 'a9');
+    expect(e.slice(1).map((x) => x.href)).toEqual([
+      '/analyses/a9',
+      '/analyses/a9/constellation',
+      '/analyses/a9/verdict',
+      '/analyses/a9/plan',
+    ]);
+    expect(e.find((x) => x.courante)?.cle).toBe('etape_tendances');
+  });
+
+  it("préfère l'analyse ouverte à la dernière gardée", () => {
+    const e = etapes('/analyses/a1/verdict', 'a9');
+    expect(e.slice(1).map((x) => x.href)).toEqual([
       '/analyses/a1',
       '/analyses/a1/constellation',
       '/analyses/a1/verdict',
@@ -47,8 +56,8 @@ describe('etapes', () => {
     ]);
   });
 
-  it('marque Agents comme courante sur la page de l’analyse', () => {
+  it('marque Analyse comme courante sur la page de l’analyse', () => {
     const e = etapes('/analyses/a1');
-    expect(e.find((x) => x.courante)?.cle).toBe('etape_agents');
+    expect(e.find((x) => x.courante)?.cle).toBe('etape_analyse');
   });
 });

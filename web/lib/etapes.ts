@@ -1,15 +1,15 @@
-// Les six étapes du parcours, comme dans l'en-tête du design Sillage.
-// Les étapes 2 à 5 portent sur une analyse : sans analyse ouverte, elles sont grisées.
+// Les cinq étapes du parcours, nommées par ce qu'on y fait (US-45, maquette finale).
+// Les étapes 2 à 5 portent sur une analyse : celle ouverte, sinon la dernière
+// ouverte (US-46) ; sans aucune, elles sont grisées et disent pourquoi.
 
 export type Etape = {
   cle:
-    | 'etape_sillages'
-    | 'etape_agents'
-    | 'etape_constellation'
+    | 'etape_tendances'
+    | 'etape_analyse'
+    | 'etape_traduction'
     | 'etape_verdict'
-    | 'etape_alerte'
-    | 'etape_donnees';
-  // null : étape indisponible depuis la page courante
+    | 'etape_plan';
+  // null : étape indisponible tant qu'aucune analyse n'a été ouverte
   href: string | null;
   courante: boolean;
 };
@@ -20,24 +20,26 @@ export function analyseOuverte(chemin: string): string | null {
   return m ? decodeURIComponent(m[1]) : null;
 }
 
-export function etapes(chemin: string): Etape[] {
-  const id = analyseOuverte(chemin);
+export function etapes(
+  chemin: string,
+  derniere: string | null = null,
+): Etape[] {
+  const id = analyseOuverte(chemin) ?? derniere;
   const base = id ? `/analyses/${encodeURIComponent(id)}` : null;
   const sous = (s: string) => (base ? `${base}${s}` : null);
   const liste: Omit<Etape, 'courante'>[] = [
-    { cle: 'etape_sillages', href: '/tendances' },
-    { cle: 'etape_agents', href: sous('') },
-    { cle: 'etape_constellation', href: sous('/constellation') },
+    { cle: 'etape_tendances', href: '/tendances' },
+    { cle: 'etape_analyse', href: sous('') },
+    { cle: 'etape_traduction', href: sous('/constellation') },
     { cle: 'etape_verdict', href: sous('/verdict') },
-    { cle: 'etape_alerte', href: sous('/plan') },
-    { cle: 'etape_donnees', href: '/donnees' },
+    { cle: 'etape_plan', href: sous('/plan') },
   ];
   return liste.map((e) => ({ ...e, courante: estCourante(e.href, chemin) }));
 }
 
 function estCourante(href: string | null, chemin: string): boolean {
   if (!href) return false;
-  // La fiche d'une tendance appartient encore à l'étape Sillages
+  // La fiche d'une tendance appartient encore à l'étape Tendances
   if (href === '/tendances') return chemin.startsWith('/tendances');
   return chemin === href;
 }
