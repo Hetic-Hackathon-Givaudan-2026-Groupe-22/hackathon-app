@@ -4,7 +4,13 @@ import { useSyncExternalStore } from 'react';
 
 // La dernière analyse ouverte, gardée dans le navigateur : les étapes 2 à 5
 // y mènent depuis Tendances, et la liste des tendances propose d'y revenir (US-46)
-export type DerniereAnalyse = { id: string; slug: string; nom: string };
+export type DerniereAnalyse = {
+  id: string;
+  slug: string;
+  nom: string;
+  // L'écran quitté (Analyse, Traduction, Verdict ou Plan), pour y revenir
+  chemin?: string;
+};
 
 const CLE = 'sillage.derniereAnalyse';
 const abonnes = new Set<() => void>();
@@ -18,7 +24,14 @@ export function lireDerniere(brut: string | null): DerniereAnalyse | null {
   try {
     const v = JSON.parse(brut) as Partial<DerniereAnalyse>;
     return v.id && v.slug && v.nom
-      ? { id: String(v.id), slug: v.slug, nom: v.nom }
+      ? {
+          id: String(v.id),
+          slug: v.slug,
+          nom: v.nom,
+          ...(typeof v.chemin === 'string' && v.chemin.startsWith('/analyses/')
+            ? { chemin: v.chemin }
+            : {}),
+        }
       : null;
   } catch {
     return null;

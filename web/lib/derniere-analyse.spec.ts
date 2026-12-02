@@ -8,6 +8,18 @@ describe('lireDerniere', () => {
     ).toEqual({ id: '12', slug: 'pistache', nom: 'Pistache' });
   });
 
+  it('garde l’écran quitté, seulement s’il est celui d’une analyse (US-46)', () => {
+    expect(
+      lireDerniere(
+        '{"id":"12","slug":"p","nom":"P","chemin":"/analyses/12/verdict"}',
+      )?.chemin,
+    ).toBe('/analyses/12/verdict');
+    expect(
+      lireDerniere('{"id":"12","slug":"p","nom":"P","chemin":"https://x.y"}')
+        ?.chemin,
+    ).toBeUndefined();
+  });
+
   it('ignore une valeur absente, illisible ou incomplète', () => {
     expect(lireDerniere(null)).toBeNull();
     expect(lireDerniere('{')).toBeNull();

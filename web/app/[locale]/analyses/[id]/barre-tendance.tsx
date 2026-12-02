@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { usePathname, useRouter } from '@/i18n/navigation';
 import { apiGet, type TendanceResume } from '@/lib/api';
 import type { Analyse } from '@/lib/analyse';
 import { texteTrajet } from '@/lib/catalogue';
@@ -38,9 +38,10 @@ export function BarreTendance({
   const { slug, nom } = analyse.perimetre.tendance;
 
   // Retenue pour y revenir depuis la liste des tendances (US-46)
+  const chemin = usePathname();
   useEffect(() => {
-    garderDerniere({ id: String(analyse.id), slug, nom });
-  }, [analyse.id, slug, nom]);
+    garderDerniere({ id: String(analyse.id), slug, nom, chemin });
+  }, [analyse.id, slug, nom, chemin]);
 
   const eteinte = resume?.statut === 'eteint';
   const tc = eteinte ? ETEINT : couleurFamille(resume?.famille ?? null);

@@ -57,10 +57,13 @@ export function GlobeSillages({
   toutes,
   visibles,
   cible,
+  children,
 }: {
   toutes: TendanceResume[];
   visibles: TendanceResume[];
   cible: [number, number] | null;
+  // Légende de la tendance survolée (US-41), dans la boîte du globe
+  children?: React.ReactNode;
 }) {
   const t = useTranslations();
   const td = useTd();
@@ -177,8 +180,8 @@ export function GlobeSillages({
 
       // Atmosphère, océan et méridiens
       const at = x.createRadialGradient(cx, cy, R * 0.95, cx, cy, R * 1.14);
-      at.addColorStop(0, 'rgba(120,180,235,.45)');
-      at.addColorStop(1, 'rgba(255,255,255,0)');
+      at.addColorStop(0, 'rgba(172,176,183,.45)');
+      at.addColorStop(1, 'rgba(43,45,49,0)');
       x.fillStyle = at;
       x.beginPath();
       x.arc(cx, cy, R * 1.14, 0, 6.283);
@@ -191,14 +194,14 @@ export function GlobeSillages({
         cy,
         R,
       );
-      g.addColorStop(0, '#D9EEFB');
-      g.addColorStop(0.55, '#A9D2F0');
-      g.addColorStop(1, '#78ADDB');
+      g.addColorStop(0, '#575C65');
+      g.addColorStop(0.55, '#3A3D42');
+      g.addColorStop(1, '#2B2D31');
       x.fillStyle = g;
       x.beginPath();
       x.arc(cx, cy, R, 0, 6.283);
       x.fill();
-      x.strokeStyle = 'rgba(255,255,255,.28)';
+      x.strokeStyle = 'rgba(180,183,190,.10)';
       x.lineWidth = 0.7;
       const ligne = (pts: Vec3[]) => {
         x.beginPath();
@@ -228,8 +231,10 @@ export function GlobeSillages({
       for (const q of terre) {
         const [px, py, d] = p(q.v);
         if (d <= 0) continue;
-        const sh = 0.62 + 0.38 * d;
-        x.fillStyle = `rgb(${(q.c[0] * sh) | 0},${(q.c[1] * sh) | 0},${(q.c[2] * sh) | 0})`;
+        // Terres en points bleu nuit, comme la maquette finale (thème graphite)
+        const sh = 0.45 + 0.4 * d;
+        const gv = (q.c[0] + q.c[1] + q.c[2]) / 3;
+        x.fillStyle = `rgb(${((60 + gv * 0.18) * sh) | 0},${((88 + gv * 0.22) * sh) | 0},${((130 + gv * 0.28) * sh) | 0})`;
         const s = 1.6 + 1.5 * d;
         x.fillRect(px - s / 2, py - s / 2, s, s);
       }
@@ -246,7 +251,7 @@ export function GlobeSillages({
         if (r.eteinte) {
           arc(A, B, 1, 0.03);
           x.setLineDash([3, 5]);
-          x.strokeStyle = 'rgba(255,255,255,.75)';
+          x.strokeStyle = 'rgba(43,45,49,.75)';
           x.lineWidth = 1.2;
           x.stroke();
           x.setLineDash([]);
@@ -297,7 +302,7 @@ export function GlobeSillages({
               x.arc(hx, hy, 4, 0, 6.283);
               x.fillStyle = `rgb(${col})`;
               x.fill();
-              x.strokeStyle = '#fff';
+              x.strokeStyle = '#2B2D31';
               x.lineWidth = 1.5;
               x.stroke();
             }
@@ -345,15 +350,15 @@ export function GlobeSillages({
         cy - R * 0.5,
         R * 0.7,
       );
-      sh.addColorStop(0, 'rgba(255,255,255,.45)');
-      sh.addColorStop(1, 'rgba(255,255,255,0)');
+      sh.addColorStop(0, 'rgba(43,45,49,.45)');
+      sh.addColorStop(1, 'rgba(43,45,49,0)');
       x.fillStyle = sh;
       x.beginPath();
       x.arc(cx, cy, R, 0, 6.283);
       x.fill();
       const bord = x.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
-      bord.addColorStop(0, 'rgba(20,40,80,0)');
-      bord.addColorStop(1, 'rgba(20,40,80,.18)');
+      bord.addColorStop(0, 'rgba(58,61,67,0)');
+      bord.addColorStop(1, 'rgba(58,61,67,.18)');
       x.fillStyle = bord;
       x.beginPath();
       x.arc(cx, cy, R, 0, 6.283);
@@ -370,9 +375,9 @@ export function GlobeSillages({
           Math.min(1, 0.35 + d) * (e.villesVisibles.has(nom) ? 1 : 0.25);
         x.beginPath();
         x.arc(px, py, 3.6, 0, 6.283);
-        x.fillStyle = '#171A21';
+        x.fillStyle = '#ECEDEE';
         x.fill();
-        x.strokeStyle = '#fff';
+        x.strokeStyle = '#2B2D31';
         x.lineWidth = 1.4;
         x.stroke();
         x.font = '700 11.5px Figtree,sans-serif';
@@ -380,14 +385,14 @@ export function GlobeSillages({
         const dec = DECALAGE[nom];
         const lx = px + (dec ? (dec[0] < 0 ? -tw - 24 : dec[0]) : 9);
         const ly = py + (dec ? dec[1] : -22);
-        x.fillStyle = 'rgba(255,255,255,.94)';
-        x.strokeStyle = '#B9C3D3';
+        x.fillStyle = 'rgba(43,45,49,.92)';
+        x.strokeStyle = '#4A4D54';
         x.lineWidth = 1;
         x.beginPath();
         x.roundRect(lx, ly, tw + 14, 19, 9.5);
         x.fill();
         x.stroke();
-        x.fillStyle = '#2D313C';
+        x.fillStyle = '#ECEDEE';
         x.fillText(nom, lx + 7, ly + 13.5);
         x.globalAlpha = 1;
       }
@@ -453,6 +458,7 @@ export function GlobeSillages({
           {td('Éteint')}
         </span>
       </div>
+      {children}
     </div>
   );
 }

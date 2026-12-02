@@ -7006,3 +7006,9 @@ a.prof {
   color: var(--muted);
   font-weight: 600;
 }
+
+/* Globe à côté du tableau : l'encart de la tendance en haut, la légende en bas */
+.gside .legend {
+  top: auto;
+  bottom: 12px;
+}

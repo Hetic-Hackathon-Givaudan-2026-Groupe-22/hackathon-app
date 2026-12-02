@@ -6,6 +6,8 @@ import {
   nombreFiltresActifs,
   regionVisee,
   SANS_FILTRE,
+  anneeDebut,
+  paysDe,
   valeursDe,
 } from './filtres';
 
@@ -114,5 +116,32 @@ describe('compter et valeurs proposées', () => {
       50, 10,
     ]);
     expect(regionVisee(SANS_FILTRE)).toBeNull();
+  });
+});
+
+describe('filtres pays et date de début (US-59)', () => {
+  const a = t('a', {
+    origine: lieu('US'),
+    destinations: [lieu('KR')],
+    miseAJour: '2026-10-31',
+    dureeMois: 10,
+  });
+  const b = t('b', { miseAJour: '2026-10-31', dureeMois: 30 });
+
+  it('garde les tendances qui touchent le pays', () => {
+    expect(slugs(filtrer([a, b], { ...SANS_FILTRE, pays: 'KR' }))).toEqual([
+      'a',
+    ]);
+    expect(paysDe(a)).toEqual(['US', 'KR']);
+  });
+
+  it('date le premier signal par la durée, et propose les années connues', () => {
+    expect(anneeDebut(a)).toBe('2025');
+    expect(anneeDebut(b)).toBe('2024');
+    expect(anneeDebut(t('c'))).toBeNull();
+    expect(valeursDe([a, b], 'debut')).toEqual(['2025', '2024']);
+    expect(slugs(filtrer([a, b], { ...SANS_FILTRE, debut: '2024' }))).toEqual([
+      'b',
+    ]);
   });
 });

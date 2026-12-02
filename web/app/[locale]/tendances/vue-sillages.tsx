@@ -2,28 +2,43 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import { useRouter } from '@/i18n/navigation';
+import { Link, useRouter } from '@/i18n/navigation';
 import { useTd } from '@/lib/traduction';
 import { apiGet, apiPost, type TendanceResume } from '@/lib/api';
 import { texteTrajet } from '@/lib/catalogue';
-import { couleurFamille, statutTendance } from '@/lib/famille';
+import {
+  basculer,
+  classer,
+  priorite,
+  TRI_PAR_DEFAUT,
+  trier,
+  type ColonneTri,
+} from '@/lib/classement';
+import { useDerniereAnalyse } from '@/lib/derniere-analyse';
+import { couleurFamille, ETEINT, statutTendance } from '@/lib/famille';
 import { filtrer, regionVisee, SANS_FILTRE } from '@/lib/filtres';
 import { formatDate } from '@/lib/format';
 import { BarreFiltresSillages } from './barre-filtres-sillages';
 import { GlobeSillages } from './globe-sillages';
 
-// Vue Sillages du design : filtres, globe et suggestions, sur le catalogue du
-// service Data (ADR 0017) ; les tendances suivies passent en tête (US-09)
+const couleur = (x: TendanceResume) =>
+  x.statut === 'eteint' ? ETEINT : couleurFamille(x.famille);
+
+// Page Tendances de la maquette finale : les 3 tendances à regarder d'abord
+// (US-40), les autres côte à côte dans un tableau triable (US-41), le globe
+// qui montre le trajet de la tendance survolée, sur le catalogue Data (ADR 0017)
 export function VueSillages() {
   const t = useTranslations();
   const td = useTd();
   const locale = useLocale();
   const router = useRouter();
+  const derniere = useDerniereAnalyse();
   const [toutes, setToutes] = useState<TendanceResume[] | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [filtres, setFiltres] = useState(SANS_FILTRE);
-  const [choisie, setChoisie] = useState<string | null>(null);
   const [recherche, setRecherche] = useState('');
+  const [tri, setTri] = useState(TRI_PAR_DEFAUT);
+  const [survol, setSurvol] = useState<string | null>(null);
   const [indice, setIndice] = useState('');
   const [lancement, setLancement] = useState<string | null>(null);
 
@@ -33,12 +48,17 @@ export function VueSillages() {
       .catch((e: Error) => setErreur(e.message));
   }, []);
 
-  // US-14 : lancer l'analyse démarre les agents, puis ouvre leur salle
-  async function lancer(slug: string) {
-    setLancement(slug);
+  // Ouvrir une tendance lance son analyse ; la Data sert l'analyse déjà
+  // calculée quand elle existe (US-39)
+  async function ouvrir(x: TendanceResume) {
+    if (!x.disponible) {
+      setIndice(t('tendance_non_analysable', { q: x.nom }));
+      return;
+    }
+    setLancement(x.slug);
     try {
       const { id } = await apiPost<{ id: number }>('/analyses', {
-        tendance: slug,
+        tendance: x.slug,
       });
       router.push(`/analyses/${id}`);
     } catch (e) {
@@ -47,173 +67,299 @@ export function VueSillages() {
     }
   }
 
-  if (erreur) return <div className="empty">{erreur}</div>;
-  if (!toutes) return <p className="note">{t('chargement')}</p>;
+  if (erreur) return <div className="empty view">{erreur}</div>;
+  if (!toutes) return <p className="note view">{t('chargement')}</p>;
 
   const q = recherche.trim().toLowerCase();
-  const visibles = filtrer(toutes, filtres).filter(
-    (x) => !q || x.nom.toLowerCase().includes(q),
+  const rangs = classer(toutes);
+  const visibles = trier(
+    filtrer(toutes, filtres).filter(
+      (x) => !q || x.nom.toLowerCase().includes(q),
+    ),
+    rangs,
+    TRI_PAR_DEFAUT,
   );
-  // La tendance mise en avant : celle choisie, sinon une suivie, sinon la plus
-  // probablement durable ; jamais une tendance éteinte ou pas encore analysable
-  const candidates = visibles.filter(
-    (x) => x.disponible && x.statut !== 'eteint',
-  );
-  const chaude =
-    visibles.find((x) => x.slug === choisie && x.disponible) ??
-    candidates.find((x) => x.suivie) ??
-    [...candidates].sort((a, b) => (b.score ?? 0) - (a.score ?? 0))[0];
+  // Les 3 premières en cartes, les autres dans le tableau, sans répétition (US-41)
+  const top = visibles.slice(0, 3);
+  const reste = trier(visibles.slice(3), rangs, tri);
+  const focus = visibles.find((x) => x.slug === survol) ?? visibles[0] ?? null;
   const miseAJour = toutes
     .map((x) => x.miseAJour)
     .filter((d): d is string => d !== null)
     .sort()
     .at(-1);
+  const aVenir = td('À venir');
+  const max = Math.max(1, ...toutes.map((x) => priorite(x) ?? 0));
+
+  const etiquettes = (x: TendanceResume) => {
+    const s = x.statut ? statutTendance(x.statut) : null;
+    return (
+      <>
+        {s && <span className={`chip ${s.chip}`}>{td(s.libelle)}</span>}
+        {x.suivie && <span className="dtag go">{t('decision_suivie')}</span>}
+      </>
+    );
+  };
+
+  const entete = (cle: ColonneTri | null, libelle: string, droite = false) => (
+    <th className={droite ? 'r' : undefined}>
+      {cle ? (
+        <button
+          type="button"
+          onClick={() => setTri(basculer(tri, cle))}
+          aria-sort={
+            tri.cle === cle
+              ? tri.sens === 1
+                ? 'ascending'
+                : 'descending'
+              : undefined
+          }
+        >
+          {libelle}
+          {tri.cle === cle ? (tri.sens === 1 ? ' ↑' : ' ↓') : ''}
+        </button>
+      ) : (
+        libelle
+      )}
+    </th>
+  );
+  const venir = <span className="note">{aVenir}</span>;
 
   return (
-    <>
+    <section className="view" id="v-sillages">
       <div className="head">
         <div>
           <div className="eyebrow">
             {td('Veille en continu')}
             {miseAJour &&
               ` · ${t('donnees_au')} ${formatDate(miseAJour, locale)}`}
+            {` · ${t('tn_suivies', { n: toutes.length })}`}
           </div>
-          <h2 className="t">{t('les_sillages_du_moment')}</h2>
-          <p className="lede">{t('chaque_tendance_laisse_une_trainee')}</p>
+          <h2 className="t">{t('tn_titre')}</h2>
+          <p className="lede">{t('tn_lede', { n: toutes.length })}</p>
+        </div>
+        {derniere && (
+          <Link
+            href={derniere.chemin ?? `/analyses/${derniere.id}`}
+            className="btn ghost sm"
+          >
+            ‹ {t('tn_revenir', { nom: derniere.nom })}
+          </Link>
+        )}
+      </div>
+
+      <div id="topPick" className="top3">
+        {top.map((x) => {
+          const rang = rangs.get(x.slug) ?? 0;
+          return (
+            <button
+              key={x.slug}
+              type="button"
+              className={`tc3${rang === 1 ? ' first' : ''}${x.slug === focus?.slug ? ' hl' : ''}`}
+              disabled={lancement !== null}
+              onClick={() => void ouvrir(x)}
+              onMouseEnter={() => setSurvol(x.slug)}
+              onFocus={() => setSurvol(x.slug)}
+            >
+              <span className="tct">
+                <span className={`rk${rang === 1 ? '' : ' s'}`}>{rang}</span>
+                <span className="nm">
+                  <i
+                    className="dot"
+                    style={{ background: `rgb(${couleur(x)})` }}
+                  />
+                  {x.nom}
+                </span>
+              </span>
+              <span className="tags">{etiquettes(x)}</span>
+              <span className="route">{texteTrajet(x) ?? aVenir}</span>
+              <span className="kf">
+                <span>
+                  <b>{aVenir}</b>
+                  {t('tn_recherches_12')}
+                </span>
+                <span>
+                  <b>{aVenir}</b>
+                  {t('tn_produits_rayon')}
+                </span>
+                <span>
+                  <b>{aVenir}</b>
+                  {t('tn_prix_matiere')}
+                </span>
+              </span>
+              <span className="go-a">
+                {lancement === x.slug
+                  ? td('Lancement…')
+                  : `${t('tn_analyser')} ›`}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="tgrid">
+        <div className="card tcard">
+          <div className="tc-h">
+            <h3>{t('tn_cote_a_cote', { n: toutes.length })}</h3>
+            <form
+              className="search"
+              role="search"
+              onSubmit={(e) => {
+                e.preventDefault();
+                const trouvee = visibles.find((x) => x.disponible);
+                if (q && trouvee) void ouvrir(trouvee);
+              }}
+            >
+              <label htmlFor="q" className="sr">
+                {t('tn_rechercher')}
+              </label>
+              <input
+                id="q"
+                value={recherche}
+                onChange={(e) => {
+                  setRecherche(e.target.value);
+                  setIndice('');
+                }}
+                placeholder={`${t('tn_rechercher')}…`}
+                autoComplete="off"
+              />
+            </form>
+          </div>
           <BarreFiltresSillages
             toutes={toutes}
             filtres={filtres}
             onChange={setFiltres}
+            cles={['famille', 'statut', 'depart', 'pays', 'debut']}
           />
-        </div>
-      </div>
-
-      <div className="g1">
-        <GlobeSillages
-          toutes={toutes}
-          visibles={visibles}
-          cible={regionVisee(filtres)}
-        />
-        <div className="sugg">
-          <div className="eyebrow">{t('sillage_vous_suggere')}</div>
-          <div className="sugglist">
-            {visibles.length === 0 && (
-              <div className="empty">
-                {t('aucune_tendance_ne_correspond')}
-                <br />
-                <button
-                  type="button"
-                  className="freset"
-                  onClick={() => {
-                    setFiltres(SANS_FILTRE);
-                    setRecherche('');
-                  }}
-                >
-                  {t('reinitialiser_les_filtres')}
-                </button>
-              </div>
-            )}
-            {visibles.map((x) => {
-              const statut = statutTendance(x.statut);
-              const estChaude = x.slug === chaude?.slug;
-              return (
-                <div
-                  key={x.slug}
-                  role="button"
-                  tabIndex={0}
-                  className={`sg${estChaude ? ' hot' : ''}`}
-                  onClick={() => setChoisie(x.slug)}
-                  onKeyDown={(e) =>
-                    (e.key === 'Enter' || e.key === ' ') && setChoisie(x.slug)
-                  }
-                >
-                  <div className="h">
-                    <b>
-                      <i
-                        className="dot"
-                        style={{
-                          background: `rgb(${couleurFamille(x.statut === 'eteint' ? null : x.famille)})`,
-                        }}
-                      />
-                      {x.nom}
-                    </b>
-                    <span className={`chip ${statut.chip}`}>
-                      {td(statut.libelle)}
-                    </span>
-                  </div>
-                  <div className="why">
-                    <b>{t('pourquoi_2')}</b>
-                    <span>{x.pourquoi ?? td('À venir')}</span>
-                  </div>
-                  <div className="f">
-                    <span className="note">
-                      {texteTrajet(x) ?? td('À venir')}
-                    </span>
-                    {estChaude ? (
-                      <button
-                        type="button"
-                        className="btn sm"
-                        disabled={lancement !== null}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void lancer(x.slug);
-                        }}
-                      >
-                        {td(
-                          lancement === x.slug
-                            ? 'Lancement…'
-                            : 'Lancer l’analyse',
-                        )}
-                      </button>
-                    ) : x.demo ? (
-                      <span className="ph">{td('démo')}</span>
-                    ) : x.suivie ? (
-                      <span className="ph">{t('suivie')}</span>
-                    ) : null}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-          <form
-            className="search"
-            role="search"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const trouvee = toutes.find(
-                (x) => q && x.disponible && x.nom.toLowerCase().includes(q),
-              );
-              if (trouvee) void lancer(trouvee.slug);
-              else
-                setIndice(
-                  q
-                    ? t('tendance_non_analysable', { q: recherche.trim() })
-                    : t('saisissez_une_tendance'),
-                );
-            }}
-          >
-            <label htmlFor="q" style={{ position: 'absolute', left: -9999 }}>
-              {t('analyser_une_autre_tendance')}
-            </label>
-            <input
-              id="q"
-              value={recherche}
-              onChange={(e) => {
-                setRecherche(e.target.value);
-                setIndice('');
-              }}
-              placeholder={t('ou_analysez_une_tendance_reperee')}
-              autoComplete="off"
-            />
-            <button className="btn ghost" type="submit">
-              {td('Analyser')}
-            </button>
-          </form>
           <div className="hint" aria-live="polite">
             {indice}
           </div>
+          <div className="tablewrap">
+            <table className="ttab" id="suggList">
+              <thead>
+                <tr>
+                  {entete('rang', t('tn_rang'))}
+                  {entete('nom', t('tendance'))}
+                  {entete('priorite', t('tn_priorite'), true)}
+                  {entete(null, t('tn_recherches_12_col'), true)}
+                  {entete('pays', t('tn_pays'), true)}
+                  {entete(null, t('tn_produits_rayon_col'), true)}
+                  {entete(null, t('tn_part_lancements'), true)}
+                  {entete(null, t('tn_prix_matiere_col'), true)}
+                  {entete(null, t('tn_sources'))}
+                </tr>
+              </thead>
+              <tbody>
+                {reste.length === 0 ? (
+                  <tr>
+                    <td colSpan={9} className="empty">
+                      {visibles.length === 0
+                        ? t('aucune_tendance_ne_correspond')
+                        : t('tn_rien_de_plus')}{' '}
+                      {visibles.length === 0 && (
+                        <button
+                          type="button"
+                          className="freset"
+                          onClick={() => {
+                            setFiltres(SANS_FILTRE);
+                            setRecherche('');
+                          }}
+                        >
+                          {t('reinitialiser_les_filtres')}
+                        </button>
+                      )}
+                    </td>
+                  </tr>
+                ) : (
+                  reste.map((x) => {
+                    const p = priorite(x);
+                    return (
+                      <tr
+                        key={x.slug}
+                        tabIndex={0}
+                        className={x.slug === focus?.slug ? 'hl' : undefined}
+                        onClick={() => void ouvrir(x)}
+                        onKeyDown={(e) => e.key === 'Enter' && void ouvrir(x)}
+                        onMouseEnter={() => setSurvol(x.slug)}
+                        onFocus={() => setSurvol(x.slug)}
+                      >
+                        <td className="num">{rangs.get(x.slug)}</td>
+                        <td className="n">
+                          <span className="tn">
+                            <i
+                              className="dot"
+                              style={{ background: `rgb(${couleur(x)})` }}
+                            />
+                            {x.nom}
+                          </span>
+                          <span className="tg2">
+                            {etiquettes(x)}
+                            {!x.disponible && (
+                              <span className="chip off">{aVenir}</span>
+                            )}
+                          </span>
+                        </td>
+                        <td className="r">
+                          {p === null ? (
+                            venir
+                          ) : (
+                            <span className="pb">
+                              <i
+                                style={{
+                                  width: `${Math.round((p / max) * 44)}px`,
+                                }}
+                              />
+                              <b>{p}</b>
+                            </span>
+                          )}
+                        </td>
+                        <td className="r">{venir}</td>
+                        <td className="r">{x.nbPays ?? venir}</td>
+                        <td className="r">{venir}</td>
+                        <td className="r">{venir}</td>
+                        <td className="r">{venir}</td>
+                        <td>{venir}</td>
+                      </tr>
+                    );
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+          <p className="rankwhy">{t('tn_classement')}</p>
+        </div>
+
+        <div className="gside">
+          <GlobeSillages
+            toutes={toutes}
+            visibles={focus ? [focus] : visibles}
+            cible={regionVisee(filtres)}
+          >
+            {focus && (
+              <div className="gcap" id="gCap">
+                <b>
+                  <i
+                    className="dot"
+                    style={{ background: `rgb(${couleur(focus)})` }}
+                  />
+                  {focus.nom}
+                </b>
+                <span>
+                  {focus.origine
+                    ? t('tn_part_de', {
+                        pays: td(focus.origine.nomPays),
+                        n: focus.nbPays ?? 0,
+                      })
+                    : aVenir}
+                </span>
+                {focus.pourquoi && (
+                  <span className="gvol">{focus.pourquoi}</span>
+                )}
+              </div>
+            )}
+          </GlobeSillages>
         </div>
       </div>
-    </>
+    </section>
   );
 }
