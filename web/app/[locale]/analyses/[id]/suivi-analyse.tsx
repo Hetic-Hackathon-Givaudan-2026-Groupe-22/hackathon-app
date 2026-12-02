@@ -27,7 +27,8 @@ export function SuiviAnalyse({
   const locale = useLocale();
   const tr = useTranslations();
   const [analyse, setAnalyse] = useState<Analyse | null>(null);
-  const [famille, setFamille] = useState<string>('');
+  // undefined : pas encore lue ; null : tendance sans famille (6 plats salés du contrat v0.3.2)
+  const [famille, setFamille] = useState<string | null | undefined>();
   const [erreur, setErreur] = useState<string | null>(null);
   // Chronomètre local, recalé sur l'API à chaque réponse
   const [ecoule, setEcoule] = useState(0);
@@ -59,9 +60,9 @@ export function SuiviAnalyse({
   const slug = analyse?.perimetre.tendance.slug;
   useEffect(() => {
     if (!slug) return;
-    apiGet<{ famille: string }>(`/tendances/${slug}`)
-      .then((t) => setFamille(t.famille))
-      .catch(() => setFamille(''));
+    apiGet<{ famille: string | null }>(`/tendances/${slug}`)
+      .then((t) => setFamille(t.famille ?? null))
+      .catch(() => setFamille(null));
   }, [slug]);
 
   useEffect(() => {
@@ -97,7 +98,7 @@ export function SuiviAnalyse({
 
   const { perimetre } = analyse;
   const enCours = analyse.statut === 'en_cours';
-  const tc = couleurFamille(famille);
+  const tc = couleurFamille(famille ?? null);
 
   return (
     <>
@@ -170,12 +171,13 @@ export function SuiviAnalyse({
         </section>
       ) : vue === 'chaine' && !enCours ? (
         <section className="view" id="v-constellation">
-          {/* La scène lit la famille à son ouverture : elle attend de la connaître */}
-          {famille && (
+          {/* La scène lit la famille à son ouverture : elle attend de l'avoir lue,
+              même absente (gris « À venir ») */}
+          {famille !== undefined && (
             <VueConstellation
-              key={famille}
+              key={famille ?? 'sans-famille'}
               analyse={analyse}
-              famille={famille}
+              famille={famille ?? ''}
             />
           )}
         </section>
