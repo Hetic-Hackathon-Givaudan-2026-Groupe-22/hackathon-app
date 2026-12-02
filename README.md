@@ -4,9 +4,9 @@
 
 Sillage aide une analyste Consumer Insights à distinguer un buzz passager d'une tendance durable. Cinq agents confrontent les preuves (recherches, lancements, prix des matières) ; Sillage propose un verdict sourcé, que l'analyste valide ou corrige.
 
-> **Ce qui est simulé, en ligne** : le service Data ne tourne pas en production (pas de GPU gratuit). Les analyses de la pistache, du matcha, du dalgona, du yuzu et de l'ube sont les **réponses pré-calculées par les modèles de la Data** (M1 à M5), servies depuis un cache et signalées « Réponse pré-calculée » ; le catalogue, les courbes Google Trends et les prix FRED sont réels. Une tendance hors de ce cache (fleur d'oranger) reçoit une analyse simulée, signalée « Analyse simulée ». Les envois d'alerte et l'envoi du plan aux pôles sont simulés. Les notes, matières et données internes de Givaudan sont « à venir » (ADR 0019).
+> **Ce qui est simulé, en ligne** : le service Data ne tourne pas en production (pas de GPU gratuit). Les analyses des 30 tendances du catalogue (pistache, matcha, dalgona, yuzu, ube, birria, mochi, kombucha…) sont les **réponses pré-calculées par les modèles de la Data** (M1 à M5), servies depuis un cache et signalées « Réponse pré-calculée » ; le catalogue, les courbes Google Trends et le prix FRED de la pistache sont réels. Un rejeu sur 6 ou 12 mois n'est pas précalculé : il est simulé. Une tendance hors de ce cache (fleur d'oranger) reçoit une analyse simulée, signalée « Analyse simulée ». Les envois d'alerte et l'envoi du plan aux pôles sont simulés. Les notes, matières et données internes de Givaudan sont « à venir » (ADR 0019).
 >
-> **En local** : l'API appelle le service Data de l'équipe Data (modèles M1 à M5, contrat `ia/openapi.yaml` v0.3.1) quand `DATA_URL` est renseignée (ADR 0017). Sans lui, ou s'il ne répond pas, elle reprend la dernière analyse reçue, puis simule l'analyse (ADR 0005) ; une analyse simulée est signalée à l'écran.
+> **En local** : l'API appelle le service Data de l'équipe Data (modèles M1 à M5, contrat `ia/openapi.yaml` v0.3.2, réponses d'exemple dans `ia/exemples/`) quand `DATA_URL` est renseignée (ADR 0017). Sans lui, ou s'il ne répond pas, elle reprend la dernière analyse reçue, puis simule l'analyse (ADR 0005) ; une analyse simulée est signalée à l'écran.
 >
 > Pour brancher le service : `DATA_URL=https://….ngrok-free.app docker compose up`, ou `DATA_URL=…` dans `api/.env` (jamais commitée).
 
@@ -21,7 +21,7 @@ docker compose up
 - Front : http://localhost:5173
 - API : http://localhost:3000/api/health
 
-Au démarrage, l'API joue les migrations et les données de démonstration (6 tendances). Parcours : Tendances → Pistache → **Lancer l'analyse** → tour de table, lecture détaillée, verdict → **Valider** ou **Modifier**.
+Au démarrage, l'API joue les migrations et les données de démonstration (31 tendances : les 30 du contrat Data et la fleur d'oranger, à venir). Parcours : Tendances → Pistache → **Lancer l'analyse** → tour de table, lecture détaillée, verdict → **Valider** ou **Modifier**.
 
 Les ports se changent avec `API_PORT` et `WEB_PORT` (par exemple `WEB_PORT=8080 docker compose up`).
 

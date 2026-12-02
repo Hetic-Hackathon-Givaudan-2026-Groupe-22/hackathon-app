@@ -1,0 +1,200 @@
+{
+  "mode": "reel",
+  "marche": "FR, US, JP, KR, AE",
+  "periode": "2019-01 → 2026-10",
+  "messages": [
+    {
+      "tour": 1,
+      "agent": "Veilleur",
+      "repondA": null,
+      "relation": null,
+      "contenu": "Le sujet est recherché dans 5 pays sur 5. En octobre 2026, l'indice de chaque pays est entre 0 % (Corée du Sud) et 74 % (États-Unis) de son propre maximum.",
+      "statut": "etabli",
+      "position": 90,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « hot honey », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=hot honey",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 2,
+      "agent": "Sceptique",
+      "repondA": 1,
+      "relation": "nuance",
+      "contenu": "Sur 12 mois, l'indice progresse dans 4 pays : Émirats arabes unis (21 → 27), France (38 → 50), Japon (0 → 32), États-Unis (63 → 74) ; il recule en Corée du Sud (23 → 0).",
+      "statut": "ouvert",
+      "position": 70,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « hot honey », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=hot honey",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 3,
+      "agent": "Historien",
+      "repondA": 2,
+      "relation": "nuance",
+      "contenu": "La diffusion a été progressive : France (mars 2020), Émirats arabes unis (avril 2020), Japon (août 2020), États-Unis (février 2022) puis Corée du Sud (juin 2023), soit 39 mois d'étalement. C'est le profil des tendances qui s'installent pays après pays.",
+      "statut": "etabli",
+      "position": 80,
+      "sources": [
+        {
+          "titre": "Chronologie des premiers signaux par pays (M4 v0.1, cross_market_lags.csv)",
+          "editeur": "Équipe G22 — sillage-ml",
+          "date": "12/11/2026",
+          "url": "https://github.com/Hetic-Hackathon-Givaudan-2026-Groupe-22/example-rag/blob/main/sillage-ml/m4_crossmarket/artifacts/m4_v01/cross_market_lags.csv",
+          "verifiee": true
+        },
+        {
+          "titre": "Intérêt de recherche « hot honey », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=hot honey",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 4,
+      "agent": "Acheteur",
+      "repondA": 3,
+      "relation": "repond",
+      "contenu": "Aucune série de prix publique n'a été identifiée pour cette matière : l'enjeu d'approvisionnement reste à documenter avec les acheteurs.",
+      "statut": "ouvert",
+      "position": 50,
+      "sources": []
+    },
+    {
+      "tour": 5,
+      "agent": "Sceptique",
+      "repondA": 4,
+      "relation": "objecte",
+      "contenu": "Le maximum est très récent aux Émirats arabes unis (août 2026) ; en France (février 2026) ; au Japon (avril 2026) ; en Corée du Sud (février 2026) ; aux États-Unis (février 2026) : il faudra vérifier dans les prochains mois que l'intérêt se maintient après ce pic.",
+      "statut": "conteste",
+      "position": 60,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « hot honey », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=hot honey",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 6,
+      "agent": "Veilleur",
+      "repondA": 5,
+      "relation": "repond",
+      "contenu": "L'intérêt reste mesurable dans 5 pays sur 5 depuis mars 2020 : c'est la durée qui distingue une tendance d'un buzz.",
+      "statut": "etabli",
+      "position": 80,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « hot honey », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=hot honey",
+          "verifiee": true
+        }
+      ]
+    },
+    {
+      "tour": 7,
+      "agent": "Stratège",
+      "repondA": 6,
+      "relation": "repond",
+      "contenu": "Verdict : durable. Le modèle M2 V4.3 classe la trajectoire en « tendance » (profil : persistance observée ; score d'orientation 64/100, non calibré, ce n'est pas une probabilité). Statut du modèle : ambiguïté détectée, revue nécessaire. Limite : modèle expérimental, sans précision mesurable sur de vrais concepts.",
+      "statut": "etabli",
+      "position": 64,
+      "sources": [
+        {
+          "titre": "Intérêt de recherche « hot honey », 5 pays, 2019-01 → 2026-10",
+          "editeur": "Google Trends",
+          "date": "12/11/2026",
+          "url": "https://trends.google.com/trends/explore?q=hot honey",
+          "verifiee": true
+        }
+      ]
+    }
+  ],
+  "chaine": {
+    "notes": [],
+    "matieres": [],
+    "prix": [
+      {
+        "nom": "Miel pimenté (hot honey)",
+        "detail": "Pas de série de prix publique identifiée",
+        "source": "Spike #14",
+        "id": "prix-hot-honey-1",
+        "liens": [],
+        "origine": null,
+        "valeurDebut": null,
+        "valeurFin": null,
+        "unite": null,
+        "variationPct": null,
+        "periode": null,
+        "demo": false
+      }
+    ],
+    "manquants": [
+      {
+        "champ": "notes",
+        "raison": "À fournir par Product."
+      },
+      {
+        "champ": "matieres",
+        "raison": "À fournir par Product ; piste Data : associations Open Food Facts / CAA après vérification des droits."
+      },
+      {
+        "champ": "substituts",
+        "raison": "Aucun substitut sourcé : non fourni plutôt qu'inventé."
+      }
+    ]
+  },
+  "verdict": {
+    "propose": "durable",
+    "score": 64,
+    "fiabilite": "faible",
+    "explicationFiabilite": "Profil « persistance observée », statut « ambiguïté détectée, revue nécessaire ». Fiabilité plafonnée à « moyenne » : M2 V4.3 est expérimental (95,83 % mesuré sur 120 cas synthétiques, précision non mesurable sur de vrais concepts).",
+    "raisons": [
+      {
+        "texte": "Modèle M2 V4.3 : « tendance », profil persistance observée, score d'orientation 64/100 (non calibré).",
+        "messageTour": 7
+      },
+      {
+        "texte": "Diffusion sur 39 mois : premier signal en France (2020-03), dernier en Corée du Sud (2023-06) (M4).",
+        "messageTour": 3
+      },
+      {
+        "texte": "Pas de série de prix publique : l'enjeu matière reste à documenter.",
+        "messageTour": 4
+      }
+    ],
+    "reserve": "M2 V4.3 expérimental : score non calibré, aucune précision mesurée sur de vrais concepts. Le modèle signale une ambiguïté : revue humaine nécessaire. Évaluation a posteriori sur des trajectoires complètes : ce n'est pas une prédiction avant le pic. Indices Google Trends relatifs (0-100) par pays, non sommables."
+  },
+  "meta": {
+    "versionContrat": "0.3.2",
+    "genereLe": "2026-12-02T15:00:00+01:00",
+    "dureeMs": 0,
+    "source": "precalculee",
+    "modeles": {
+      "m2": "M2 V4.3 (SILLAGE_M2_V43_K2_94M_FUTURE_UNCERTAINTY, expérimental)",
+      "m3": "m3_v0.3_rolling (last_value)",
+      "m4": "m4_crossmarket v0.1"
+    },
+    "degradations": ["m5_non_utilise_textes_par_gabarits"],
+    "tendance": "hot-honey"
+  }
+}

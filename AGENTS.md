@@ -15,7 +15,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 - API NestJS dans `api/src/` : un module par domaine (`tendances/`, `analyses/`), préfixe `/api` posé par `configure-app.ts`.
 - Schéma dans `api/src/db/schema.ts` ; après une modification, `npm run db:generate -w api` crée la migration dans `api/drizzle/` (ADR 0006). `db/init/` ne crée que la base vide.
 - Toute entrée de l'API est validée par un schéma Zod, `@Body({ schema })` ou `@Param(..., { schema })` (ADR 0008).
-- L'analyse vient de l'interface `AnalyseProvider`, implémentée par `AnalyseSillage` (ADR 0017) : le service Data désigné par `DATA_URL` (`api/.env`), selon `ia/openapi.yaml` v0.3.1, puis ses replis (analyse précalculée, dernière copie en base, `AnalyseSimulee` en `mode: "dummy"`). Sans `DATA_URL`, l'API simule (ADR 0005).
+- L'analyse vient de l'interface `AnalyseProvider`, implémentée par `AnalyseSillage` (ADR 0017) : le service Data désigné par `DATA_URL` (`api/.env`), selon `ia/openapi.yaml` v0.3.2 (réponses d'exemple dans `ia/exemples/`), puis ses replis (analyse précalculée, dernière copie en base, `AnalyseSimulee` en `mode: "dummy"`). Sans `DATA_URL`, l'API simule (ADR 0005).
 - Front Next.js dans `web/app/`, composants daisyUI (ADR 0009) ; la logique testable va dans `web/lib/` avec son `*.spec.ts`.
 - Front traduit avec next-intl (ADR 0016) : pages sous `web/app/[locale]/`, textes dans `web/messages/fr.json` et `en.json`, liens et navigation depuis `web/i18n/navigation.ts`.
 - Le front n'appelle que `/api/…` (`web/lib/api.ts`) ; Next.js relaie vers `API_URL`.
@@ -29,7 +29,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 
 ## À ne pas faire
 
-- Modifier `ia/openapi.yaml` sans l'accord de l'équipe Data.
+- Modifier `ia/openapi.yaml` ou `ia/exemples/` sans l'accord de l'équipe Data.
 - Commiter une URL ngrok ou une clé : elles vont dans `api/.env`, jamais commité. Gitleaks et la protection au push de GitHub la refusent ; un faux positif se justifie dans `.gitleaksignore`.
 - Passer `--no-verify` à `git commit`, ou ajouter `eslint-disable`, pour faire passer un contrôle.
 - Lancer `npm install` hors du conteneur : `package-lock.json` doit rester valable sous Linux.
