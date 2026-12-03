@@ -18,6 +18,17 @@ import { couleurFamille, ETEINT, statutTendance } from '@/lib/famille';
 import { useDerniereAnalyse } from '@/lib/derniere-analyse';
 import { filtrer, regionVisee, SANS_FILTRE } from '@/lib/filtres';
 import { formatDate } from '@/lib/format';
+import {
+  pct,
+  prevision,
+  prixPrincipal,
+  raison,
+  recherches,
+  sansCodeModele,
+  type TendanceMaquette,
+} from '@/lib/maquette';
+import { useMaquette } from '@/lib/use-maquette';
+import { Tri, Triv } from '../horizons';
 import { BarreFiltresSillages } from './barre-filtres-sillages';
 import { GlobeSillages } from './globe-sillages';
 
@@ -58,6 +69,7 @@ export function VueSillages() {
   const [survol, setSurvol] = useState<string | null>(null);
   const [indice, setIndice] = useState('');
   const [lancement, setLancement] = useState<string | null>(null);
+  const maquette = useMaquette();
 
   useEffect(() => {
     apiGet<TendanceResume[]>('/tendances')
@@ -95,10 +107,11 @@ export function VueSillages() {
     ),
     rangs,
     TRI_PAR_DEFAUT,
+    maquette,
   );
   // Les 3 premières en cartes, les autres dans le tableau, sans répétition (US-41)
   const top = visibles.slice(0, 3);
-  const reste = trier(visibles.slice(3), rangs, tri);
+  const reste = trier(visibles.slice(3), rangs, tri, maquette);
   const focus = visibles.find((x) => x.slug === survol) ?? visibles[0] ?? null;
   const miseAJour = toutes
     .map((x) => x.miseAJour)
@@ -106,6 +119,35 @@ export function VueSillages() {
     .sort()
     .at(-1);
   const aVenir = td('À venir');
+  const venir = <span className="note">{aVenir}</span>;
+  const mq = (x: TendanceResume) => maquette.get(x.slug);
+  // Cours public de la matière (FRED) ; « — » et la raison sinon
+  const prixDe = (m: TendanceMaquette | undefined) => {
+    const p = m ? prixPrincipal(m) : null;
+    return p ? (
+      <span title={`${p.nom} · ${p.periode} · ${p.source.titre}`}>
+        {pct(p.variationPct, locale)}
+      </span>
+    ) : (
+      <span className="note" title={m ? t('mq_sans_cours') : aVenir}>
+        —
+      </span>
+    );
+  };
+  const sourcesDe = (m: TendanceMaquette | undefined) =>
+    m ? (
+      <span
+        className={`chip ${m.sources.fiabilite === 'faible' ? 'risk' : m.sources.fiabilite === 'elevee' ? 'go' : 'wait'}`}
+        title={m.sources.explication}
+      >
+        {t('tn_sources_val', {
+          n: m.sources.nombreIndependantes,
+          fiabilite: t(`mq_fiab_${m.sources.fiabilite}`),
+        })}
+      </span>
+    ) : (
+      venir
+    );
   const max = Math.max(1, ...toutes.map((x) => priorite(x) ?? 0));
 
   const etiquettes = (x: TendanceResume) => {
@@ -140,7 +182,6 @@ export function VueSillages() {
       )}
     </th>
   );
-  const venir = <span className="note">{aVenir}</span>;
 
   return (
     <section className="view" id="v-sillages">
@@ -192,15 +233,15 @@ export function VueSillages() {
               <span className="route">{texteTrajet(x) ?? aVenir}</span>
               <span className="kf">
                 <span>
-                  <b>{aVenir}</b>
-                  {t('tn_recherches_12')}
+                  {mq(x) ? <Triv v={recherches(mq(x)!)} /> : <b>{aVenir}</b>}
+                  {t('tn_recherches')}
                 </span>
                 <span>
-                  <b>{aVenir}</b>
-                  {t('tn_produits_rayon')}
+                  <b>{mq(x)?.m1.alertes ?? aVenir}</b>
+                  {t('tn_pics')}
                 </span>
                 <span>
-                  <b>{aVenir}</b>
+                  <b>{mq(x) ? prixDe(mq(x)) : aVenir}</b>
                   {t('tn_prix_matiere')}
                 </span>
               </span>
@@ -259,11 +300,11 @@ export function VueSillages() {
                   {entete('rang', t('tn_rang'))}
                   {entete('nom', t('tendance'))}
                   {entete('priorite', t('tn_priorite'), true)}
-                  {entete(null, t('tn_recherches_12_col'), true)}
+                  {entete('recherches', t('tn_recherches_col'), true)}
                   {entete('pays', t('tn_pays'), true)}
-                  {entete(null, t('tn_produits_rayon_col'), true)}
-                  {entete(null, t('tn_part_lancements'), true)}
-                  {entete(null, t('tn_prix_matiere_col'), true)}
+                  {entete('pics', t('tn_pics_col'), true)}
+                  {entete('prevision', t('tn_prevision_col'), true)}
+                  {entete('prix', t('tn_prix_matiere_col'), true)}
                   {entete(null, t('tn_sources'))}
                 </tr>
               </thead>
@@ -331,12 +372,16 @@ export function VueSillages() {
                             </span>
                           )}
                         </td>
-                        <td className="r">{venir}</td>
+                        <td className="r">
+                          {mq(x) ? <Tri v={recherches(mq(x)!)} /> : venir}
+                        </td>
                         <td className="r">{x.nbPays ?? venir}</td>
-                        <td className="r">{venir}</td>
-                        <td className="r">{venir}</td>
-                        <td className="r">{venir}</td>
-                        <td>{venir}</td>
+                        <td className="r">{mq(x)?.m1.alertes ?? venir}</td>
+                        <td className="r">
+                          {mq(x) ? <Tri v={prevision(mq(x)!)} /> : venir}
+                        </td>
+                        <td className="r">{mq(x) ? prixDe(mq(x)) : venir}</td>
+                        <td>{sourcesDe(mq(x))}</td>
                       </tr>
                     );
                   })
@@ -345,6 +390,7 @@ export function VueSillages() {
             </table>
           </div>
           <p className="rankwhy">{t('tn_classement')}</p>
+          <p className="mention-donnees">{t('mq_mention')}</p>
         </div>
 
         <div className="gside">
@@ -365,16 +411,53 @@ export function VueSillages() {
                 </b>
                 <span>
                   {focus.origine
-                    ? t('tn_part_de', {
-                        pays: td(focus.origine.nomPays),
-                        n: focus.nbPays ?? 0,
-                      })
+                    ? focus.dureeMois !== null
+                      ? t('tn_part_de_pays', {
+                          pays: td(focus.origine.nomPays),
+                          n: focus.nbPays ?? 0,
+                          mois: focus.dureeMois,
+                        })
+                      : t('tn_part_de', {
+                          pays: td(focus.origine.nomPays),
+                          n: focus.nbPays ?? 0,
+                        })
                     : aVenir}
-                  {focus.prochains[0] &&
-                    ` · ${t('tn_prochain_prevu', { pays: td(focus.prochains[0].nomPays) })}`}
+                  {focus.prochains[0] ? (
+                    ` · ${t('tn_prochain_prevu', { pays: td(focus.prochains[0].nomPays) })}`
+                  ) : focus.origine ? (
+                    <span
+                      title={
+                        (mq(focus) &&
+                          raison(mq(focus)!, 'diffusion.prochainMarche')) ||
+                        undefined
+                      }
+                    >
+                      {` · ${t('tn_aucun_prochain')}`}
+                    </span>
+                  ) : null}
                 </span>
-                {focus.pourquoi && (
-                  <span className="gvol">{focus.pourquoi}</span>
+                {mq(focus) ? (
+                  <span className="gvol">
+                    {(() => {
+                      const [r1, r3, r6] = recherches(mq(focus)!);
+                      const [p1, p3, p6] = prevision(mq(focus)!);
+                      const f = (v: number | null) => pct(v, locale);
+                      return t('tn_gvol', {
+                        r1: f(r1),
+                        r3: f(r3),
+                        r6: f(r6),
+                        p1: f(p1),
+                        p3: f(p3),
+                        p6: f(p6),
+                      });
+                    })()}
+                  </span>
+                ) : (
+                  focus.pourquoi && (
+                    <span className="gvol">
+                      {sansCodeModele(focus.pourquoi)}
+                    </span>
+                  )
                 )}
               </div>
             )}

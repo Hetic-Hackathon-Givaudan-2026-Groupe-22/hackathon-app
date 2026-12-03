@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { TendanceResume } from './api';
 import { basculer, classer, TRI_PAR_DEFAUT, trier } from './classement';
+import type { TendanceMaquette } from './maquette';
 
 const t = (slug: string, o: Partial<TendanceResume> = {}): TendanceResume => ({
   slug,
@@ -59,6 +60,29 @@ describe('trier', () => {
       'a',
       'c',
     ]);
+  });
+
+  it('recherches et pics se trient sur les chiffres réels, sans chiffre en bas', () => {
+    const m = (slug: string, v6: number, alertes: number) =>
+      ({
+        slug,
+        recherches: {
+          variation1mPct: null,
+          variation3mPct: null,
+          variation6mPct: v6,
+        },
+        m1: { alertes },
+      }) as TendanceMaquette;
+    const maquette = new Map([
+      ['a', m('a', -10, 30)],
+      ['b', m('b', 25, 4)],
+    ]);
+    expect(
+      slugs(trier(liste, rangs, { cle: 'recherches', sens: -1 }, maquette)),
+    ).toEqual(['b', 'a', 'd', 'c']);
+    expect(
+      slugs(trier(liste, rangs, { cle: 'pics', sens: -1 }, maquette)),
+    ).toEqual(['a', 'b', 'd', 'c']);
   });
 
   it('un second clic inverse l’ordre', () => {

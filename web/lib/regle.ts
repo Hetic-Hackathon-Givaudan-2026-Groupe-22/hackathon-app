@@ -16,9 +16,11 @@ export function sourcesIndependantes(messages: Message[]): Source[] {
   return [...vues.values()];
 }
 
-// Un critère de la règle ; valeur null : la Data ne le fournit pas encore
+// Un critère de la règle ; valeur null : la Data ne le fournit pas encore.
+// Le 4e critère (contrat maquette v0.4.0) : la prévision dit que l'intérêt se
+// maintient à 6 mois (1) ou non (0).
 export type Critere = {
-  cle: 'score' | 'sources' | 'pays' | 'produits';
+  cle: 'score' | 'sources' | 'pays' | 'prevision';
   valeur: number | null;
   seuil: number;
 };
@@ -27,13 +29,17 @@ export function criteres(d: {
   score: number;
   sources: number;
   pays: number | null;
-  produits: number | null;
+  maintien: boolean | null;
 }): Critere[] {
   return [
     { cle: 'score', valeur: d.score, seuil: SEUIL_DURABLE },
     { cle: 'sources', valeur: d.sources, seuil: 2 },
     { cle: 'pays', valeur: d.pays, seuil: 5 },
-    { cle: 'produits', valeur: d.produits, seuil: 10 },
+    {
+      cle: 'prevision',
+      valeur: d.maintien === null ? null : Number(d.maintien),
+      seuil: 1,
+    },
   ];
 }
 

@@ -25,6 +25,8 @@ import {
   sourcesIndependantes,
 } from '@/lib/regle';
 import { useTd } from '@/lib/traduction';
+import { CLE_DECISION, entreesRegle, raison } from '@/lib/maquette';
+import { useMaquette } from '@/lib/use-maquette';
 import { FIABILITE } from '@/lib/verdict';
 import { cartesAgents } from '@/lib/cartes-agents';
 import {
@@ -56,7 +58,7 @@ const PUCES: Record<Decision, string[]> = {
   ],
   surveiller: [
     'Une 2e source',
-    'Plus de produits en rayon',
+    'Plus de pics détectés',
     'Un pays européen',
     'Le score qui monte',
     'La réserve du Sceptique',
@@ -104,6 +106,8 @@ export function VueVerdict({
   const setOuvert = (m: Message | null) =>
     setCible(m ? { agent: m.agent, tour: m.tour } : null);
   const [alertes, setAlertes] = useState(false);
+  // Chiffres réels de la tendance (contrat maquette v0.4.0), s'il y en a
+  const m = useMaquette().get(analyse.perimetre.tendance.slug);
 
   if (!v) return null;
   const messages = analyse.messages ?? [];
@@ -111,17 +115,23 @@ export function VueVerdict({
   const proposee = decisionProposee(v);
   const sources = sourcesIndependantes(messages);
   const nbSources = sources.length;
-  const faible = nbSources < 2;
+  // La Data compte elle-même ses sources indépendantes quand elle les connaît
+  const faible = m ? m.sources.sourceUnique : nbSources < 2;
   const nom = analyse.perimetre.tendance.nom;
   const tc = couleurFamille(resume?.famille ?? null);
   const aVenir = td('À venir');
   const variation = analyse.chaine?.prix[0]?.variationPct ?? null;
-  const liste = criteres({
-    score: v.score,
-    sources: nbSources,
-    pays: resume?.nbPays ?? null,
-    produits: null,
-  });
+  // La règle sur les chiffres de la Data ; sans eux, la prévision reste à venir
+  const liste = criteres(
+    m
+      ? entreesRegle(m)
+      : {
+          score: v.score,
+          sources: nbSources,
+          pays: resume?.nbPays ?? null,
+          maintien: null,
+        },
+  );
   const r = regle(liste);
   const etiquette = etiquetteScore(v, nbSources);
   const dernier = (agent: string) =>
@@ -145,7 +155,9 @@ export function VueVerdict({
           ? t('vd_n_sources', { n: c.valeur })
           : c.cle === 'pays'
             ? t('n_pays', { n: c.valeur })
-            : t('vd_n_produits', { n: c.valeur });
+            : m?.previsionM3.decisionMajoritaire
+              ? t(CLE_DECISION[m.previsionM3.decisionMajoritaire])
+              : '—';
 
   // Pourquoi cette option, ou pourquoi pas, tiré des chiffres de l'analyse
   const raisonOption = (o: Decision) => {
@@ -395,6 +407,24 @@ export function VueVerdict({
               <span className="note">{t('vd_comment_note')}</span>
               <table>
                 <tbody>
+                  {m && (
+                    <>
+                      <tr>
+                        <td>{t('vd_c_classification')}</td>
+                        <td>{m.m2.classification ?? '—'}</td>
+                      </tr>
+                      <tr>
+                        <td>{t('vd_c_statut')}</td>
+                        <td>
+                          {t(
+                            m.m2.statut === 'revue_demandee'
+                              ? 'vd_statut_revue'
+                              : 'vd_statut_exploitable',
+                          )}
+                        </td>
+                      </tr>
+                    </>
+                  )}
                   <tr>
                     <td>{t('vd_c_duree')}</td>
                     <td>
@@ -407,14 +437,18 @@ export function VueVerdict({
                     <td>{t('vd_c_pays')}</td>
                     <td>{resume?.nbPays ?? aVenir}</td>
                   </tr>
-                  <tr>
-                    <td>{t('vd_c_categories')}</td>
-                    <td>{aVenir}</td>
-                  </tr>
-                  <tr>
-                    <td>{t('vd_c_lancements')}</td>
-                    <td>{aVenir}</td>
-                  </tr>
+                  {!m && (
+                    <>
+                      <tr>
+                        <td>{t('vd_c_categories')}</td>
+                        <td>{aVenir}</td>
+                      </tr>
+                      <tr>
+                        <td>{t('vd_c_lancements')}</td>
+                        <td>{aVenir}</td>
+                      </tr>
+                    </>
+                  )}
                   <tr>
                     <td>{t('vd_c_prix')}</td>
                     <td>
@@ -518,6 +552,13 @@ export function VueVerdict({
                         {td(p.nomPays)}
                       </span>
                     ))
+                  ) : m ? (
+                    <span
+                      className="chip off"
+                      title={raison(m, 'diffusion.prochainMarche') ?? undefined}
+                    >
+                      {t('tn_aucun_prochain')}
+                    </span>
                   ) : (
                     <span className="chip off">{aVenir}</span>
                   )}
@@ -717,7 +758,7 @@ export function VueVerdict({
       <HistoriqueVerdict courante={analyse.id} maj={v.decideLe} />
 
       <PanneauDetail
-        cartes={cartesAgents(analyse, resume, locale)}
+        cartes={cartesAgents(analyse, resume, locale, m)}
         tendance={nom}
         cible={cible}
         onCible={setCible}

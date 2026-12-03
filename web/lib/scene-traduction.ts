@@ -1,4 +1,5 @@
 import { FAMILLES_RVB, Poudre } from './poudre';
+import { risquePrix } from './prix';
 
 // Scène « Traduction olfactive » de la maquette finale (canvas c-const et
 // c-const-p de kit/prototype-html/sillage.html, lecture détaillée) : les agents
@@ -243,16 +244,8 @@ export function creerSceneTraduction(
       x.stroke();
       x.fillStyle = '#EAAC9A';
       x.font = '700 10.5px "IBM Plex Mono",monospace';
-      const a = Math.abs(v ?? 0);
-      x.fillText(
-        a >= 25
-          ? textes.risque.eleve
-          : a >= 10
-            ? textes.risque.moyen
-            : textes.risque.faible,
-        px - 72,
-        py - 28,
-      );
+      // Seuils du contrat maquette v0.4.0 : +10 % élevé, +3 % moyen
+      x.fillText(textes.risque[risquePrix(v) ?? 'faible'], px - 72, py - 28);
       x.font = '800 21px Figtree,sans-serif';
       x.fillText(`${d.prix.debut} → ${d.prix.fin}`, px - 72, py + 2, 150);
       x.font = '600 12.5px Figtree,sans-serif';
