@@ -7309,3 +7309,82 @@ body {
     #c9ccd3 100%
   );
 }
+
+/* ===== mode clair : couleurs encore écrites pour le fond graphite (US-80) ===== */
+:root[data-theme='clair'] .chip.off,
+:root[data-theme='clair'] .ph,
+:root[data-theme='clair'] .ai,
+:root[data-theme='clair'] .aginl-h .rl,
+:root[data-theme='clair'] .tri em,
+:root[data-theme='clair'] .triv em,
+:root[data-theme='clair'] .mention-donnees {
+  color: var(--t3);
+}
+:root[data-theme='clair'] .card p,
+:root[data-theme='clair'] .args p,
+:root[data-theme='clair'] .cread div,
+:root[data-theme='clair'] .prm,
+:root[data-theme='clair'] .top .more > summary {
+  color: var(--t2);
+}
+:root[data-theme='clair'] .ttab .dn,
+:root[data-theme='clair'] .rulec li.ko i {
+  color: var(--risk);
+}
+:root[data-theme='clair'] .src,
+:root[data-theme='clair'] .pcard,
+:root[data-theme='clair'] .kpi {
+  border-color: var(--line2);
+}
+:root[data-theme='clair'] .bar i {
+  background: var(--line);
+}
+:root[data-theme='clair'] .kpi .trk {
+  stroke: var(--line);
+}
+:root[data-theme='clair'] .btn:not([disabled]):hover {
+  background: var(--surf2);
+}
+:root[data-theme='clair'] .tc3 .rk.s {
+  background: var(--surf2);
+  color: var(--t1);
+}
+:root[data-theme='clair'] .lg.d {
+  background: var(--t3);
+}
+:root[data-theme='clair'] .lg.n {
+  border-color: var(--t3);
+}
+:root[data-theme='clair'] .trendbar:hover {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--tc, 246, 195, 94), 0.36),
+      rgba(var(--tc, 246, 195, 94), 0.14)
+    ),
+    var(--bg);
+}
+:root[data-theme='clair'] .sg:hover,
+:root[data-theme='clair'] .opt:hover,
+:root[data-theme='clair'] .pcard:hover {
+  box-shadow: 0 6px 18px rgba(20, 22, 26, 0.1);
+}
+:root[data-theme='clair'] #agModal .mpanel.agp,
+:root[data-theme='clair'] .gpop,
+:root[data-theme='clair'] .top .more-p {
+  box-shadow: 0 12px 32px rgba(20, 22, 26, 0.16);
+}
+:root[data-theme='clair'] .box,
+:root[data-theme='clair'] .roombox,
+:root[data-theme='clair'] .constbox,
+:root[data-theme='clair'] .globebox {
+  background: var(--surf2);
+}
+/* Nom de la tendance en couleur de famille (pastel) : assombri en mode clair */
+:root[data-theme='clair'] .tname {
+  filter: brightness(0.55) saturate(1.6);
+}
+/* Icônes sur fond foncé teinté (outils, pôles, canaux) : glyphe toujours clair */
+:root[data-theme='clair'] .ico[style*='background'] {
+  color: #f2f3f4;
+}

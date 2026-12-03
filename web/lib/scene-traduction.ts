@@ -1,5 +1,6 @@
 import { FAMILLES_RVB, Poudre } from './poudre';
 import { risquePrix } from './prix';
+import { teinte, teinteOr, teinteRvb } from './teinte';
 
 // Scène « Traduction olfactive » de la maquette finale (canvas c-const et
 // c-const-p de kit/prototype-html/sillage.html, lecture détaillée) : les agents
@@ -213,7 +214,14 @@ export function creerSceneTraduction(
   function edges() {
     for (let j = 0; j < stage; j++)
       STAGES[j].forEach(([a, b, dsh]) =>
-        curve(pt(a, 'out'), pt(b, 'in'), 1, 'rgba(241,241,242,.7)', 1.6, dsh),
+        curve(
+          pt(a, 'out'),
+          pt(b, 'in'),
+          1,
+          teinte('rgba(241,241,242,.7)'),
+          1.6,
+          dsh,
+        ),
       );
     if (anim) {
       anim.t += reduit ? 1 : 0.014;
@@ -221,7 +229,7 @@ export function creerSceneTraduction(
       STAGES[anim.j].forEach(([a, b, dsh]) => {
         const A = pt(a, 'out');
         const B = pt(b, 'in');
-        curve(A, B, t, 'rgba(241,241,242,.75)', 1.6, dsh);
+        curve(A, B, t, teinte('rgba(241,241,242,.75)'), 1.6, dsh);
         const [hx, hy] = bez(A, B, t);
         P?.emettre(hx, hy, FAMILLES_RVB.gourmand, 2, 8, 0.5);
       });
@@ -236,13 +244,13 @@ export function creerSceneTraduction(
   function priceCard(px: number, py: number) {
     if (d.prix) {
       const v = d.prix.variation;
-      x.fillStyle = '#432314';
+      x.fillStyle = teinte('#432314');
       rr(x, px - 86, py - 50, 172, 122, 14);
       x.fill();
       x.strokeStyle = prH ? '#FFC93C' : 'rgba(255,201,60,.55)';
       x.lineWidth = prH ? 3 : 1;
       x.stroke();
-      x.fillStyle = '#EAAC9A';
+      x.fillStyle = teinte('#EAAC9A');
       x.font = '700 10.5px "IBM Plex Mono",monospace';
       // Seuils du contrat maquette v0.4.0 : +10 % élevé, +3 % moyen
       x.fillText(textes.risque[risquePrix(v) ?? 'faible'], px - 72, py - 28);
@@ -257,19 +265,19 @@ export function creerSceneTraduction(
       );
       x.font = '11px Figtree,sans-serif';
       x.fillText(textes.reference(d.prix.reference), px - 72, py + 38, 150);
-      x.fillStyle = '#FFC93C';
+      x.fillStyle = teinteOr();
       x.font = '700 11px Figtree,sans-serif';
       x.fillText(textes.voirPrix, px - 72, py + 60, 150);
       carte = { x: px - 86, y: py - 50, w: 172, h: 122 };
     } else {
       carte = null;
       x.setLineDash([5, 5]);
-      x.strokeStyle = '#4A4D55';
+      x.strokeStyle = teinte('#4A4D55');
       x.lineWidth = 1.4;
       rr(x, px - 86, py - 50, 172, 100, 14);
       x.stroke();
       x.setLineDash([]);
-      x.fillStyle = '#A8ACB3';
+      x.fillStyle = teinte('#A8ACB3');
       x.font = '800 28px Figtree,sans-serif';
       x.textAlign = 'center';
       x.fillText('?', px, py + 10);
@@ -278,10 +286,10 @@ export function creerSceneTraduction(
   }
 
   function trendPill(tx: number, ty: number) {
-    x.fillStyle = '#E0E1E4';
+    x.fillStyle = teinte('#E0E1E4');
     rr(x, tx - 70, ty - 24, 140, 48, 24);
     x.fill();
-    x.fillStyle = '#2B2D31';
+    x.fillStyle = teinte('#2B2D31');
     x.font = '800 16px Figtree,sans-serif';
     x.textAlign = 'center';
     x.fillText(d.nom, tx, ty + 2, 128);
@@ -310,23 +318,23 @@ export function creerSceneTraduction(
     textes.colonnes.forEach(([t, s], i) => {
       const cx = COLX[i] * W;
       const on = i <= stage;
-      x.fillStyle = on ? '#E0E1E4' : '#50545C';
+      x.fillStyle = on ? teinte('#E0E1E4') : teinte('#50545C');
       x.beginPath();
       x.arc(cx - 62, 34, 11, 0, 6.283);
       x.fill();
-      x.fillStyle = '#2B2D31';
+      x.fillStyle = teinte('#2B2D31');
       x.font = '800 12px Figtree,sans-serif';
       x.textAlign = 'center';
       x.fillText(String(i + 1), cx - 62, 38);
       x.textAlign = 'left';
-      x.fillStyle = on ? '#E0E1E4' : '#A8ACB3';
+      x.fillStyle = on ? teinte('#E0E1E4') : teinte('#A8ACB3');
       x.font = '800 15px Figtree,sans-serif';
       x.fillText(t, cx - 44, 32);
-      x.fillStyle = '#A8ACB3';
+      x.fillStyle = teinte('#A8ACB3');
       x.font = '12px Figtree,sans-serif';
       x.fillText(s, cx - 44, 49);
     });
-    x.strokeStyle = '#36393E';
+    x.strokeStyle = teinte('#36393E');
     x.lineWidth = 1;
     x.beginPath();
     x.moveTo(16, 66);
@@ -377,22 +385,22 @@ export function creerSceneTraduction(
         x.arc(n0.x, yy, 4, 0, 6.283);
         x.fillStyle = `rgba(${rvb(TOUTES[k % 4])},.7)`;
         x.fill();
-        x.fillStyle = '#9599A2';
+        x.fillStyle = teinte('#9599A2');
         x.font = '12px Figtree,sans-serif';
         x.fillText(n, n0.x + 13, yy + 4);
       });
       SM.forEach((m, k) => {
         const yy = m0.y - (SM.length - k) * rhM + offM;
         if (yy < 60 || yy > H) return;
-        x.strokeStyle = '#51555D';
+        x.strokeStyle = teinte('#51555D');
         x.lineWidth = 1;
         x.strokeRect(m0.x - 5, yy - 5, 10, 10);
-        x.fillStyle = '#9599A2';
+        x.fillStyle = teinte('#9599A2');
         x.font = '12px Figtree,sans-serif';
         x.fillText(m, m0.x + 13, yy + 4);
       });
       x.globalAlpha = 1;
-      x.fillStyle = '#D8DADD';
+      x.fillStyle = teinte('#D8DADD');
       x.font = '600 12.5px Figtree,sans-serif';
       x.fillText(textes.parcourt, COLX[1] * W - 60, H - 12);
     }
@@ -403,7 +411,7 @@ export function creerSceneTraduction(
       x.beginPath();
       x.arc(f.x - 6, f.y - 4, 4, 0, 6.283);
       x.fill();
-      x.fillStyle = '#A8ACB3';
+      x.fillStyle = teinte('#A8ACB3');
       x.font = '700 10.5px "IBM Plex Mono",monospace';
       x.fillText(f.name, f.x + 4, f.y);
     });
@@ -415,11 +423,11 @@ export function creerSceneTraduction(
       x.fillStyle = `rgba(${rvb(p.fam)},${on ? 1 : 0.8})`;
       x.fill();
       if (on) {
-        x.strokeStyle = '#E0E1E4';
+        x.strokeStyle = teinte('#E0E1E4');
         x.lineWidth = 1.6;
         x.stroke();
       }
-      x.fillStyle = on ? '#E0E1E4' : '#A8ACB3';
+      x.fillStyle = on ? teinte('#E0E1E4') : teinte('#A8ACB3');
       x.font = on ? '800 13.5px Figtree,sans-serif' : '12px Figtree,sans-serif';
       x.fillText(n, p.x + 13, p.y + 4);
     }
@@ -429,8 +437,8 @@ export function creerSceneTraduction(
       const on = lit.has(m);
       const estSub = m === sub;
       const s = on ? 14 : 10;
-      x.fillStyle = '#2B2D31';
-      x.strokeStyle = on ? '#E0E1E4' : '#51555D';
+      x.fillStyle = teinte('#2B2D31');
+      x.strokeStyle = on ? teinte('#E0E1E4') : teinte('#51555D');
       x.lineWidth = on ? 1.8 : 1;
       x.setLineDash(on && estSub ? [3, 3] : []);
       x.beginPath();
@@ -438,7 +446,7 @@ export function creerSceneTraduction(
       x.fill();
       x.stroke();
       x.setLineDash([]);
-      x.fillStyle = on && !estSub ? '#E0E1E4' : '#A8ACB3';
+      x.fillStyle = on && !estSub ? teinte('#E0E1E4') : teinte('#A8ACB3');
       x.font =
         on && !estSub
           ? '800 13.5px Figtree,sans-serif'

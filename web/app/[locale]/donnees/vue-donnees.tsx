@@ -14,6 +14,7 @@ import { formatDate } from '@/lib/format';
 import { useTd } from '@/lib/traduction';
 import { ajusterCanvas } from '@/lib/poudre';
 import { mouvementReduit } from '@/lib/canvas-anime';
+import { teinte } from '@/lib/teinte';
 
 // Icône de chaque outil (design)
 const OUTILS: Record<string, [string, string]> = {
@@ -162,7 +163,7 @@ export function VueDonnees() {
             ligne(
               ancre(el, 'd'),
               cG,
-              on ? 'rgba(246,195,94,.85)' : 'rgba(201,204,214,.45)',
+              on ? 'rgba(246,195,94,.85)' : teinte('rgba(201,204,214,.45)'),
               on ? 2 : 1,
               on ? av : null,
             );
@@ -173,7 +174,7 @@ export function VueDonnees() {
             ligne(
               cD,
               ancre(el, 'g'),
-              on ? 'rgba(169,184,245,.95)' : 'rgba(201,204,214,.45)',
+              on ? 'rgba(169,184,245,.95)' : teinte('rgba(201,204,214,.45)'),
               on ? 2 : 1,
               on ? av : null,
             );

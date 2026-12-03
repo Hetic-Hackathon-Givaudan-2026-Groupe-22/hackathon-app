@@ -1,3 +1,4 @@
+import { teinte, teinteRvb } from './teinte';
 // Poudre du design Sillage : des grains aux couleurs des familles d'arômes,
 // qui tombent et s'estompent sur un canvas (repris de sillage.js, canevas « Sillage »)
 
@@ -118,12 +119,12 @@ export class Poudre {
     if (this.clear) x.clearRect(0, 0, w, h);
     else {
       if (this.frais) {
-        x.fillStyle = '#2B2D31';
+        x.fillStyle = teinte('#2B2D31');
         x.fillRect(0, 0, w, h);
         this.frais = false;
       }
       x.globalCompositeOperation = 'source-over';
-      x.fillStyle = `rgba(43,45,49,${this.fade})`;
+      x.fillStyle = `rgba(${teinteRvb('43,45,49')},${this.fade})`;
       x.fillRect(0, 0, w, h);
       if (this.clean) {
         this.k++;
