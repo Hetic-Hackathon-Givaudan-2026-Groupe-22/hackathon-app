@@ -7258,3 +7258,30 @@ a.src {
 :root[data-theme='clair'] .triv b.dn {
   color: var(--risk);
 }
+
+/* L'en-tête collant suit toute la page : le body grandit avec son contenu
+   (avec height: 100 %, l'en-tête partait après un écran et la bande
+   « Tendance analysée » restait seule, décollée du haut) */
+body {
+  height: auto;
+  min-height: 100%;
+}
+/* La bande « Tendance analysée » est opaque : le contenu ne passe pas dessous */
+.trendbar {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--tc, 246, 195, 94), 0.28),
+      rgba(var(--tc, 246, 195, 94), 0.08)
+    ),
+    var(--bg);
+}
+.trendbar:hover {
+  background:
+    linear-gradient(
+      90deg,
+      rgba(var(--tc, 246, 195, 94), 0.36),
+      rgba(var(--tc, 246, 195, 94), 0.14)
+    ),
+    var(--bg);
+}
