@@ -7342,8 +7342,11 @@ body {
 :root[data-theme='clair'] .kpi .trk {
   stroke: var(--line);
 }
-:root[data-theme='clair'] .btn:not([disabled]):hover {
-  background: var(--surf2);
+:root[data-theme='clair'] .btn:not(.ghost):not([disabled]):hover {
+  /* Bouton jaune : un or plus soutenu, le texte reste foncé (en sombre, il
+     passe à l'argent, qui disparaîtrait sur le fond clair) */
+  background: #f0b51f;
+  color: var(--gold-ink);
 }
 :root[data-theme='clair'] .tc3 .rk.s {
   background: var(--surf2);
