@@ -11,8 +11,10 @@ import {
   type Sante,
 } from '@/lib/donnees';
 import { formatDate } from '@/lib/format';
+import { useTd } from '@/lib/traduction';
 import { ajusterCanvas } from '@/lib/poudre';
 import { mouvementReduit } from '@/lib/canvas-anime';
+import { teinte } from '@/lib/teinte';
 
 // Icône de chaque outil (design)
 const OUTILS: Record<string, [string, string]> = {
@@ -29,6 +31,7 @@ const OUTILS: Record<string, [string, string]> = {
 // sort vers chaque équipe. Sources et modules : état réel du service Data.
 export function VueDonnees() {
   const t = useTranslations();
+  const td = useTd();
   // Clé construite (source_…, equipe_…) : toutes existent dans messages/*.json
   const tk = (cle: string) => t(cle as never);
   const locale = useLocale();
@@ -160,7 +163,7 @@ export function VueDonnees() {
             ligne(
               ancre(el, 'd'),
               cG,
-              on ? 'rgba(246,195,94,.85)' : 'rgba(201,204,214,.45)',
+              on ? 'rgba(246,195,94,.85)' : teinte('rgba(201,204,214,.45)'),
               on ? 2 : 1,
               on ? av : null,
             );
@@ -171,7 +174,7 @@ export function VueDonnees() {
             ligne(
               cD,
               ancre(el, 'g'),
-              on ? 'rgba(169,184,245,.95)' : 'rgba(201,204,214,.45)',
+              on ? 'rgba(169,184,245,.95)' : teinte('rgba(201,204,214,.45)'),
               on ? 2 : 1,
               on ? av : null,
             );
@@ -269,7 +272,7 @@ export function VueDonnees() {
                       className="dot"
                       style={{ background: 'var(--floral)' }}
                     />
-                    {s.nom}
+                    {td(s.nom)}
                     {pastille(s.cle, s.statut)}
                   </div>
                 ))}

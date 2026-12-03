@@ -117,7 +117,7 @@ export function VueVerdict({
   const nbSources = sources.length;
   // La Data compte elle-même ses sources indépendantes quand elle les connaît
   const faible = m ? m.sources.sourceUnique : nbSources < 2;
-  const nom = analyse.perimetre.tendance.nom;
+  const nom = td(analyse.perimetre.tendance.nom);
   const tc = couleurFamille(resume?.famille ?? null);
   const aVenir = td('À venir');
   const variation = analyse.chaine?.prix[0]?.variationPct ?? null;
@@ -233,7 +233,7 @@ export function VueVerdict({
       ? t(`vd_fait_${prise ?? choix}` as const)
       : fete === 'celebrate'
         ? t('tendance_validee')
-        : `${t('valider')} : ${t(LIBELLE[choix])}`;
+        : t('vd_valider_choix', { decision: t(LIBELLE[choix]) });
 
   return (
     <div className="narrow">
@@ -247,6 +247,7 @@ export function VueVerdict({
           </span>
         </h2>
         <p className="lede">{t('vd_lede')}</p>
+        {locale !== 'fr' && <p className="note">{t('ag_contenu_fr')}</p>}
 
         {/* US-33 : la conclusion des agents, chaque ligne ouvre l'agent */}
         <div className="concl">
@@ -259,10 +260,10 @@ export function VueVerdict({
               <li
                 className="oa"
                 {...OUVRE_DETAIL}
-                title={t('vd_voir_agent', { agent: 'Veilleur' })}
+                title={t('vd_voir_agent', { agent: td('Veilleur') })}
                 onClick={() => setOuvert(veilleur)}
               >
-                <b>Veilleur</b>
+                <b>{td('Veilleur')}</b>
                 {premierePhrase(veilleur.contenu)}
               </li>
             )}
@@ -270,7 +271,7 @@ export function VueVerdict({
               <li
                 className="oa"
                 {...OUVRE_DETAIL}
-                title={t('vd_voir_agent', { agent: 'Sceptique' })}
+                title={t('vd_voir_agent', { agent: td('Sceptique') })}
                 onClick={() => sceptique && setOuvert(sceptique)}
               >
                 <b>{t('vd_reserve_sceptique')}</b>
@@ -280,10 +281,10 @@ export function VueVerdict({
             <li
               className="oa"
               {...OUVRE_DETAIL}
-              title={t('vd_voir_agent', { agent: 'Stratège' })}
+              title={t('vd_voir_agent', { agent: td('Stratège') })}
               onClick={() => stratege && setOuvert(stratege)}
             >
-              <b>Stratège</b>
+              <b>{td('Stratège')}</b>
               {t('vd_stratege_propose', {
                 decision: t(LIBELLE[proposee]),
                 score: v.score,
@@ -555,7 +556,10 @@ export function VueVerdict({
                   ) : m ? (
                     <span
                       className="chip off"
-                      title={raison(m, 'diffusion.prochainMarche') ?? undefined}
+                      title={
+                        raison(m, 'diffusion.prochainMarche', locale) ??
+                        undefined
+                      }
                     >
                       {t('tn_aucun_prochain')}
                     </span>

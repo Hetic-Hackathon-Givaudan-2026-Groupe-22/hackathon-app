@@ -2,10 +2,9 @@
 
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useRef, useState } from 'react';
-import type { Message, Source } from '@/lib/analyse';
-import type { CarteAgent, Chiffre } from '@/lib/cartes-agents';
+import type { Source } from '@/lib/analyse';
+import { cleAgent, type CarteAgent, type Chiffre } from '@/lib/cartes-agents';
 import { formatDate } from '@/lib/format';
-import { STATUT_MESSAGE } from '@/lib/message';
 import { useTd } from '@/lib/traduction';
 import { RobotAgent } from './robot-agent';
 
@@ -94,9 +93,6 @@ export function PanneauDetail({
 
   if (!carte) return null;
 
-  const messageDu = (tour: number | null): Message | undefined =>
-    carte.messages.find((m) => m.tour === tour) ?? carte.messages[0];
-
   const valeur = (c: Chiffre) =>
     c.valeur === null
       ? td('À venir')
@@ -106,29 +102,40 @@ export function PanneauDetail({
           ? td(c.valeur)
           : c.valeur;
 
-  const boutonsSources = (sources: Source[]) =>
+  // US-86 : une source qui a une adresse s'ouvre ; sinon sa fiche s'affiche
+  const boutonsSources = (sources: Source[], n = 0) =>
     sources.length === 0 ? (
       <span className="chip off">{t('ag_sans_source')}</span>
     ) : (
-      sources.map((s, k) => (
-        <button
-          key={`${s.editeur}-${k}`}
-          type="button"
-          className="src"
-          onClick={() => setSource(s)}
-        >
-          {t('ag_voir_la_source')} · {s.editeur}
-        </button>
-      ))
+      sources.map((s, k) =>
+        s.url ? (
+          <a
+            key={`${n}-${s.editeur}-${k}`}
+            className="src"
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+            title={s.titre}
+          >
+            {s.editeur} ↗
+          </a>
+        ) : (
+          <button
+            key={`${n}-${s.editeur}-${k}`}
+            type="button"
+            className="src"
+            onClick={() => setSource(s)}
+          >
+            {t('ag_voir_la_source')} · {s.editeur}
+          </button>
+        ),
+      )
     );
 
   const aller = (k: number) => onCible({ agent: cartes[k].nom });
   // Clé des textes de l'agent (« Son travail » de la maquette)
-  const cle = carte.nom
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  const texte = (k: 'recu' | 'fait' | 'passe') => {
+  const cle = cleAgent(carte.nom);
+  const texte = (k: 'recu' | 'fait' | 'passe' | 'facteurs') => {
     const id = `agt_${cle}_${k}` as 'agt_veilleur_recu';
     return t.has(id) ? t(id) : null;
   };
@@ -172,8 +179,12 @@ export function PanneauDetail({
             style={{ '--ac': carte.teinte } as React.CSSProperties}
           >
             <div className="ttl">
-              <b>{carte.nom}</b>
-              <span>{td(carte.role)}</span>
+              <b>{td(carte.nom)}</b>
+              <span>
+                {t.has(`agr_${cle}` as 'agr_veilleur')
+                  ? t(`agr_${cle}` as 'agr_veilleur')
+                  : td(carte.role)}
+              </span>
             </div>
             <RobotAgent nom={carte.nom} teinte={carte.teinte} solo />
             <div className="notes" style={{ display: 'block' }}>
@@ -181,7 +192,12 @@ export function PanneauDetail({
               <span>✦</span>
               <span>♫</span>
             </div>
-            <div className="mood">{t('ag_passe_dossier')}</div>
+            {/* US-84 : ce que l'agent a vérifié */}
+            <div className="mood">
+              {t.has(`agv_${cle}` as 'agv_veilleur')
+                ? t(`agv_${cle}` as 'agv_veilleur')
+                : t('ag_passe_dossier')}
+            </div>
           </div>
           <div className="agp-body" ref={corps}>
             {source ? (
@@ -225,67 +241,66 @@ export function PanneauDetail({
               </div>
             ) : (
               <>
-                {texte('fait') && (
-                  <div className="agp-sec">
-                    <span className="eyebrow">{t('ag_flux')}</span>
-                    <div className="agp-flow">
-                      <div>
-                        <b>
-                          {i > 0
-                            ? t('ag_recu_de', {
-                                nom: cartes[i - 1].nom,
-                                voyelle: /^[AEIOUHÉ]/.test(cartes[i - 1].nom)
-                                  ? 'oui'
-                                  : 'non',
-                              })
-                            : t('ag_recu_depart')}
-                        </b>
-                        {texte('recu')}
-                      </div>
-                      <i aria-hidden="true">→</i>
-                      <div>
-                        <b>{t('ag_ce_quil_fait')}</b>
-                        {texte('fait')}
-                      </div>
-                    </div>
-                  </div>
-                )}
+                {/* US-86 : les chiffres clés en tête */}
                 <div className="agp-sec">
-                  <span className="eyebrow">{t('ag_ses_chiffres')}</span>
-                  {[carte.principal, ...carte.secondaires].map((c, k) => {
-                    const m = messageDu(c.tour);
-                    return (
+                  <span className="eyebrow">{t('ag_chiffres_cles')}</span>
+                  <div className="agp-kpis">
+                    {[carte.principal, ...carte.secondaires].map((c, k) => (
                       <div className="kfig" key={k} data-k={k}>
-                        <span className="kv">{valeur(c)}</span>
+                        <span className="kv" title={c.raison}>
+                          {valeur(c)}
+                        </span>
                         <span className="kl">
                           {t(c.libelle as 'ag_score', c.params as never)}
                         </span>
-                        {m && <p>{m.contenu}</p>}
-                        <div
-                          style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}
-                        >
-                          {boutonsSources(m?.sources ?? [])}
-                        </div>
                       </div>
-                    );
-                  })}
+                    ))}
+                  </div>
                 </div>
+                {/* US-84 : ce que l'agent mesure, et sur quoi */}
+                {texte('fait') && (
+                  <div className="agp-sec">
+                    <span className="eyebrow">{t('ag_ce_quil_fait')}</span>
+                    <p className="agp-txt">{texte('fait')}</p>
+                    {texte('facteurs') && (
+                      <>
+                        <span className="eyebrow">{t('ag_facteurs')}</span>
+                        <ul className="agp-fact">
+                          {texte('facteurs')!
+                            .split(' · ')
+                            .map((f) => (
+                              <li key={f}>{f}</li>
+                            ))}
+                        </ul>
+                      </>
+                    )}
+                  </div>
+                )}
+                {/* US-86 : chaque argument est un fait, avec le chiffre qui
+                    l'appuie et ses sources ; plus de chronologie des tours */}
                 <div className="agp-sec">
-                  <span className="eyebrow">{t('ag_messages')}</span>
+                  <span className="eyebrow">{t('ag_arguments')}</span>
                   {carte.messages.length === 0 && (
                     <p className="note">{td('À venir')}</p>
                   )}
-                  {carte.messages.map((m) => {
+                  {carte.messages.map((m, k) => {
                     const ouvert = deplies.has(m.tour);
-                    const statut = STATUT_MESSAGE[m.statut];
+                    const appuis = [
+                      carte.principal,
+                      ...carte.secondaires,
+                    ].filter((c) => c.tour === m.tour && c.valeur !== null);
                     return (
-                      <div className="kfig" key={m.tour} data-tour={m.tour}>
-                        <span className="kl">
-                          {t('tour_3')} {m.tour}{' '}
-                          <span className={`chip ${statut.chip}`}>
-                            {td(statut.libelle)}
-                          </span>
-                        </span>
+                      <div className="agp-arg" key={m.tour} data-tour={m.tour}>
+                        {appuis.length > 0 && (
+                          <div className="agp-appuis">
+                            {appuis.map((c, j) => (
+                              <span key={j} className="chip off">
+                                <b>{valeur(c)}</b>{' '}
+                                {t(c.libelle as 'ag_score', c.params as never)}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                         <p className={ouvert ? undefined : 'clamp3'}>
                           {m.contenu}
                         </p>
@@ -308,7 +323,7 @@ export function PanneauDetail({
                         <div
                           style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}
                         >
-                          {boutonsSources(m.sources)}
+                          {boutonsSources(m.sources, k)}
                         </div>
                       </div>
                     );

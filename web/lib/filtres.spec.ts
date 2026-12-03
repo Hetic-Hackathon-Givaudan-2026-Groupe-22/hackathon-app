@@ -145,3 +145,28 @@ describe('filtres pays et date de début (US-59)', () => {
     ]);
   });
 });
+
+describe('intensité, localisation et famille (US-81)', () => {
+  const liste = [
+    t('fort', { score: 76, origine: lieu('US'), famille: 'vert' }),
+    t('moyen', { score: 66, origine: lieu('JP') }),
+    t('faible', { score: 43, origine: lieu('AE') }),
+    t('sans', { score: null, origine: lieu('JP') }),
+  ];
+
+  it('intensité selon les seuils de la règle, sans score exclue', () => {
+    const slugs = (f: Partial<typeof SANS_FILTRE>) =>
+      filtrer(liste, { ...SANS_FILTRE, ...f }).map((x) => x.slug);
+    expect(slugs({ intensite: 'fort' })).toEqual(['fort']);
+    expect(slugs({ intensite: 'moyen' })).toEqual(['moyen']);
+    expect(slugs({ intensite: 'faible' })).toEqual(['faible']);
+  });
+
+  it('localisation : le pays d’où vient la tendance, cumulée aux autres', () => {
+    expect(
+      filtrer(liste, { ...SANS_FILTRE, origine: 'JP', intensite: 'moyen' }),
+    ).toHaveLength(1);
+    expect(valeursDe(liste, 'origine')).toEqual(['AE', 'JP', 'US']);
+    expect(regionVisee({ ...SANS_FILTRE, origine: 'US' })).toEqual([38, -95]);
+  });
+});

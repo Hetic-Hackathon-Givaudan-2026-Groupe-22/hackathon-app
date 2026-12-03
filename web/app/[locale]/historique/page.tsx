@@ -83,7 +83,7 @@ export default function Historique() {
                 .sort((a, b) => a[1].localeCompare(b[1]))
                 .map(([slug, nom]) => (
                   <option key={slug} value={slug}>
-                    {nom}
+                    {td(nom)}
                   </option>
                 ))}
             </select>
@@ -161,7 +161,7 @@ export default function Historique() {
                         href={`/analyses/${d.analyseId}/verdict`}
                         className="lnk"
                       >
-                        {d.tendance.nom}
+                        {td(d.tendance.nom)}
                       </Link>
                     </td>
                     <td>

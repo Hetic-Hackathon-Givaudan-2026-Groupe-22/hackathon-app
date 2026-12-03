@@ -11,6 +11,7 @@ import { ClocheAlertes } from './cloche-alertes';
 import { ProfilModal } from './profil-modal';
 import { Comete } from './logo';
 import { ChoixLangue } from './choix-langue';
+import { ChoixTheme } from './choix-theme';
 import { NavEtapes } from './nav-etapes';
 
 // Demande à la visite guidée de (re)démarrer (US-37) ; écoutée par <VisiteGuidee>
@@ -131,6 +132,7 @@ export function EnTete() {
               }}
             />
             <ChoixLangue />
+            <ChoixTheme />
             <button
               className="prof"
               id="profBtn"

@@ -109,9 +109,10 @@ export function VueSillages() {
     TRI_PAR_DEFAUT,
     maquette,
   );
-  // Les 3 premières en cartes, les autres dans le tableau, sans répétition (US-41)
+  // Les 3 premières en cartes
   const top = visibles.slice(0, 3);
-  const reste = trier(visibles.slice(3), rangs, tri, maquette);
+  // Toutes les tendances dans le tableau, cartes comprises (US-82)
+  const reste = trier(visibles, rangs, tri, maquette);
   const focus = visibles.find((x) => x.slug === survol) ?? visibles[0] ?? null;
   const miseAJour = toutes
     .map((x) => x.miseAJour)
@@ -194,7 +195,6 @@ export function VueSillages() {
             {` · ${t('tn_suivies', { n: toutes.length })}`}
           </div>
           <h2 className="t">{t('tn_titre')}</h2>
-          <p className="lede">{t('tn_lede')}</p>
         </div>
         {derniere && (
           <Link
@@ -226,11 +226,11 @@ export function VueSillages() {
                     className="dot"
                     style={{ background: `rgb(${couleur(x)})` }}
                   />
-                  {x.nom}
+                  {td(x.nom)}
                 </span>
               </span>
               <span className="tags">{etiquettes(x)}</span>
-              <span className="route">{texteTrajet(x) ?? aVenir}</span>
+              <span className="route">{texteTrajet(x, 3, td) ?? aVenir}</span>
               <span className="kf">
                 <span>
                   {mq(x) ? <Triv v={recherches(mq(x)!)} /> : <b>{aVenir}</b>}
@@ -258,7 +258,7 @@ export function VueSillages() {
       <div className="tgrid">
         <div className="card tcard">
           <div className="tc-h">
-            <h3>{t('tn_cote_a_cote')}</h3>
+            <h3>{t('tn_toutes_cote_a_cote')}</h3>
             <form
               className="search"
               id="searchForm"
@@ -288,7 +288,7 @@ export function VueSillages() {
             toutes={toutes}
             filtres={filtres}
             onChange={setFiltres}
-            cles={['famille', 'statut', 'depart', 'pays']}
+            cles={['intensite', 'origine', 'famille']}
           />
           <div className="hint" aria-live="polite">
             {indice}
@@ -312,10 +312,8 @@ export function VueSillages() {
                 {reste.length === 0 ? (
                   <tr>
                     <td colSpan={9} className="empty">
-                      {visibles.length === 0
-                        ? t('aucune_tendance_ne_correspond')
-                        : t('tn_rien_de_plus')}{' '}
-                      {visibles.length === 0 && (
+                      {t('aucune_tendance_ne_correspond')}{' '}
+                      {
                         <button
                           type="button"
                           className="freset"
@@ -326,7 +324,7 @@ export function VueSillages() {
                         >
                           {t('reinitialiser_les_filtres')}
                         </button>
-                      )}
+                      }
                     </td>
                   </tr>
                 ) : (
@@ -349,7 +347,7 @@ export function VueSillages() {
                               className="dot"
                               style={{ background: `rgb(${couleur(x)})` }}
                             />
-                            {x.nom}
+                            {td(x.nom)}
                           </span>
                           <span className="tg2">
                             {etiquettes(x)}
@@ -407,7 +405,7 @@ export function VueSillages() {
                     className="dot"
                     style={{ background: `rgb(${couleur(focus)})` }}
                   />
-                  {focus.nom}
+                  {td(focus.nom)}
                 </b>
                 <span>
                   {focus.origine
@@ -428,7 +426,11 @@ export function VueSillages() {
                     <span
                       title={
                         (mq(focus) &&
-                          raison(mq(focus)!, 'diffusion.prochainMarche')) ||
+                          raison(
+                            mq(focus)!,
+                            'diffusion.prochainMarche',
+                            locale,
+                          )) ||
                         undefined
                       }
                     >
