@@ -6506,7 +6506,7 @@ details.more summary:hover,
 }
 /* ===== tendances : tableau large, globe à droite qui suit le défilement ===== */
 .tgrid {
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr) 340px;
 }
 .gside {
   position: sticky;
@@ -7039,4 +7039,74 @@ a.prof {
 }
 .chx[aria-checked='true'] {
   border-color: var(--gold);
+}
+
+/* Trois horizons 1 · 3 · 6 mois (maquette v0.4.0, données réelles) */
+.tri {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.tri > span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: baseline;
+}
+.tri i {
+  font-style: normal;
+}
+.tri i.up,
+.triv b.up {
+  color: #7fd1a8;
+}
+.tri i.dn,
+.triv b.dn {
+  color: #f0a08a;
+}
+.tri em,
+.triv em {
+  font-style: normal;
+  color: var(--t3, #9296a0);
+  font-weight: 400;
+}
+.ttab .tri,
+.ttab .tri > span {
+  font-size: 12px;
+  gap: 3px;
+}
+.triv {
+  display: grid;
+  gap: 1px;
+  margin-bottom: 4px;
+}
+.triv i {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-style: normal;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.triv em {
+  white-space: nowrap;
+}
+.triv b,
+.kf .triv b,
+.rb-k .triv b {
+  font-size: 14px !important;
+  font-weight: 700;
+  display: inline !important;
+  margin: 0 !important;
+  line-height: 1.35 !important;
+}
+.kf > span:has(.triv),
+.rb-k > button:has(.triv) {
+  min-width: 118px;
+}
+.mention-donnees {
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--t3, #9296a0);
 }

@@ -14,10 +14,14 @@ import {
 import type { Courbe, Prevision, Sante } from '../analyses/contrat-sillage.js';
 import { DRIZZLE, type Database } from '../database/database.module.js';
 import { copiesDonnees } from '../db/schema.js';
+import type { ListeMaquette } from './contrat-maquette.js';
 
 // Après une panne, le service n'est pas rappelé avant ce délai : une page ne
 // doit pas attendre à chaque affichage un service absent
 const PAUSE_APRES_PANNE_MS = 30_000;
+
+// Clé de la copie en base, aussi écrite par le seed (ia/maquette)
+export const CLE_MAQUETTE = 'maquette';
 
 export type Provenance = 'service' | 'copie';
 
@@ -48,6 +52,11 @@ export class DonneesSillageService {
 
   prevision(slug: string) {
     return this.lire<Prevision>(`prevision:${slug}`, (c) => c.prevision(slug));
+  }
+
+  // Les chiffres des écrans pour les tendances calculées (contrat maquette v0.4.0)
+  maquette() {
+    return this.lire<ListeMaquette>(CLE_MAQUETTE, (c) => c.maquette());
   }
 
   sante() {

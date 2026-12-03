@@ -3,6 +3,15 @@ import type { TendanceResume } from './api';
 import { decisionProposee } from './decision';
 import { premierePhrase, sourcesIndependantes } from './regle';
 import { FIABILITE } from './verdict';
+import { aUnPrixChiffre } from './prix';
+import {
+  pct,
+  prevision,
+  prixPrincipal,
+  raison,
+  recherches,
+  type TendanceMaquette,
+} from './maquette';
 
 // Un chiffre d'une carte d'agent : sa valeur (null = à venir), ce qu'il
 // mesure et sur quelle période (US-38, US-66), et le message qui l'explique
@@ -13,6 +22,8 @@ export type Chiffre = {
   params?: Record<string, string | number>;
   // La valeur est une clé de message (cle) ou un texte à traduire (td)
   traduire?: 'cle' | 'td';
+  // Pourquoi la valeur manque (« — »), donné par la Data
+  raison?: string;
   tour: number | null;
 };
 
@@ -44,34 +55,61 @@ export function cartesAgents(
   analyse: Analyse,
   resume: TendanceResume | null | undefined,
   locale = 'fr',
+  maquette?: TendanceMaquette,
 ): CarteAgent[] {
   const messages = analyse.messages ?? [];
   const v = analyse.verdict;
   const de = (agent: string) => messages.filter((m) => m.agent === agent);
   const tourDe = (agent: string) => de(agent)[0]?.tour ?? null;
   const nombre = (n: number) => n.toLocaleString(locale);
-  const prix = analyse.chaine?.prix[0];
+  // Le prix de l'analyse, sinon le cours public de la Data (FRED)
+  const prix =
+    (maquette && !aUnPrixChiffre(analyse.chaine)
+      ? prixPrincipal(maquette)
+      : null) ?? analyse.chaine?.prix[0];
   const sources = sourcesIndependantes(messages);
 
+  const m = maquette;
   const chiffres: Record<string, [Chiffre, Chiffre, Chiffre]> = {
-    Veilleur: [
-      {
-        valeur: resume?.nbPays != null ? nombre(resume.nbPays) : null,
-        libelle: 'ag_pays_recherchee',
-        tour: tourDe('Veilleur'),
-      },
-      {
-        valeur: resume?.dureeMois != null ? nombre(resume.dureeMois) : null,
-        libelle: 'ag_mois_signal',
-        tour: tourDe('Veilleur'),
-      },
-      {
-        valeur: resume?.origine?.nomPays ?? null,
-        libelle: 'ag_pays_depart',
-        traduire: 'td',
-        tour: tourDe('Veilleur'),
-      },
-    ],
+    Veilleur: m
+      ? [
+          {
+            valeur: nombre(m.m1.alertes),
+            libelle: 'ag_pics',
+            tour: tourDe('Veilleur'),
+          },
+          {
+            valeur: pct(recherches(m)[2], locale),
+            libelle: 'ag_recherches_6',
+            tour: tourDe('Veilleur'),
+          },
+          {
+            valeur:
+              m.diffusion.dureeMois != null
+                ? nombre(m.diffusion.dureeMois)
+                : null,
+            libelle: 'ag_mois_signal',
+            tour: tourDe('Veilleur'),
+          },
+        ]
+      : [
+          {
+            valeur: resume?.nbPays != null ? nombre(resume.nbPays) : null,
+            libelle: 'ag_pays_recherchee',
+            tour: tourDe('Veilleur'),
+          },
+          {
+            valeur: resume?.dureeMois != null ? nombre(resume.dureeMois) : null,
+            libelle: 'ag_mois_signal',
+            tour: tourDe('Veilleur'),
+          },
+          {
+            valeur: resume?.origine?.nomPays ?? null,
+            libelle: 'ag_pays_depart',
+            traduire: 'td',
+            tour: tourDe('Veilleur'),
+          },
+        ],
     Sceptique: [
       {
         valeur: nombre(sources.length),
@@ -96,13 +134,21 @@ export function cartesAgents(
         libelle: 'ag_marches_touches',
         tour: tourDe('Historien'),
       },
-      {
-        valeur: resume?.prochains.length
-          ? nombre(resume.prochains.length)
-          : null,
-        libelle: 'ag_prochains_marches',
-        tour: tourDe('Historien'),
-      },
+      resume?.prochains.length || !m
+        ? {
+            valeur: resume?.prochains.length
+              ? nombre(resume.prochains.length)
+              : null,
+            libelle: 'ag_prochains_marches',
+            tour: tourDe('Historien'),
+          }
+        : {
+            // Aucun modèle validé ne le prédit : « — », jamais une estimation
+            valeur: '—',
+            libelle: 'ag_prochain_marche',
+            raison: raison(m, 'diffusion.prochainMarche') ?? undefined,
+            tour: tourDe('Historien'),
+          },
       {
         valeur: resume?.dureeMois != null ? nombre(resume.dureeMois) : null,
         libelle: 'ag_mois_presence',
@@ -150,11 +196,17 @@ export function cartesAgents(
         traduire: 'cle',
         tour: tourDe('Stratège'),
       },
-      {
-        valeur: v ? nombre(v.raisons.length) : null,
-        libelle: 'ag_raisons',
-        tour: tourDe('Stratège'),
-      },
+      m
+        ? {
+            valeur: pct(prevision(m)[2], locale),
+            libelle: 'ag_prevision_6',
+            tour: tourDe('Stratège'),
+          }
+        : {
+            valeur: v ? nombre(v.raisons.length) : null,
+            libelle: 'ag_raisons',
+            tour: tourDe('Stratège'),
+          },
     ],
   };
 

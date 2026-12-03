@@ -1,12 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import type { Analyse } from './analyse';
+import type { TendanceMaquette } from './maquette';
 import { lienSource, lignesPrix, risquePrix } from './prix';
 
 describe('risquePrix', () => {
   it('suit les seuils de la maquette', () => {
     expect(risquePrix(31)).toBe('eleve');
-    expect(risquePrix(12.1)).toBe('moyen');
+    expect(risquePrix(12.1)).toBe('eleve');
+    expect(risquePrix(5)).toBe('moyen');
     expect(risquePrix(-3)).toBe('faible');
+    expect(risquePrix(-15)).toBe('faible');
     expect(risquePrix(null)).toBeNull();
   });
 });
@@ -40,7 +43,7 @@ describe('lignesPrix', () => {
       origine: 'États-Unis',
       du: '2025-09',
       au: '2026-09',
-      risque: 'moyen',
+      risque: 'eleve',
     });
     expect(sub).toMatchObject({
       matiere: 'Amande',
@@ -51,6 +54,44 @@ describe('lignesPrix', () => {
 
   it('ne donne rien sans chaîne', () => {
     expect(lignesPrix(undefined)).toEqual([]);
+  });
+
+  it('sans prix dans l’analyse, reprend les cours FRED de la Data', () => {
+    const maquette = {
+      prix: {
+        matieres: [
+          {
+            nom: 'Cacao',
+            origine: 'Marché mondial (ICCO)',
+            valeurDebut: 5953.57,
+            valeurFin: 5741.82,
+            unite: 'USD / tonne',
+            variationPct: -3.6,
+            periode: '2025-10 → 2026-10',
+            serieFred: 'PCOCOUSDM',
+            source: {
+              titre: 'FRED PCOCOUSDM',
+              editeur: 'FRED',
+              url: '',
+              date: '',
+            },
+          },
+        ],
+      },
+    } as unknown as TendanceMaquette;
+    const [l] = lignesPrix(undefined, maquette);
+    expect(l).toMatchObject({
+      matiere: 'Cacao',
+      variation: -3.6,
+      risque: 'faible',
+      du: '2025-10',
+      au: '2026-10',
+      source: 'FRED PCOCOUSDM',
+      reference: true,
+    });
+    expect(lienSource(l.source)).toBe(
+      'https://fred.stlouisfed.org/series/PCOCOUSDM',
+    );
   });
 });
 

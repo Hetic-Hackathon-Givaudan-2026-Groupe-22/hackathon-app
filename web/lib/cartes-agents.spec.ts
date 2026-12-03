@@ -1,7 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Analyse, Message } from './analyse';
 import type { TendanceResume } from './api';
 import { cartesAgents } from './cartes-agents';
+import type { ListeMaquette } from './maquette';
 
 const msg = (tour: number, agent: string, contenu: string): Message => ({
   tour,
@@ -94,5 +97,35 @@ describe('cartesAgents', () => {
   it('conclut par la première phrase du dernier message de l’agent', () => {
     expect(cartes[0].conclusion).toBe('Le signal tient.');
     expect(cartes[0].messages).toHaveLength(2);
+  });
+});
+
+describe('cartesAgents sur les données réelles (contrat maquette v0.4.0)', () => {
+  const pistache = (
+    JSON.parse(
+      readFileSync(
+        join(
+          import.meta.dirname,
+          '../../ia/maquette/maquette_donnees_v0.4.0.json',
+        ),
+        'utf8',
+      ),
+    ) as ListeMaquette
+  ).tendances.find((t) => t.slug === 'pistache')!;
+  const cartes = cartesAgents(analyse, resume, 'fr', pistache);
+
+  it('le Veilleur compte les pics détectés et les recherches sur 6 mois', () => {
+    expect(cartes[0].principal).toMatchObject({
+      valeur: '21',
+      libelle: 'ag_pics',
+    });
+    expect(cartes[0].secondaires[0].valeur).toBe('−16,7 %');
+  });
+
+  it('le Stratège lit la prévision à 6 mois', () => {
+    expect(cartes[2].secondaires[1]).toMatchObject({
+      valeur: '+14 %',
+      libelle: 'ag_prevision_6',
+    });
   });
 });

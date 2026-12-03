@@ -146,6 +146,10 @@ export const TENDANCES = [
 // Réponses du service Data livrées avec le contrat (ia/exemples, v0.3.2) :
 // catalogue, fiches, analyses, courbes, prévisions et santé des 30 tendances
 const EXEMPLES = join(import.meta.dirname, '../../ia/exemples');
+const MAQUETTE = join(
+  import.meta.dirname,
+  '../../ia/maquette/maquette_donnees_v0.4.0.json',
+);
 const lire = (f: string): unknown =>
   JSON.parse(readFileSync(join(EXEMPLES, f), 'utf8'));
 const fichiers = () => readdirSync(EXEMPLES).filter((f) => f.endsWith('.json'));
@@ -215,6 +219,11 @@ async function rafraichirCaches(db: ReturnType<typeof drizzle>) {
     .insert(copiesSillage)
     .values(analyses as (typeof copiesSillage.$inferInsert)[]);
   console.log(`Analyses précalculées du contrat copiées (${analyses.length})`);
+  // Chiffres des écrans livrés par la Data (contrat maquette v0.4.0)
+  copies.push({
+    cle: 'maquette',
+    valeur: JSON.parse(readFileSync(MAQUETTE, 'utf8')) as unknown,
+  });
   await db.execute(sql`TRUNCATE copies_donnees`);
   await db.insert(copiesDonnees).values(copies);
   console.log(

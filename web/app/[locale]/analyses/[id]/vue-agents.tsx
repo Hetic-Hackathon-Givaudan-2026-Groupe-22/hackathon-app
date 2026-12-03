@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from '@/i18n/navigation';
 import type { Analyse } from '@/lib/analyse';
 import type { TendanceResume } from '@/lib/api';
+import { useMaquette } from '@/lib/use-maquette';
 import { cartesAgents, type Chiffre } from '@/lib/cartes-agents';
 import { decisionProposee } from '@/lib/decision';
 import { formatChrono, formatDateHeure } from '@/lib/format';
@@ -66,7 +67,8 @@ export function VueAgents({
   const [cible, setCible] = useState<CibleDetail | null>(null);
   const chrono = useChronos(analyse);
   const terminee = analyse.statut === 'terminee';
-  const cartes = cartesAgents(analyse, resume, locale);
+  const maquette = useMaquette().get(analyse.perimetre.tendance.slug);
+  const cartes = cartesAgents(analyse, resume, locale, maquette);
   const v = analyse.verdict;
   const messages = analyse.messages ?? [];
   const nbSources = sourcesIndependantes(messages).length;
@@ -150,7 +152,7 @@ export function VueAgents({
                 {...OUVRE_DETAIL}
                 onClick={() => ouvrir(c.nom, 0)}
               >
-                <b>{valeur(c.principal)}</b>
+                <b title={c.principal.raison}>{valeur(c.principal)}</b>
                 <span>{libelle(c.principal)}</span>
               </button>
             ))}
@@ -223,7 +225,7 @@ export function VueAgents({
                       ouvrir(c.nom, 0);
                     }}
                   >
-                    <b>{valeur(c.principal)}</b>
+                    <b title={c.principal.raison}>{valeur(c.principal)}</b>
                     <span>{libelle(c.principal)}</span>
                   </button>
                   {c.conclusion && <p className="concl1">{c.conclusion}</p>}
@@ -237,7 +239,7 @@ export function VueAgents({
                           ouvrir(c.nom, k + 1);
                         }}
                       >
-                        <b>{valeur(s)}</b>
+                        <b title={s.raison}>{valeur(s)}</b>
                         <span>{libelle(s)}</span>
                       </button>
                     ))}

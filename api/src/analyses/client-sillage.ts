@@ -17,6 +17,10 @@ import {
   type TendanceFiche,
   type TendanceResume,
 } from './contrat-sillage.js';
+import {
+  listeMaquetteSchema,
+  type ListeMaquette,
+} from '../donnees/contrat-maquette.js';
 
 // 400 hors périmètre, 404 tendance inconnue, 422 données insuffisantes
 export class RefusSillage extends Error {
@@ -125,6 +129,16 @@ export class ClientSillage {
     return this.appeler(
       `/sillage/tendances/${encodeURIComponent(slug)}/prevision`,
       previsionSchema,
+      {},
+      this.delaiLecture,
+    );
+  }
+
+  // GET /sillage/maquette/tendances : les chiffres des écrans (contrat maquette v0.4.0)
+  maquette(): Promise<ListeMaquette> {
+    return this.appeler(
+      '/sillage/maquette/tendances',
+      listeMaquetteSchema,
       {},
       this.delaiLecture,
     );
