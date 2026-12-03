@@ -1,12 +1,14 @@
 'use client';
 
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTd } from '@/lib/traduction';
 import type { TendanceResume } from '@/lib/api';
 import { mouvementReduit } from '@/lib/canvas-anime';
 import { trajet, villeDe } from '@/lib/catalogue';
 import { couleurFamille } from '@/lib/famille';
+import { CLE_DECISION, CLE_STADE, pct } from '@/lib/maquette';
+import { useMaquette } from '@/lib/use-maquette';
 import {
   pointsDeTerreColores,
   projeter,
@@ -66,6 +68,8 @@ export function GlobeSillages({
 }) {
   const t = useTranslations();
   const td = useTd();
+  const locale = useLocale();
+  const maquette = useMaquette();
   const refGlobe = useRef<HTMLCanvasElement>(null);
   const refPoudre = useRef<HTMLCanvasElement>(null);
   const refBoite = useRef<HTMLDivElement>(null);
@@ -587,11 +591,19 @@ export function GlobeSillages({
               ...focus.destinations,
               ...focus.prochains,
             ].find((l) => l && villeDe(l) === bulle.ville);
+            // Chiffres du pays (Google Trends est mesuré par pays, pas par ville)
+            const m = maquette.get(focus.slug);
+            const rp = lieu
+              ? m?.recherches.parPays.find((p) => p.pays === lieu.pays)
+              : undefined;
+            const pv = lieu
+              ? m?.previsionM3.parPays.find((p) => p.pays === lieu.pays)
+              : undefined;
             return (
               <>
                 <b>
                   {lieu ? td(lieu.nomPays) : bulle.ville}
-                  <span>{bulle.ville}</span>
+                  {lieu?.ville && <span>{lieu.ville}</span>}
                 </b>
                 <p>
                   {role === 'o'
@@ -605,12 +617,21 @@ export function GlobeSillages({
                 {(role === 'o' || role === 'd') && (
                   <div className="gpk">
                     <span>
-                      <b>{td('À venir')}</b>
-                      {t('gl_recherches')}
+                      <b>
+                        {rp ? pct(rp.variation6mPct, locale) : td('À venir')}
+                      </b>
+                      {t('ag_recherches_6')}
+                      {rp?.stade && ` · ${t(CLE_STADE[rp.stade])}`}
                     </span>
                     <span>
-                      <b>{td('À venir')}</b>
-                      {t('tn_produits_rayon')}
+                      <b>
+                        {pv?.decision
+                          ? t(CLE_DECISION[pv.decision])
+                          : rp
+                            ? '—'
+                            : td('À venir')}
+                      </b>
+                      {t('ag_prevision_6')}
                     </span>
                   </div>
                 )}

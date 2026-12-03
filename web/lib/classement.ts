@@ -1,8 +1,23 @@
 import type { TendanceResume } from './api';
+import {
+  prevision,
+  prixPrincipal,
+  recherches,
+  type TendanceMaquette,
+} from './maquette';
 
-// Colonnes triables du tableau des tendances (US-41) ; les autres colonnes de
-// la maquette attendent des chiffres que le contrat Data ne donne pas encore
-export type ColonneTri = 'rang' | 'nom' | 'priorite' | 'pays' | 'duree';
+// Colonnes triables du tableau des tendances (US-41) ; recherches et prévision
+// se trient sur 6 mois (contrat maquette v0.4.0)
+export type ColonneTri =
+  | 'rang'
+  | 'nom'
+  | 'priorite'
+  | 'pays'
+  | 'duree'
+  | 'recherches'
+  | 'pics'
+  | 'prevision'
+  | 'prix';
 export type Tri = { cle: ColonneTri; sens: 1 | -1 };
 
 // Comme la maquette : par priorité, la plus haute d'abord
@@ -31,9 +46,19 @@ export function trier(
   liste: TendanceResume[],
   rangs: Map<string, number>,
   tri: Tri,
+  maquette: Map<string, TendanceMaquette> = new Map(),
 ): TendanceResume[] {
   const val = (t: TendanceResume): number | string | null => {
+    const m = maquette.get(t.slug);
     switch (tri.cle) {
+      case 'recherches':
+        return m ? recherches(m)[2] : null;
+      case 'pics':
+        return m ? m.m1.alertes : null;
+      case 'prevision':
+        return m ? prevision(m)[2] : null;
+      case 'prix':
+        return m ? (prixPrincipal(m)?.variationPct ?? null) : null;
       case 'rang':
         return rangs.get(t.slug) ?? null;
       case 'nom':

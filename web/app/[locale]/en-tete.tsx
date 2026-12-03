@@ -3,7 +3,9 @@
 import { useLocale, useTranslations } from 'next-intl';
 import { Link, usePathname, useRouter } from '@/i18n/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { formatDate } from '@/lib/format';
 import { presentation } from '@/lib/profil';
+import { useMaquette } from '@/lib/use-maquette';
 import { pagePublique, useSession } from '@/lib/session';
 import { ClocheAlertes } from './cloche-alertes';
 import { ProfilModal } from './profil-modal';
@@ -25,6 +27,8 @@ export function EnTete() {
   const plus = useRef<HTMLDetailsElement>(null);
   const [profil, setProfil] = useState(false);
   const fermerProfil = useCallback(() => setProfil(false), []);
+  // Date des données réelles (contrat maquette v0.4.0), quand l'API les sert
+  const dateReelle = [...useMaquette().values()][0]?.miseAJour;
 
   useEffect(() => {
     if (pret && !utilisateur && !pagePublique(chemin)) router.replace('/');
@@ -79,9 +83,20 @@ export function EnTete() {
           Sillage
         </Link>
         <NavEtapes />
-        <span className="chip off simchip" title={t('demo_titre')}>
-          {t('demo_donnees_fictives')}
-        </span>
+        {dateReelle ? (
+          <span
+            className="chip off simchip"
+            title={t('donnees_reelles_titre', {
+              date: formatDate(dateReelle, locale),
+            })}
+          >
+            {t('donnees_reelles', { date: formatDate(dateReelle, locale) })}
+          </span>
+        ) : (
+          <span className="chip off simchip" title={t('demo_titre')}>
+            {t('demo_donnees_fictives')}
+          </span>
+        )}
         <details className="more" ref={plus}>
           <summary>
             {t('plus')} <span aria-hidden="true">▾</span>

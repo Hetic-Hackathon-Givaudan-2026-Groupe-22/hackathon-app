@@ -9,7 +9,9 @@ import { mouvementReduit } from '@/lib/canvas-anime';
 import { couleurFamille, libelleFamille } from '@/lib/famille';
 import { ficheDePrix } from '@/lib/fiche-source';
 import { ajusterCanvas, FAMILLES_RVB } from '@/lib/poudre';
-import { lignesPrix } from '@/lib/prix';
+import { aUnPrixChiffre, lignesPrix } from '@/lib/prix';
+import { avecSerieLongue, CODE_MEDIANE, maillonPrix } from '@/lib/maquette';
+import { useMaquette } from '@/lib/use-maquette';
 import { etatAu, libelleMois, type Courbe } from '@/lib/rejeu';
 import {
   chiffresRejeu,
@@ -67,14 +69,23 @@ export function VueConstellation({
   const slug = analyse.perimetre.tendance.slug;
   const nom = analyse.perimetre.tendance.nom;
   const chaine = analyse.chaine;
-  const prix = chaine?.prix[0] ?? null;
+  // Chiffres réels de la Data (contrat maquette v0.4.0) : cours FRED en repli
+  const maquette = useMaquette().get(slug);
+  const prix =
+    (maquette && !aUnPrixChiffre(chaine) ? maillonPrix(maquette) : null) ??
+    chaine?.prix[0] ??
+    null;
   const notes = useMemo(() => chaine?.notes.map((n) => n.nom) ?? [], [chaine]);
   const matieres = useMemo(
     () => chaine?.matieres.map((m) => m.nom) ?? [],
     [chaine],
   );
   const substitut = chaine?.substituts?.[0]?.substitut ?? null;
-  const lignes = lignesPrix(chaine);
+  const lignes = lignesPrix(chaine, maquette);
+  // Rejouer : la vraie série depuis 2019 (médiane des pays), puis chaque pays
+  const courbeRejeu = maquette
+    ? avecSerieLongue(courbe, maquette, t('mq_mediane_pays'))
+    : courbe;
   const ref = lignes.find((l) => l.reference) ?? null;
   const fam = (famille || null) as keyof typeof FAMILLES_RVB | null;
   const famLib = td(libelleFamille(famille || null)).toLowerCase();
@@ -477,8 +488,8 @@ export function VueConstellation({
       {rejeuOuvert && (
         <div ref={refRejeu}>
           <RejeuTendance
-            key={courbe ? frise(courbe).length : 0}
-            courbe={courbe}
+            key={courbeRejeu ? frise(courbeRejeu).length : 0}
+            courbe={courbeRejeu}
             nom={nom}
             famille={famille}
             onFermer={() => setRejeuOuvert(false)}
@@ -590,6 +601,8 @@ export function VueConstellation({
           </>
         )}
       </div>
+
+      {maquette && <p className="mention-donnees">{t('mq_mention')}</p>}
 
       <div className="foot">
         <Link href={`/analyses/${analyse.id}/verdict`} className="btn">
@@ -733,8 +746,8 @@ function RejeuTendance({
                 setM(M);
               }}
             >
-              {[1, 3, 6, 12, 24]
-                .filter((n) => n <= M || n === 12)
+              {[...new Set([1, 3, 6, 12, 24, 48, M])]
+                .filter((n) => n > 0 && (n <= M || n === 12))
                 .map((n) => (
                   <option key={n} value={Math.min(n, M)}>
                     {t('rp_n_mois', { n })}
@@ -767,7 +780,7 @@ function RejeuTendance({
             >
               {(courbe?.pays ?? []).map((s, i) => (
                 <option key={s.code} value={i}>
-                  {td(s.nomPays)}
+                  {s.code === CODE_MEDIANE ? s.nomPays : td(s.nomPays)}
                 </option>
               ))}
             </select>

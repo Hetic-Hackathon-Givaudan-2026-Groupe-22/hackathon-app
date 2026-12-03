@@ -1,4 +1,5 @@
 import type { Analyse } from './analyse';
+import type { TendanceMaquette } from './maquette';
 
 // Une ligne du tableau « Prix au kilo, matière par matière » (US-62)
 export type LignePrix = {
@@ -20,11 +21,12 @@ export type LignePrix = {
   substitut: boolean;
 };
 
-// Niveau de risque du prix sur un an, seuils de la maquette finale
+// Niveau de risque du prix sur un an, seuils du contrat maquette v0.4.0 :
+// élevé à partir de +10 %, moyen à partir de +3 %, sinon faible (une baisse
+// n'est pas un risque d'achat)
 export function risquePrix(variation: number | null): LignePrix['risque'] {
   if (variation === null) return null;
-  const v = Math.abs(variation);
-  return v >= 25 ? 'eleve' : v >= 10 ? 'moyen' : 'faible';
+  return variation >= 10 ? 'eleve' : variation >= 3 ? 'moyen' : 'faible';
 }
 
 // « 2025-09 → 2026-09 » -> ['2025-09', '2026-09']
@@ -37,7 +39,49 @@ function bornes(
 
 // Les prix de l'analyse, le premier étant le prix de référence (pas une
 // moyenne), puis les substituts, dont le prix reste à venir s'il n'est pas chiffré
-export function lignesPrix(chaine: Analyse['chaine']): LignePrix[] {
+export function lignesPrix(
+  chaine: Analyse['chaine'],
+  maquette?: TendanceMaquette,
+): LignePrix[] {
+  const substituts = (chaine?.substituts ?? []).map((s): LignePrix => ({
+    matiere: s.substitut,
+    origine: null,
+    debut: null,
+    fin: null,
+    unite: s.prix,
+    variation: null,
+    risque: null,
+    du: null,
+    au: null,
+    source: null,
+    detail: null,
+    reference: false,
+    substitut: true,
+  }));
+  // Sans prix chiffré dans l'analyse, les cours publics de la Data (FRED)
+  const cours = maquette?.prix.matieres ?? [];
+  if (cours.length && !aUnPrixChiffre(chaine))
+    return [
+      ...cours.map((p, i): LignePrix => {
+        const [du, au] = bornes(p.periode);
+        return {
+          matiere: p.nom,
+          origine: p.origine,
+          debut: p.valeurDebut,
+          fin: p.valeurFin,
+          unite: p.unite,
+          variation: p.variationPct,
+          risque: risquePrix(p.variationPct),
+          du,
+          au,
+          source: p.source.titre,
+          detail: null,
+          reference: i === 0,
+          substitut: false,
+        };
+      }),
+      ...substituts,
+    ];
   if (!chaine) return [];
   const prix = chaine.prix.map((p, i): LignePrix => {
     const [du, au] = bornes(p.periode);
@@ -58,22 +102,12 @@ export function lignesPrix(chaine: Analyse['chaine']): LignePrix[] {
       substitut: false,
     };
   });
-  const substituts = (chaine.substituts ?? []).map((s): LignePrix => ({
-    matiere: s.substitut,
-    origine: null,
-    debut: null,
-    fin: null,
-    unite: s.prix,
-    variation: null,
-    risque: null,
-    du: null,
-    au: null,
-    source: null,
-    detail: null,
-    reference: false,
-    substitut: true,
-  }));
   return [...prix, ...substituts];
+}
+
+// L'analyse donne-t-elle au moins un prix chiffré ?
+export function aUnPrixChiffre(chaine: Analyse['chaine']): boolean {
+  return !!chaine?.prix.some((p) => p.variationPct != null);
 }
 
 // L'adresse publique d'une source de prix, quand on sait la construire :

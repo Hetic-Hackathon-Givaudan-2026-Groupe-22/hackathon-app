@@ -1,6 +1,10 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { DECISION_REGLE, entreesRegle, type ListeMaquette } from './maquette';
 import type { Message } from './analyse';
 import {
+  critereRempli,
   criteres,
   etiquetteScore,
   premierePhrase,
@@ -39,24 +43,47 @@ describe('sourcesIndependantes', () => {
 describe('regle', () => {
   it('Suivre à 4 critères sur 4', () => {
     expect(
-      regle(criteres({ score: 80, sources: 3, pays: 6, produits: 12 }))
+      regle(criteres({ score: 80, sources: 3, pays: 6, maintien: true }))
         .conclusion,
     ).toBe('suivre');
   });
 
   it('un critère à venir ne compte pas comme rempli', () => {
     const r = regle(
-      criteres({ score: 80, sources: 3, pays: 6, produits: null }),
+      criteres({ score: 80, sources: 3, pays: 6, maintien: null }),
     );
     expect(r).toEqual({ remplis: 3, aVenir: 1, conclusion: 'surveiller' });
   });
 
   it('Ne pas suivre sous le score de 55', () => {
     expect(
-      regle(criteres({ score: 40, sources: 3, pays: 6, produits: null }))
+      regle(criteres({ score: 40, sources: 3, pays: 6, maintien: null }))
         .conclusion,
     ).toBe('ignorer');
   });
+});
+
+describe('règle sur les données réelles (contrat maquette v0.4.0)', () => {
+  const liste = JSON.parse(
+    readFileSync(
+      join(
+        import.meta.dirname,
+        '../../ia/maquette/maquette_donnees_v0.4.0.json',
+      ),
+      'utf8',
+    ),
+  ) as ListeMaquette;
+
+  it.each(liste.tendances.map((t) => [t.slug, t] as const))(
+    '%s : même conclusion et mêmes critères que la Data',
+    (_slug, t) => {
+      const liste = criteres(entreesRegle(t));
+      expect(regle(liste).conclusion).toBe(DECISION_REGLE[t.regle.conclusion]);
+      expect(liste.map(critereRempli)).toEqual(
+        t.regle.criteres.map((c) => c.ok),
+      );
+    },
+  );
 });
 
 describe('etiquetteScore', () => {
