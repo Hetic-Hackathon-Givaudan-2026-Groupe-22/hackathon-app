@@ -1,6 +1,6 @@
 import { FAMILLES_RVB, Poudre } from './poudre';
 import { risquePrix } from './prix';
-import { teinte, teinteOr, teinteRvb } from './teinte';
+import { teinte, teinteOr } from './teinte';
 
 // Scène « Traduction olfactive » de la maquette finale (canvas c-const et
 // c-const-p de kit/prototype-html/sillage.html, lecture détaillée) : les agents
