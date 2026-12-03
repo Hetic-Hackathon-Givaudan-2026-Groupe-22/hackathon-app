@@ -7285,3 +7285,27 @@ body {
     ),
     var(--bg);
 }
+
+/* Accueil : langue et mode d'affichage en haut à droite (US-80) */
+#v-intro .intro-reglages {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+#v-intro .intro-reglages .langsw {
+  position: static;
+}
+:root[data-theme='clair'] #v-intro {
+  background: linear-gradient(
+    180deg,
+    #fbfbfa 0%,
+    #f1f2f3 45%,
+    #dfe1e5 78%,
+    #c9ccd3 100%
+  );
+}

@@ -1,6 +1,6 @@
 'use client';
 
-import { useSyncExternalStore } from 'react';
+import { useEffect, useState } from 'react';
 import { CLE_THEME, lireTheme, type Theme } from './theme-script';
 
 // Mode sombre ou clair (US-80), gardé dans le navigateur : le même sur tous
@@ -23,12 +23,16 @@ export function changerTheme(theme: Theme) {
 }
 
 export function useTheme(): Theme {
-  return useSyncExternalStore(
-    (f) => {
-      abonnes.add(f);
-      return () => abonnes.delete(f);
-    },
-    () => lireTheme(document.documentElement.dataset.theme ?? null),
-    () => 'sombre',
-  );
+  // Lu après le montage : le serveur ne connaît pas le choix du navigateur
+  const [theme, setTheme] = useState<Theme>('sombre');
+  useEffect(() => {
+    const lire = () =>
+      setTheme(lireTheme(document.documentElement.dataset.theme ?? null));
+    lire();
+    abonnes.add(lire);
+    return () => {
+      abonnes.delete(lire);
+    };
+  }, []);
+  return theme;
 }

@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { useRouter } from '@/i18n/navigation';
 import { useSession } from '@/lib/session';
 import { ChoixLangue } from './choix-langue';
+import { ChoixTheme } from './choix-theme';
 import { ChangerMotDePasse } from './mot-de-passe';
 
 // « Mon profil » de la maquette finale (#profBtn) : identité, langue, visite
@@ -78,6 +79,12 @@ export function ProfilModal({
               <h4>{t('pf_langue')}</h4>
               <div style={{ justifySelf: 'start' }}>
                 <ChoixLangue />
+              </div>
+            </section>
+            <section>
+              <h4>{t('theme')}</h4>
+              <div style={{ justifySelf: 'start' }}>
+                <ChoixTheme />
               </div>
             </section>
             <section>
