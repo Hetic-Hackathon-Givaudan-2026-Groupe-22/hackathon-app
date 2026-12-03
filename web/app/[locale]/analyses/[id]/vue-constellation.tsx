@@ -67,7 +67,7 @@ export function VueConstellation({
   const [replie, setReplie] = useState(false);
   const [rejeuOuvert, setRejeuOuvert] = useState(false);
   const slug = analyse.perimetre.tendance.slug;
-  const nom = analyse.perimetre.tendance.nom;
+  const nom = td(analyse.perimetre.tendance.nom);
   const chaine = analyse.chaine;
   // Chiffres réels de la Data (contrat maquette v0.4.0) : cours FRED en repli
   const maquette = useMaquette().get(slug);

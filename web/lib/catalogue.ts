@@ -26,12 +26,16 @@ export function trajet(t: TendanceResume): {
 }
 
 // « Japon → Émirats arabes unis, États-Unis, France » ; null si la Data ne l'a pas encore
-export function texteTrajet(t: TendanceResume, max = 3): string | null {
+export function texteTrajet(
+  t: TendanceResume,
+  max = 3,
+  nom: (fr: string) => string = (fr) => fr,
+): string | null {
   if (!t.origine) return null;
-  const suite = t.destinations.slice(0, max).map((l) => l.nomPays);
+  const suite = t.destinations.slice(0, max).map((l) => nom(l.nomPays));
   return suite.length
-    ? `${t.origine.nomPays} → ${suite.join(', ')}`
-    : t.origine.nomPays;
+    ? `${nom(t.origine.nomPays)} → ${suite.join(', ')}`
+    : nom(t.origine.nomPays);
 }
 
 // Un champ que la Data n'a pas encore fourni (« * » : la tendance entière)

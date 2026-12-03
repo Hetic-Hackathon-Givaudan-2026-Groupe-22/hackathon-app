@@ -12,6 +12,7 @@ import { formatChrono, formatDateHeure } from '@/lib/format';
 import { premierePhrase, sourcesIndependantes } from '@/lib/regle';
 import { useTd } from '@/lib/traduction';
 import { FIABILITE } from '@/lib/verdict';
+import { cleAgent } from '@/lib/cartes-agents';
 import { RobotAgent } from './robot-agent';
 import {
   OUVRE_DETAIL,
@@ -85,8 +86,12 @@ export function VueAgents({
           ? td(c.valeur)
           : c.valeur;
   const libelle = (c: Chiffre) => t(c.libelle as 'ag_score', c.params as never);
-  const ouvrir = (agent: string, chiffre?: number) =>
-    setCible({ agent, chiffre });
+  const ouvrir = (agent: string) => setCible({ agent });
+  // Le rôle précis de l'agent (US-84), sinon celui que donne l'analyse
+  const roleAgent = (c: { nom: string; role: string }) => {
+    const cle = `agr_${cleAgent(c.nom)}` as 'agr_veilleur';
+    return t.has(cle) ? t(cle) : td(c.role);
+  };
   // Les chiffres du bilan, pris dans les cartes
   const bilan = (['Veilleur', 'Historien', 'Sceptique', 'Acheteur'] as const)
     .map((nom) => cartes.find((c) => c.nom === nom))
@@ -97,7 +102,7 @@ export function VueAgents({
       <div className="head">
         <div>
           <div className="eyebrow" id="agEye">
-            {t('analyse')} · {analyse.perimetre.tendance.nom}
+            {t('analyse')} · {td(analyse.perimetre.tendance.nom)}
             {analyse.perimetre.marche && ` · ${analyse.perimetre.marche}`}
             {/* Ce qui est simulé ou pré-calculé est dit (US-43, ADR 0019) */}
             {analyse.mode === 'dummy'
@@ -111,6 +116,8 @@ export function VueAgents({
           </div>
           <h2 className="t">{t('ag_titre')}</h2>
           <p className="lede">{t('ag_lede', { n: cartes.length })}</p>
+          {/* US-79 : les messages des agents viennent de la Data, en français */}
+          {locale !== 'fr' && <p className="note">{t('ag_contenu_fr')}</p>}
         </div>
         <div
           style={{
@@ -144,17 +151,13 @@ export function VueAgents({
               })}
             </span>
           </div>
+          {/* US-87 : le bilan se lit, il n'ouvre rien */}
           <div className="rb-k">
             {bilan.map((c) => (
-              <button
-                key={c.nom}
-                type="button"
-                {...OUVRE_DETAIL}
-                onClick={() => ouvrir(c.nom, 0)}
-              >
+              <div key={c.nom}>
                 <b title={c.principal.raison}>{valeur(c.principal)}</b>
                 <span>{libelle(c.principal)}</span>
-              </button>
+              </div>
             ))}
           </div>
           <div className="rb-r">
@@ -163,9 +166,6 @@ export function VueAgents({
               {premierePhrase(v.reserve ?? sceptique?.contenu ?? '') ||
                 td('À venir')}
             </span>
-            <Link href={`/analyses/${analyse.id}/verdict`} className="btn sm">
-              {t('ag_aller_verdict')} ›
-            </Link>
           </div>
         </div>
       )}
@@ -180,27 +180,17 @@ export function VueAgents({
           return (
             <div
               key={c.nom}
-              className={`agcard${etat === 'en_attente' ? ' pend' : ''}`}
+              className={`agcard fixe${etat === 'en_attente' ? ' pend' : ''}`}
               data-ag={i}
-              role="button"
-              tabIndex={0}
-              {...OUVRE_DETAIL}
               style={{ '--ac': c.teinte } as React.CSSProperties}
-              onClick={() => ouvrir(c.nom)}
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' || e.key === ' ') {
-                  e.preventDefault();
-                  ouvrir(c.nom);
-                }
-              }}
             >
               <div className="h">
                 <RobotAgent nom={c.nom} teinte={c.teinte} />
                 <div className="nm">
                   <b>
-                    {i + 1}. {c.nom}
+                    {i + 1}. {td(c.nom)}
                   </b>
-                  <span className="rl">{td(c.role)}</span>
+                  <span className="rl">{roleAgent(c)}</span>
                   {ms !== null && (
                     <em className="mono" title={t('ag_temps_travail')}>
                       {formatChrono(ms)}
@@ -217,37 +207,31 @@ export function VueAgents({
               </div>
               {etat === 'termine' || terminee ? (
                 <>
-                  <button
-                    className="kbig"
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      ouvrir(c.nom, 0);
-                    }}
-                  >
+                  <div className="kbig fixe">
                     <b title={c.principal.raison}>{valeur(c.principal)}</b>
                     <span>{libelle(c.principal)}</span>
-                  </button>
+                  </div>
                   {c.conclusion && <p className="concl1">{c.conclusion}</p>}
                   <div className="ksm">
                     {c.secondaires.map((s, k) => (
-                      <button
-                        key={k}
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          ouvrir(c.nom, k + 1);
-                        }}
-                      >
+                      <div key={k}>
                         <b title={s.raison}>{valeur(s)}</b>
                         <span>{libelle(s)}</span>
-                      </button>
+                      </div>
                     ))}
                   </div>
-                  <span className="more">{t('ag_voir_detail')} ›</span>
+                  {/* US-85, US-87 : le seul accès au détail de l'agent */}
+                  <button
+                    type="button"
+                    className="more"
+                    {...OUVRE_DETAIL}
+                    onClick={() => ouvrir(c.nom)}
+                  >
+                    {t('ag_voir_detail')} ›
+                  </button>
                 </>
               ) : (
-                <p className="concl1 note">{td(c.role)}…</p>
+                <p className="concl1 note">{roleAgent(c)}…</p>
               )}
             </div>
           );
@@ -255,9 +239,6 @@ export function VueAgents({
       </div>
 
       <div className="foot">
-        <Link href={`/analyses/${analyse.id}/verdict`} className="btn ghost">
-          {t('ag_aller_verdict')}
-        </Link>
         {terminee ? (
           <Link
             href={`/analyses/${analyse.id}/constellation`}
@@ -275,7 +256,7 @@ export function VueAgents({
 
       <PanneauDetail
         cartes={cartes}
-        tendance={analyse.perimetre.tendance.nom}
+        tendance={td(analyse.perimetre.tendance.nom)}
         cible={cible}
         onCible={setCible}
       />

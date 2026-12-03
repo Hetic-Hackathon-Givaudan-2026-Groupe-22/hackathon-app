@@ -11,6 +11,7 @@ import {
   type Sante,
 } from '@/lib/donnees';
 import { formatDate } from '@/lib/format';
+import { useTd } from '@/lib/traduction';
 import { ajusterCanvas } from '@/lib/poudre';
 import { mouvementReduit } from '@/lib/canvas-anime';
 
@@ -29,6 +30,7 @@ const OUTILS: Record<string, [string, string]> = {
 // sort vers chaque équipe. Sources et modules : état réel du service Data.
 export function VueDonnees() {
   const t = useTranslations();
+  const td = useTd();
   // Clé construite (source_…, equipe_…) : toutes existent dans messages/*.json
   const tk = (cle: string) => t(cle as never);
   const locale = useLocale();
@@ -269,7 +271,7 @@ export function VueDonnees() {
                       className="dot"
                       style={{ background: 'var(--floral)' }}
                     />
-                    {s.nom}
+                    {td(s.nom)}
                     {pastille(s.cle, s.statut)}
                   </div>
                 ))}

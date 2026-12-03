@@ -1,4 +1,5 @@
 import type { Lieu, TendanceResume } from './api';
+import { SEUIL_DURABLE, SEUIL_SURVEILLER } from './regle';
 
 // Filtres de la vue Sillages, comme dans le design (US-11) : ils se cumulent.
 // '' = pas de filtre.
@@ -14,7 +15,24 @@ export type Filtres = {
   pays: string;
   // Année du premier signal (US-59)
   debut: string;
+  // Intensité du signal, d'après le score buzz ou durable (US-81)
+  intensite: '' | Intensite;
+  // Pays d'où vient la tendance : son premier marché (US-81)
+  origine: string;
 };
+
+export type Intensite = 'fort' | 'moyen' | 'faible';
+
+// Intensité du signal : les seuils de la règle de décision (70 et 55 sur 100) ;
+// null quand la Data n'a pas encore de score
+export function intensite(t: TendanceResume): Intensite | null {
+  if (t.score === null) return null;
+  return t.score >= SEUIL_DURABLE
+    ? 'fort'
+    : t.score >= SEUIL_SURVEILLER
+      ? 'moyen'
+      : 'faible';
+}
 
 export type CleFiltre = keyof Filtres;
 
@@ -28,6 +46,8 @@ export const SANS_FILTRE: Filtres = {
   matiere: '',
   pays: '',
   debut: '',
+  intensite: '',
+  origine: '',
 };
 
 // Les 5 marchés suivis par la Data, regroupés par région
@@ -63,6 +83,8 @@ export function correspond(t: TendanceResume, f: Filtres): boolean {
   )
     return false;
   if (f.famille && t.famille !== f.famille) return false;
+  if (f.intensite && intensite(t) !== f.intensite) return false;
+  if (f.origine && t.origine?.pays !== f.origine) return false;
   if (f.statut && t.statut !== f.statut) return false;
   if (f.duree) {
     if (t.dureeMois === null) return false;
@@ -117,7 +139,7 @@ export function compter(
 // pas encore reçue de la Data (null) n'est pas proposée
 export function valeursDe(
   liste: TendanceResume[],
-  cle: 'famille' | 'statut' | 'note' | 'matiere' | 'pays' | 'debut',
+  cle: 'famille' | 'statut' | 'note' | 'matiere' | 'pays' | 'debut' | 'origine',
 ): string[] {
   if (cle === 'debut') {
     const annees = liste.map(anneeDebut).filter((a): a is string => !!a);
@@ -125,6 +147,7 @@ export function valeursDe(
   }
   const vals = liste.flatMap((t) => {
     if (cle === 'pays') return paysDe(t);
+    if (cle === 'origine') return t.origine ? [t.origine.pays] : [];
     if (cle === 'note') return t.notes ?? [];
     if (cle === 'matiere') return t.matieres ?? [];
     return t[cle] === null ? [] : [t[cle]];
@@ -134,5 +157,11 @@ export function valeursDe(
 
 // Région vers laquelle tourner le globe : celle du départ, sinon de l'arrivée
 export function regionVisee(f: Filtres): [number, number] | null {
-  return CENTRE_REGION[f.depart] ?? CENTRE_REGION[f.arrivee] ?? null;
+  const origine = REGION[f.origine as Lieu['pays']];
+  return (
+    CENTRE_REGION[f.depart] ??
+    (origine ? CENTRE_REGION[origine] : undefined) ??
+    CENTRE_REGION[f.arrivee] ??
+    null
+  );
 }

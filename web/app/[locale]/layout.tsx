@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { routing } from '@/i18n/routing';
 import { SessionProvider } from '@/lib/session';
+import { SCRIPT_THEME } from '@/lib/theme-script';
 import { EnTete, Garde } from './en-tete';
 import { TiroirSource } from './tiroir-source';
 import { VisiteGuidee } from './visite-guidee';
@@ -34,7 +35,15 @@ export default async function RootLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   return (
-    <html lang={locale} className={`${figtree.variable} ${plexMono.variable}`}>
+    <html
+      lang={locale}
+      className={`${figtree.variable} ${plexMono.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* US-80 : le mode choisi, posé avant l'affichage */}
+        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
+      </head>
       <body>
         <NextIntlClientProvider>
           <SessionProvider>

@@ -7,12 +7,14 @@ import { useRouter } from '@/i18n/navigation';
 import { apiGet, apiPost } from '@/lib/api';
 import { surveillees } from '@/lib/alertes';
 import type { Decision } from '@/lib/historique';
+import { useTd } from '@/lib/traduction';
 
 // Cloche « Alertes » de la maquette finale (#bellBtn) : les tendances
 // surveillées. Sillage ne détecte pas encore les changements depuis la
 // décision : chaque alerte le dit, rien n'est inventé (ADR 0017).
 export function ClocheAlertes({ avantOuvrir }: { avantOuvrir: () => void }) {
   const t = useTranslations();
+  const td = useTd();
   const router = useRouter();
   const [liste, setListe] = useState<Decision[] | null>(null);
 
@@ -102,7 +104,7 @@ export function ClocheAlertes({ avantOuvrir }: { avantOuvrir: () => void }) {
                               alignItems: 'center',
                             }}
                           >
-                            {d.tendance.nom}
+                            {td(d.tendance.nom)}
                             <span className="chip wait">
                               {t('al_surveillee')}
                             </span>

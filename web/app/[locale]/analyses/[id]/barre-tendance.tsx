@@ -47,7 +47,7 @@ export function BarreTendance({
   const tc = eteinte ? ETEINT : couleurFamille(resume?.famille ?? null);
   const statut = resume?.statut ? statutTendance(resume.statut) : null;
   const decision = etatDecision(analyse.verdict);
-  const trajet = resume ? texteTrajet(resume) : null;
+  const trajet = resume ? texteTrajet(resume, 3, td) : null;
   const changer = () => router.push('/tendances');
   // Le score de l'analyse ouverte, le même que sur son verdict (US-66)
   const score = analyse.verdict?.score ?? resume?.score ?? null;
@@ -73,7 +73,7 @@ export function BarreTendance({
         <span className="tb-l">{t('tendance_analysee')}</span>
         <span className="tb-n">
           <i className="dot" style={{ background: `rgb(${tc})` }} />
-          {nom}
+          {td(nom)}
         </span>
         {statut && (
           <span className={`chip ${statut.chip}`}>{td(statut.libelle)}</span>

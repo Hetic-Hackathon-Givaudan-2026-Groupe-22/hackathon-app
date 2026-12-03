@@ -58,8 +58,35 @@ export function BarreFiltresSillages({
     };
   }, [ouvert]);
 
+  // Nom d'un pays d'après son code, tel que la Data l'écrit
+  const nomPays = (code: string) =>
+    td(
+      toutes
+        .flatMap((x) => [x.origine, ...x.destinations, ...x.prochains])
+        .find((l) => l?.pays === code)?.nomPays ?? code,
+    );
   const definitions: { cle: CleFiltre; libelle: string; options: Option[] }[] =
     [
+      {
+        cle: 'intensite',
+        libelle: t('fl_intensite'),
+        options: [
+          { valeur: '', libelle: td('Toutes') },
+          { valeur: 'fort', libelle: t('fl_fort') },
+          { valeur: 'moyen', libelle: t('fl_moyen') },
+          { valeur: 'faible', libelle: t('fl_faible') },
+        ],
+      },
+      {
+        cle: 'origine',
+        libelle: t('fl_localisation'),
+        options: [
+          { valeur: '', libelle: td('Tous les pays') },
+          ...valeursDe(toutes, 'origine')
+            .map((code) => ({ valeur: code, libelle: nomPays(code) }))
+            .sort((a, b) => a.libelle.localeCompare(b.libelle)),
+        ],
+      },
       {
         cle: 'depart',
         libelle: td('Départ'),

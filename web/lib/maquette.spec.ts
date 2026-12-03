@@ -106,3 +106,11 @@ describe('avecSerieLongue', () => {
     expect(c.pays[0].points.every((p) => p.indice !== null)).toBe(true);
   });
 });
+
+describe('raison en anglais (US-79)', () => {
+  it('la raison d’un manque est traduite', () => {
+    expect(raison(de('pistache'), 'diffusion.prochainMarche', 'en')).toMatch(
+      /^No validated model/,
+    );
+  });
+});
