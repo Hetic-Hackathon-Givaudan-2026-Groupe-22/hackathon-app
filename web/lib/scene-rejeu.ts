@@ -1,4 +1,5 @@
 import type { Courbe } from './rejeu';
+import { teinte } from './teinte';
 
 // Courbes « Rejouer la tendance » de la maquette finale (canvas c-rp et c-mini
 // de kit/prototype-html/sillage.html, drawRP et drawMini), sur les vraies
@@ -112,18 +113,18 @@ export function dessinerRejeu(
   for (let k = 0; k <= 4; k++) {
     const val = (vmax * k) / 4;
     const yy = Y(val);
-    q.strokeStyle = '#36393E';
+    q.strokeStyle = teinte('#36393E');
     q.lineWidth = 1;
     q.beginPath();
     q.moveTo(L, yy);
     q.lineTo(w - Rr, yy);
     q.stroke();
-    q.fillStyle = '#A8ACB3';
+    q.fillStyle = teinte('#A8ACB3');
     q.textAlign = 'right';
     q.fillText(String(Math.round(val)), L - 8, yy);
   }
   const step = M - F <= 12 ? 2 : M - F <= 24 ? 4 : 12;
-  q.fillStyle = '#A8ACB3';
+  q.fillStyle = teinte('#A8ACB3');
   for (let i = F; i <= M; i++) {
     if ((i - F) % step && i !== M) continue;
     q.textAlign = i === M ? 'right' : i === F ? 'left' : 'center';
@@ -136,7 +137,7 @@ export function dessinerRejeu(
   q.fillText(o.unite, 0, 0);
   q.restore();
   if (!ser.length) {
-    q.fillStyle = '#A8ACB3';
+    q.fillStyle = teinte('#A8ACB3');
     q.font = '600 13px Figtree,sans-serif';
     q.textAlign = 'center';
     q.fillText(o.vide ?? '', L + (w - L - Rr) / 2, T + (h - T - B) / 2);
@@ -184,9 +185,9 @@ export function dessinerRejeu(
     q.setLineDash([]);
   });
   if (a > F) {
-    q.fillStyle = 'rgba(247,247,248,.65)';
+    q.fillStyle = teinte('rgba(247,247,248,.65)');
     q.fillRect(L, T - 6, X(a) - L, h - B - T + 6);
-    q.strokeStyle = '#E0E1E4';
+    q.strokeStyle = teinte('#E0E1E4');
     q.lineWidth = 1.2;
     q.setLineDash([3, 3]);
     q.beginPath();
@@ -197,7 +198,7 @@ export function dessinerRejeu(
     ser.forEach((s) => {
       q.beginPath();
       q.arc(X(a), Y(v(s, a)), 4, 0, 6.283);
-      q.fillStyle = '#2B2D31';
+      q.fillStyle = teinte('#2B2D31');
       q.fill();
       q.lineWidth = 2;
       q.strokeStyle = `rgb(${s.col})`;
@@ -205,7 +206,7 @@ export function dessinerRejeu(
     });
   }
   const cx = X(m);
-  q.strokeStyle = '#E0E1E4';
+  q.strokeStyle = teinte('#E0E1E4');
   q.lineWidth = 1.2;
   q.beginPath();
   q.moveTo(cx, T - 6);
@@ -214,7 +215,7 @@ export function dessinerRejeu(
   ser.forEach((s) => {
     q.beginPath();
     q.arc(cx, Y(v(s, m)), 5, 0, 6.283);
-    q.fillStyle = '#2B2D31';
+    q.fillStyle = teinte('#2B2D31');
     q.fill();
     q.lineWidth = 2.5;
     q.strokeStyle = `rgb(${s.col})`;
@@ -224,10 +225,10 @@ export function dessinerRejeu(
   q.font = '700 12px Figtree,sans-serif';
   const tw = q.measureText(lab).width + 16;
   const tx = Math.max(L, Math.min(w - Rr - tw, cx - tw / 2));
-  q.fillStyle = '#E0E1E4';
+  q.fillStyle = teinte('#E0E1E4');
   rr(q, tx, 2, tw, 20, 10);
   q.fill();
-  q.fillStyle = '#2B2D31';
+  q.fillStyle = teinte('#2B2D31');
   q.textAlign = 'center';
   q.fillText(lab, tx + tw / 2, 12);
   q.textAlign = 'left';
@@ -265,7 +266,7 @@ export function dessinerMini(
   const X = (i: number) => ((i - F) / Math.max(1, M - F)) * (w - 8) + 4;
   const Y = (val: number) => h - 14 - (val / max) * 0.8 * (h - 24);
   q.clearRect(0, 0, w, h);
-  q.strokeStyle = '#36393E';
+  q.strokeStyle = teinte('#36393E');
   q.lineWidth = 1;
   [0, 0.5, 1].forEach((k) => {
     const yy = h - 14 - k * 0.8 * (h - 24);
@@ -293,7 +294,7 @@ export function dessinerMini(
   q.strokeStyle = `rgb(${s.col})`;
   q.lineWidth = 2.4;
   q.stroke();
-  q.fillStyle = '#A8ACB3';
+  q.fillStyle = teinte('#A8ACB3');
   q.font = '10px "IBM Plex Mono",monospace';
   q.textAlign = 'left';
   q.fillText(debut, 2, h - 2);

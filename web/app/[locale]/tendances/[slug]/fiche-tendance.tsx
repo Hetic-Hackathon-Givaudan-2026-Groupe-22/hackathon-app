@@ -60,7 +60,7 @@ export function FicheTendance({ slug }: { slug: string }) {
                 background: `rgb(${couleurFamille(tendance.famille)})`,
               }}
             />
-            {tendance.nom}
+            {td(tendance.nom)}
           </h2>
           <div className="cl">
             <span className="chip off">

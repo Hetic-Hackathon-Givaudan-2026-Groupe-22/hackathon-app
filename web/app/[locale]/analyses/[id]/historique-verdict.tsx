@@ -7,6 +7,7 @@ import { apiGet } from '@/lib/api';
 import { decisionPrise, decisionProposee } from '@/lib/decision';
 import { formatDateHeure } from '@/lib/format';
 import type { Decision } from '@/lib/historique';
+import { useTd } from '@/lib/traduction';
 
 // Les plus récentes ; la page Historique les garde toutes (US-30, US-31)
 const MAX = 8;
@@ -23,6 +24,7 @@ export function HistoriqueVerdict({
   maj: string | null;
 }) {
   const t = useTranslations();
+  const td = useTd();
   const locale = useLocale();
   const router = useRouter();
   const [lignes, setLignes] = useState<Decision[] | null>(null);
@@ -90,7 +92,7 @@ export function HistoriqueVerdict({
                       {formatDateHeure(d.decideLe, locale)}
                     </td>
                     <td>
-                      <b>{d.tendance.nom}</b>
+                      <b>{td(d.tendance.nom)}</b>
                     </td>
                     <td>
                       <span className={`chip ${CHIP[prise]}`}>

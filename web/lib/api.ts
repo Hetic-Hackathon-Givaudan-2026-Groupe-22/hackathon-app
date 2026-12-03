@@ -1,5 +1,7 @@
 // Appels à l'API NestJS, relayés par Next.js sous /api (next.config.ts)
 
+import { messageErreur } from './erreurs';
+
 // Catalogue et fiche des tendances, au format du contrat Data v0.3.0 (ADR 0017),
 // plus « suivie » (notre base). Un champ absent vaut null et figure dans manquants.
 
@@ -76,7 +78,13 @@ async function lire<T>(res: Response): Promise<T> {
   const body = await res.json().catch(() => null);
   if (!res.ok) {
     // Sans réponse JSON, c'est le relais de Next.js : l'API ne répond pas
-    throw new ApiError(body?.message ?? 'API injoignable', res.status);
+    throw new ApiError(
+      messageErreur(
+        body?.message ?? 'API injoignable',
+        typeof document === 'undefined' ? 'fr' : document.documentElement.lang,
+      ),
+      res.status,
+    );
   }
   return body as T;
 }

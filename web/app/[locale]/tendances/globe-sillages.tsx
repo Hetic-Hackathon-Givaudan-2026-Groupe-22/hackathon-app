@@ -21,6 +21,7 @@ import {
   type Vec3,
 } from '@/lib/globe';
 import { ajusterCanvas, Poudre } from '@/lib/poudre';
+import { teinte } from '@/lib/teinte';
 
 const D = Math.PI / 180;
 
@@ -223,8 +224,8 @@ export function GlobeSillages({
 
       // Atmosphère, océan et méridiens
       const at = x.createRadialGradient(cx, cy, R * 0.95, cx, cy, R * 1.14);
-      at.addColorStop(0, 'rgba(172,176,183,.45)');
-      at.addColorStop(1, 'rgba(43,45,49,0)');
+      at.addColorStop(0, teinte('rgba(172,176,183,.45)'));
+      at.addColorStop(1, teinte('rgba(43,45,49,0)'));
       x.fillStyle = at;
       x.beginPath();
       x.arc(cx, cy, R * 1.14, 0, 6.283);
@@ -237,14 +238,14 @@ export function GlobeSillages({
         cy,
         R,
       );
-      g.addColorStop(0, '#575C65');
-      g.addColorStop(0.55, '#3A3D42');
-      g.addColorStop(1, '#2B2D31');
+      g.addColorStop(0, teinte('#575C65'));
+      g.addColorStop(0.55, teinte('#3A3D42'));
+      g.addColorStop(1, teinte('#2B2D31'));
       x.fillStyle = g;
       x.beginPath();
       x.arc(cx, cy, R, 0, 6.283);
       x.fill();
-      x.strokeStyle = 'rgba(180,183,190,.10)';
+      x.strokeStyle = teinte('rgba(180,183,190,.10)');
       x.lineWidth = 0.7;
       const ligne = (pts: Vec3[]) => {
         x.beginPath();
@@ -298,7 +299,7 @@ export function GlobeSillages({
         if (r.eteinte) {
           arc(A, B, 1, 0.03);
           x.setLineDash([3, 5]);
-          x.strokeStyle = 'rgba(43,45,49,.75)';
+          x.strokeStyle = teinte('rgba(43,45,49,.75)');
           x.lineWidth = 1.2;
           x.stroke();
           x.setLineDash([]);
@@ -348,7 +349,7 @@ export function GlobeSillages({
               x.arc(hx, hy, 3, 0, 6.283);
               x.fillStyle = `rgb(${col})`;
               x.fill();
-              x.strokeStyle = '#2B2D31';
+              x.strokeStyle = teinte('#2B2D31');
               x.lineWidth = 1.5;
               x.stroke();
             }
@@ -396,15 +397,15 @@ export function GlobeSillages({
         cy - R * 0.5,
         R * 0.7,
       );
-      sh.addColorStop(0, 'rgba(43,45,49,.45)');
-      sh.addColorStop(1, 'rgba(43,45,49,0)');
+      sh.addColorStop(0, teinte('rgba(43,45,49,.45)'));
+      sh.addColorStop(1, teinte('rgba(43,45,49,0)'));
       x.fillStyle = sh;
       x.beginPath();
       x.arc(cx, cy, R, 0, 6.283);
       x.fill();
       const bord = x.createRadialGradient(cx, cy, R * 0.82, cx, cy, R);
-      bord.addColorStop(0, 'rgba(58,61,67,0)');
-      bord.addColorStop(1, 'rgba(58,61,67,.18)');
+      bord.addColorStop(0, teinte('rgba(58,61,67,0)'));
+      bord.addColorStop(1, teinte('rgba(58,61,67,.18)'));
       x.fillStyle = bord;
       x.beginPath();
       x.arc(cx, cy, R, 0, 6.283);
@@ -424,7 +425,7 @@ export function GlobeSillages({
           x.globalAlpha *= 0.35;
           x.beginPath();
           x.arc(px, py, 2.2, 0, 6.283);
-          x.fillStyle = '#9599A2';
+          x.fillStyle = teinte('#9599A2');
           x.fill();
           x.globalAlpha = 1;
           continue;
@@ -434,7 +435,7 @@ export function GlobeSillages({
           x.arc(px, py, 7, 0, 6.283);
           x.fillStyle = '#FFC93C';
           x.fill();
-          x.strokeStyle = '#2B2D31';
+          x.strokeStyle = teinte('#2B2D31');
           x.lineWidth = 2;
           x.stroke();
         } else if (role === 'd') {
@@ -442,7 +443,7 @@ export function GlobeSillages({
           x.arc(px, py, 5.2, 0, 6.283);
           x.fillStyle = `rgb(${e.fc})`;
           x.fill();
-          x.strokeStyle = '#2B2D31';
+          x.strokeStyle = teinte('#2B2D31');
           x.lineWidth = 1.5;
           x.stroke();
         } else {
@@ -471,16 +472,20 @@ export function GlobeSillages({
         )[nom] ?? [9, -22];
         const lx = px + off[0];
         const ly = py + off[1];
-        x.fillStyle = 'rgba(43,45,49,.94)';
+        x.fillStyle = teinte('rgba(43,45,49,.94)');
         x.strokeStyle =
-          role === 'o' ? '#FFC93C' : role === 'n' ? '#6A6E77' : '#C2C5CA';
+          role === 'o'
+            ? '#FFC93C'
+            : role === 'n'
+              ? teinte('#6A6E77')
+              : teinte('#C2C5CA');
         x.lineWidth = 1;
         x.beginPath();
         if (x.roundRect) x.roundRect(lx, ly, tw + 14, 19, 9.5);
         else x.rect(lx, ly, tw + 14, 19);
         x.fill();
         x.stroke();
-        x.fillStyle = role === 'n' ? '#A8ACB3' : '#E6E7E9';
+        x.fillStyle = role === 'n' ? teinte('#A8ACB3') : teinte('#E6E7E9');
         x.fillText(lab, lx + 7, ly + 13.5);
         x.globalAlpha = 1;
       }

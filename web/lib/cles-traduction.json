@@ -324,5 +324,20 @@
   "Corée du Sud": "pays_kr",
   "Émirats arabes unis": "pays_ae",
   "États-Unis": "pays_us",
-  "France": "pays_fr"
+  "France": "pays_fr",
+  "Produits en rayon": "puce_produits_en_rayon",
+  "Nombre de pays": "puce_nombre_de_pays",
+  "Hausse du prix matière": "puce_hausse_du_prix_matiere",
+  "Score au-dessus du seuil": "puce_score_au_dessus_du_seuil",
+  "Demande des clients": "puce_demande_des_clients",
+  "Une 2e source": "puce_une_2e_source",
+  "Plus de pics détectés": "puce_plus_de_pics_detectes",
+  "Un pays européen": "puce_un_pays_europeen",
+  "Le score qui monte": "puce_le_score_qui_monte",
+  "La réserve du Sceptique": "puce_la_reserve_du_sceptique",
+  "Une seule source": "puce_une_seule_source",
+  "Profil de buzz": "puce_profil_de_buzz",
+  "Peu de produits": "puce_peu_de_produits",
+  "Prix stable": "puce_prix_stable",
+  "Hors de ma région": "puce_hors_de_ma_region"
 }

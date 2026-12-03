@@ -146,7 +146,7 @@ export function cartesAgents(
             // Aucun modèle validé ne le prédit : « — », jamais une estimation
             valeur: '—',
             libelle: 'ag_prochain_marche',
-            raison: raison(m, 'diffusion.prochainMarche') ?? undefined,
+            raison: raison(m, 'diffusion.prochainMarche', locale) ?? undefined,
             tour: tourDe('Historien'),
           },
       {
@@ -229,4 +229,12 @@ export function cartesAgents(
       messages: siens,
     };
   });
+}
+
+// « Stratège » -> « stratege » : la clé des textes d'un agent
+export function cleAgent(nom: string): string {
+  return nom
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
 }

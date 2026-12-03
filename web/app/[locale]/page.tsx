@@ -1,6 +1,7 @@
 import { titreOnglet } from '@/lib/titre';
 import { useTranslations } from 'next-intl';
 import { ChoixLangue } from './choix-langue';
+import { ChoixTheme } from './choix-theme';
 import { IntroGo } from './intro-go';
 import { Comete } from './logo';
 import { PoudreOuverture } from './poudre-ouverture';
@@ -13,7 +14,11 @@ export default function Accueil() {
   return (
     <section id="v-intro" aria-label={t('ouverture')}>
       <PoudreOuverture />
-      <ChoixLangue />
+      {/* Langue et mode d'affichage, avant même de se connecter (US-80) */}
+      <div className="intro-reglages">
+        <ChoixTheme />
+        <ChoixLangue />
+      </div>
       <div className="intro-in">
         <div className="brand" aria-label="Sillage">
           <Comete taille={64} anime />

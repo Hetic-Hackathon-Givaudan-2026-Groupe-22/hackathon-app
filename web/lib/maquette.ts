@@ -176,9 +176,27 @@ export const sens = (v: number | null): 'up' | 'dn' | '' =>
 
 // La raison d'une valeur absente, donnée par la Data (manquants), sinon la
 // méthode de calcul quand c'est elle qui explique l'absence
-export function raison(t: TendanceMaquette, champ: string): string | null {
-  return t.manquants.find((m) => m.champ === champ)?.raison ?? null;
+export function raison(
+  t: TendanceMaquette,
+  champ: string,
+  locale = 'fr',
+): string | null {
+  const r = t.manquants.find((m) => m.champ === champ)?.raison ?? null;
+  // La Data écrit ses raisons en français (US-79)
+  return r && locale !== 'fr' ? (RAISONS_EN[champ] ?? r) : r;
 }
+
+const RAISONS_EN: Record<string, string> = {
+  'diffusion.prochainMarche':
+    'No validated model predicts arrival in a new market; the 5 tracked markets already have a signal.',
+  notes: 'Taste notes: to be provided by Product (olfactive catalogue).',
+  matieresProduct:
+    'Raw materials and substitute: to be provided by Product; only materials with a public price are listed.',
+  produitsEnRayon:
+    'Open Food Facts / CAA product counts per trend and country not exported: not provided rather than estimated.',
+  partLancements: 'No launch series: not provided.',
+  villes: 'Google Trends is measured by country: no cities.',
+};
 
 // La matière dont le cours public sert de repère (la première listée)
 export function prixPrincipal(t: TendanceMaquette): MatierePrix | null {

@@ -1,3 +1,4 @@
+import { teinte } from './teinte';
 // Personnages des agents de la maquette finale (drawBody et drawSolo de
 // kit/prototype-html/sillage.html) : un flacon animé par agent, sa forme, sa
 // teinte, ses bras, son visage, son liquide qui ondule et scintille.
@@ -46,7 +47,7 @@ export function dessinerCorps(
   x.lineCap = 'round';
   x.lineJoin = 'round';
   // jambes
-  x.strokeStyle = '#B0B4BB';
+  x.strokeStyle = teinte('#B0B4BB');
   x.lineWidth = 3 * s;
   x.beginPath();
   x.moveTo(sx - 4.5 * s, sy - 8 * s);
@@ -54,7 +55,7 @@ export function dessinerCorps(
   x.moveTo(sx + 4.5 * s, sy - 8 * s);
   x.lineTo(sx + 4.5 * s - sw * 0.6, sy - 2 * s);
   x.stroke();
-  x.fillStyle = '#B0B4BB';
+  x.fillStyle = teinte('#B0B4BB');
   x.beginPath();
   x.ellipse(sx - 4.5 * s + sw * 0.6, sy - 1.6 * s, 3 * s, 1.6 * s, 0, 0, 6.283);
   x.ellipse(sx + 4.5 * s - sw * 0.6, sy - 1.6 * s, 3 * s, 1.6 * s, 0, 0, 6.283);
@@ -69,13 +70,13 @@ export function dessinerCorps(
     R = [sx + 13 * s, sy - 44 * s + up];
   }
   const arm = (fx: number, tx: number, ty: number) => {
-    x.strokeStyle = '#D8DADD';
+    x.strokeStyle = teinte('#D8DADD');
     x.lineWidth = 2.4 * s;
     x.beginPath();
     x.moveTo(fx, shY);
     x.quadraticCurveTo((fx + tx) / 2, (shY + ty) / 2 + 3 * s, tx, ty);
     x.stroke();
-    x.fillStyle = '#D8DADD';
+    x.fillStyle = teinte('#D8DADD');
     x.lineWidth = 1.2 * s;
     x.beginPath();
     x.arc(tx, ty, 2.6 * s, 0, 6.283);
@@ -142,7 +143,7 @@ export function dessinerCorps(
   // verre, liquide, reflet
   x.save();
   shape();
-  x.fillStyle = 'rgba(212,214,218,.14)';
+  x.fillStyle = teinte('rgba(212,214,218,.14)');
   x.fill();
   x.clip();
   const lvl = bot - (bot - top) * (0.48 + 0.06 * Math.sin(now * 0.002 + i));
@@ -202,12 +203,12 @@ export function dessinerCorps(
   x.stroke();
   x.restore();
   shape();
-  x.strokeStyle = '#D8DADD';
+  x.strokeStyle = teinte('#D8DADD');
   x.lineWidth = 1.5 * s;
   x.stroke();
   // goulot et bouchon
-  x.fillStyle = 'rgba(212,214,218,.25)';
-  x.strokeStyle = '#D8DADD';
+  x.fillStyle = teinte('rgba(212,214,218,.25)');
+  x.strokeStyle = teinte('#D8DADD');
   x.lineWidth = 1.5 * s;
   const nTop = (i === 0 ? sy - 34 * s : top) - 5 * s;
   x.fillRect(sx - 3.6 * s, nTop, 7.2 * s, 5.5 * s);
@@ -231,7 +232,7 @@ export function dessinerCorps(
     x.ellipse(sx, nTop - 5 * s, 6 * s, 6 * s, 0, 0, 6.283);
     x.fill();
     x.stroke();
-    x.strokeStyle = '#D8DADD';
+    x.strokeStyle = teinte('#D8DADD');
     x.beginPath();
     x.moveTo(sx, nTop - 0.5 * s);
     x.lineTo(sx, nTop + 1 * s);
@@ -253,8 +254,8 @@ export function dessinerCorps(
   // visage
   const ey = sy - (i === 0 ? 24 : 26) * s;
   const mx = sx + 0.8 * s;
-  x.strokeStyle = '#F4F5F6';
-  x.fillStyle = '#F4F5F6';
+  x.strokeStyle = teinte('#F4F5F6');
+  x.fillStyle = teinte('#F4F5F6');
   x.lineWidth = 1.4 * s;
   const bl = Math.sin(now * 0.003 + i * 2) > 0.97 ? 0.35 : 1.9;
   x.beginPath();
