@@ -995,5 +995,8 @@
   "ag_contenu_fr": "Les messages des agents sont rédigés en français par les modèles de la Data.",
   "theme": "Mode d'affichage",
   "theme_sombre": "Mode sombre",
-  "theme_clair": "Mode clair"
+  "theme_clair": "Mode clair",
+  "essayer_le_compte_demo": "Essayer avec le compte de démo",
+  "essayer_le_compte_demo_aide": "Sans inscription : un compte de démonstration déjà prêt, partagé par tous les testeurs.",
+  "ou": "ou"
 }

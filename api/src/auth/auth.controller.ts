@@ -60,6 +60,17 @@ export class AuthController {
     return utilisateur;
   }
 
+  // POST /api/auth/demo : ouvre une session sur le compte de démonstration,
+  // pour essayer l'application sans créer de compte
+  @Post('demo')
+  @HttpCode(200)
+  async demo(@Res({ passthrough: true }) res: Response) {
+    const utilisateur = await this.auth.compteDemo();
+    const jeton = await this.auth.ouvrirSession(utilisateur.id);
+    res.cookie(COOKIE_SESSION, jeton, optionsCookie);
+    return utilisateur;
+  }
+
   // POST /api/auth/deconnexion : la session est supprimée en base
   @Post('deconnexion')
   @HttpCode(204)

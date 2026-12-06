@@ -14,6 +14,7 @@ import {
   utilisateurs,
 } from '../src/db/schema.ts';
 import { hacher } from '../src/auth/mot-de-passe.ts';
+import { COMPTE_DEMO } from '../src/auth/compte-demo.ts';
 
 try {
   process.loadEnvFile();
@@ -27,11 +28,6 @@ const demo = (libelle: string, valeur: string, source: string) => ({
   source,
   demo: true,
 });
-
-export const COMPTE_DEMO = {
-  email: 'camille.martin@sillage.test',
-  motDePasse: 'sillage-demo-2026',
-};
 
 export const TENDANCES = [
   {
@@ -304,10 +300,10 @@ async function main() {
   await db
     .insert(utilisateurs)
     .values({
-      nom: 'Camille Martin',
+      nom: COMPTE_DEMO.nom,
       email: COMPTE_DEMO.email,
       motDePasse: await hacher(COMPTE_DEMO.motDePasse),
-      metier: 'Consumer Insights',
+      metier: COMPTE_DEMO.metier,
     })
     .onConflictDoNothing({ target: utilisateurs.email });
   const [demo] = await db
@@ -317,7 +313,7 @@ async function main() {
   const suivies = await db
     .select({ id: tendances.id })
     .from(tendances)
-    .where(inArray(tendances.slug, ['pistache', 'matcha']));
+    .where(inArray(tendances.slug, [...COMPTE_DEMO.suivies]));
   await db
     .insert(suivis)
     .values(suivies.map((t) => ({ utilisateurId: demo.id, tendanceId: t.id })))

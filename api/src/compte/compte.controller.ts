@@ -1,6 +1,7 @@
 import {
   Body,
   Controller,
+  ForbiddenException,
   Get,
   HttpCode,
   Patch,
@@ -11,6 +12,7 @@ import { slugSchema } from '../tendances/tendances.controller.js';
 import { z } from 'zod';
 import type { UtilisateurPublic } from '../auth/auth.service.js';
 import { SessionGuard, Utilisateur } from '../auth/session.guard.js';
+import { estCompteDemo } from '../auth/compte-demo.js';
 import { AnalysesService } from '../analyses/analyses.service.js';
 import { CompteService, DIVISIONS, REGIONS } from './compte.service.js';
 
@@ -81,6 +83,11 @@ export class CompteController {
     @Utilisateur() u: UtilisateurPublic,
     @Body({ schema: motDePasseSchema }) body: z.infer<typeof motDePasseSchema>,
   ) {
+    // Le compte de démonstration est partagé : son mot de passe ne change pas
+    if (estCompteDemo(u.email))
+      throw new ForbiddenException(
+        'Le mot de passe du compte de démonstration ne peut pas être changé.',
+      );
     await this.compte.changerMotDePasse(u.id, body);
   }
 

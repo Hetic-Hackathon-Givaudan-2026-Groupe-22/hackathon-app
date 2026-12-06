@@ -995,5 +995,8 @@
   "ag_contenu_fr": "The agents' messages are written in French by the Data models.",
   "theme": "Display mode",
   "theme_sombre": "Dark mode",
-  "theme_clair": "Light mode"
+  "theme_clair": "Light mode",
+  "essayer_le_compte_demo": "Try the demo account",
+  "essayer_le_compte_demo_aide": "No sign-up: a ready-made demo account shared by all testers.",
+  "ou": "or"
 }
