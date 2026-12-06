@@ -31,6 +31,7 @@ export function Acces() {
   const [tente, setTente] = useState(false);
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
+  const [envoiDemo, setEnvoiDemo] = useState(false);
   const inscription = mode === 'inscription';
 
   if (utilisateur)
@@ -99,6 +100,19 @@ export function Acces() {
       if (err instanceof ApiError && err.status === 409)
         changerMode('connexion');
       setEnvoi(false);
+    }
+  }
+
+  // Essai sans inscription : session ouverte sur le compte de démonstration
+  async function essayerDemo() {
+    setErreur(null);
+    setEnvoiDemo(true);
+    try {
+      setUtilisateur(await apiPost<Utilisateur>('/auth/demo'));
+      router.push('/tendances');
+    } catch (err) {
+      setErreur((err as Error).message);
+      setEnvoiDemo(false);
     }
   }
 
@@ -186,7 +200,7 @@ export function Acces() {
             {erreur}
           </p>
         )}
-        <button className="btn" type="submit" disabled={envoi}>
+        <button className="btn" type="submit" disabled={envoi || envoiDemo}>
           {envoi
             ? td('Un instant…')
             : inscription
@@ -194,6 +208,18 @@ export function Acces() {
               : td('Se connecter')}
         </button>
       </form>
+      <div className="acces-demo">
+        <span className="acces-ou">{t('ou')}</span>
+        <button
+          type="button"
+          className="btn ghost"
+          onClick={essayerDemo}
+          disabled={envoi || envoiDemo}
+        >
+          {envoiDemo ? td('Un instant…') : t('essayer_le_compte_demo')}
+        </button>
+        <p className="acces-aide">{t('essayer_le_compte_demo_aide')}</p>
+      </div>
     </div>
   );
 }

@@ -2501,6 +2501,30 @@ table.stock th {
 .auth .btn {
   justify-content: center;
 }
+/* Essai sans inscription : compte de démonstration */
+.acces-demo {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+.acces-ou {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.acces-ou::before,
+.acces-ou::after {
+  content: '';
+  flex: 1;
+  border-top: 1px solid var(--line);
+}
+.acces-aide {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
 .intro-in {
   gap: 16px;
 }

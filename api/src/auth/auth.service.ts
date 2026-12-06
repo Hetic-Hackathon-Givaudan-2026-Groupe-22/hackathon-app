@@ -5,9 +5,10 @@ import {
   UnauthorizedException,
 } from '@nestjs/common';
 import { createHash, randomBytes } from 'node:crypto';
-import { and, eq, gt } from 'drizzle-orm';
+import { and, eq, gt, inArray } from 'drizzle-orm';
 import { DRIZZLE, type Database } from '../database/database.module.js';
-import { sessions, utilisateurs } from '../db/schema.js';
+import { sessions, suivis, tendances, utilisateurs } from '../db/schema.js';
+import { COMPTE_DEMO } from './compte-demo.js';
 import { DUREE_SESSION_MS } from './cookie.js';
 import { hacher, verifier } from './mot-de-passe.js';
 
@@ -122,6 +123,45 @@ export class AuthService {
     if (!u || !ok) {
       throw new UnauthorizedException('E-mail ou mot de passe incorrect.');
     }
+    return publier(u);
+  }
+
+  // Compte de démonstration : recréé s'il manque, pour que l'essai marche toujours
+  async compteDemo(): Promise<UtilisateurPublic> {
+    const lire = () =>
+      this.db
+        .select()
+        .from(utilisateurs)
+        .where(eq(utilisateurs.email, COMPTE_DEMO.email));
+    const [existant] = await lire();
+    if (existant) return publier(existant);
+    const cree = await this.db
+      .insert(utilisateurs)
+      .values({
+        nom: COMPTE_DEMO.nom,
+        email: COMPTE_DEMO.email,
+        motDePasse: await hacher(COMPTE_DEMO.motDePasse),
+        metier: COMPTE_DEMO.metier,
+      })
+      .onConflictDoNothing({ target: utilisateurs.email })
+      .returning({ id: utilisateurs.id });
+    if (cree.length > 0) {
+      const suivies = await this.db
+        .select({ id: tendances.id })
+        .from(tendances)
+        .where(inArray(tendances.slug, [...COMPTE_DEMO.suivies]));
+      if (suivies.length > 0)
+        await this.db
+          .insert(suivis)
+          .values(
+            suivies.map((t) => ({
+              utilisateurId: cree[0].id,
+              tendanceId: t.id,
+            })),
+          )
+          .onConflictDoNothing();
+    }
+    const [u] = await lire();
     return publier(u);
   }
 }
