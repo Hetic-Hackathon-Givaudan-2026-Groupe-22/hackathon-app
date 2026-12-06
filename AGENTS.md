@@ -23,7 +23,7 @@ Sillage, détecteur de tendances (Givaudan AI Innovation Challenge, thème 3), �
 
 ## Décisions
 
-- Lis `docs/adr/` avant d'ajouter une dépendance ou de changer de composant : dev container (0000), NestJS et Next.js (0001), PostgreSQL 17 (0002), service Data Sillage (0003, remplacé par 0017), analyse simulée (0005), Drizzle (0006), suivi par interrogation (0007), Zod (0008), daisyUI (0009, remplacé par 0011), docker compose (0010), design du prototype (0011), comptes (0012), globe (0014), alerte simulée (0015), next-intl (0016), branchement du contrat Data v0.3 (0017), contrôles de sécurité de la CI (0018), déploiement sur Render et Neon (0019).
+- Lis `docs/adr/` avant d'ajouter une dépendance ou de changer de composant : dev container (0000), NestJS et Next.js (0001), PostgreSQL 17 (0002), service Data Sillage (0003, remplacé par 0017), analyse simulée (0005), Drizzle (0006), suivi par interrogation (0007), Zod (0008), daisyUI (0009, remplacé par 0011), docker compose (0010), design du prototype (0011), comptes (0012), globe (0014), alerte simulée (0015), next-intl (0016), branchement du contrat Data v0.3 (0017), contrôles de sécurité de la CI (0018), déploiement sur Render et Neon (0019), cache des réponses Data en production (0020).
 - Ne contredis pas un ADR au statut « acceptée ».
 - S'il faut en changer, propose un nouvel ADR, puis arrête-toi.
 
