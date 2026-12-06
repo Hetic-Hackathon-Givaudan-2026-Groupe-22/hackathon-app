@@ -26,12 +26,13 @@ COPY api/package.json api/
 COPY web/package.json web/
 # Sans scripts d'installation : husky (prepare) est un outil de dev
 RUN npm ci --omit=dev --ignore-scripts && npm cache clean --force
-# API : le code compilé, les migrations, le seed et sa source (schéma, mots de passe)
+# API : le code compilé, les migrations, le seed et sa source (schéma, mots de
+# passe, compte de démonstration)
 COPY --from=construction /app/api/dist api/dist
 COPY --from=construction /app/api/drizzle api/drizzle
 COPY --from=construction /app/api/scripts api/scripts
 COPY --from=construction /app/api/src/db api/src/db
-COPY --from=construction /app/api/src/auth/mot-de-passe.ts api/src/auth/
+COPY --from=construction /app/api/src/auth/mot-de-passe.ts /app/api/src/auth/compte-demo.ts api/src/auth/
 # Réponses de la Data livrées avec le contrat : le seed en remplit le cache
 COPY --from=construction /app/ia/exemples ia/exemples
 COPY --from=construction /app/ia/maquette ia/maquette
